@@ -6,3 +6,7 @@ releases:
     url: https://github.com/pjasicek/openyamm-mod-bloodmoon-isle/releases/download/v1.0.0/bloodmoon_isle-1.0.0.zip
     sha256: 41710997671c36aaccc86148575b6c2d8c70cc07e41b44953822822d3a99b73d
     size: 17902660
+  - version: "1.0.1"
+    url: https://github.com/pjasicek/openyamm-mod-bloodmoon-isle/releases/download/v1.0.1/bloodmoon_isle-1.0.1.zip
+    sha256: 6cc60150657b6a2ce502a3542081031898b228af466000a5d5f35423270cd38d
+    size: 18715372
