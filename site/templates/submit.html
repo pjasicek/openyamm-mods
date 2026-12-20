@@ -1,0 +1,24 @@
+<section class="page narrow">
+  <h1>Submit a mod</h1>
+  <p class="notice">Submissions open with the OpenYAMM release that ships the in-game mod browser. Until then the form
+  is open for trying the flow, and the owner may hold submissions until that release.</p>
+  <p>Publishing a mod needs no server and no git: put a ZIP of your mod on a release of your own repository, then fill
+  in the form. A bot turns it into a pull request, the registry checks the ZIP, the owner's review plays it in the
+  game, and once it is merged the mod appears here and in the game's mod browser.</p>
+  <ol class="steps">
+    <li><strong>Make the mod</strong> with the content mod format (format 2) and add a <code>listing.yml</code> with
+      its images beside <code>mod.yml</code>. The <a href="${root}modders/">modders' page</a> says what goes in it.</li>
+    <li><strong>Pack it</strong> as one ZIP with one folder named after the mod's id, and attach it to a release of
+      your GitHub, GitLab or Codeberg repository. Any HTTPS link that returns the ZIP itself works; Google Drive and
+      Dropbox links are discouraged.</li>
+    <li><strong>Fill in the form</strong>: your repository, the ZIP's link, the version and id from
+      <code>mod.yml</code>, and how to reach you.</li>
+    <li><strong>Wait for the review.</strong> The bot comments the automatic check on your issue within minutes.
+      The owner reviews pending mods every few days and comments a verdict on the pull request.</li>
+  </ol>
+  <p><a class="button" href="https://github.com/$repository/issues/new?template=submit-mod.yml">Open the submission form on GitHub</a></p>
+  <h2>Updates</h2>
+  <p>An approved release never changes: the registry pins it by its SHA-256. To update your mod, publish a new
+  version as a new release and submit it with the same form. Every release is reviewed again.</p>
+  <p>The full rules are in <a href="https://github.com/$repository/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+</section>

@@ -1,0 +1,26 @@
+# The registry's settings, read by the tools in tools/.
+
+# Where the website, index.json and its signature are served. Every URL in index.json starts with it.
+site_url: https://pjasicek.github.io/openyamm-mods/
+# The custom domain switch (README.md, "Custom domain"): once the DNS record exists, set the domain here, set
+# site_url to https://<domain>/ and set the domain in the repository's Pages settings.
+custom_domain: ""
+
+repository: pjasicek/openyamm-mods
+# The index signing key's slot in the game (keys/mod_registry_ed25519.pub).
+key_slot: 3
+
+# Every mod has one discussion for its comments and likes (thumbs-up reactions on its opening post), in this
+# category; the mod pages embed it with giscus (https://giscus.app, its GitHub App installed on this repository). GitHub's API cannot create a category: until the
+# owner creates it (Settings, Discussions), new discussions go to "General" and move here once it exists.
+discussion_category: Mods
+discussion_category_until_created: General
+
+# The listing schema's source of truth, compared with schema/listing.schema.json by CI.
+listing_schema_upstream: https://raw.githubusercontent.com/pjasicek/openyamm/main/openyamm-studio/schema/listing.schema.json
+
+# Links shown on the website.
+modding_docs_url: https://github.com/pjasicek/openyamm/tree/main/devdocs/modding
+game_url: https://github.com/pjasicek/openyamm
+
+privacy: "Checking for mods contacts GitHub."

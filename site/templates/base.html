@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="$csp">
+<meta name="referrer" content="no-referrer">
+<title>$title</title>
+<meta name="description" content="$description">
+<meta name="oy-root" content="$root">
+<link rel="stylesheet" href="${root}static/style.css">
+<link rel="icon" href="${root}static/icon.svg" type="image/svg+xml">
+</head>
+<body class="$body_class">
+<header class="top">
+  <a class="brand" href="${root}"><img src="${root}static/icon.svg" alt="" width="32" height="32"><span>OpenYAMM <em>Mods</em></span></a>
+  <nav>
+    <a href="${root}">Mods</a>
+    <a href="${root}submit/">Submit a mod</a>
+    <a href="${root}modders/">For modders</a>
+  </nav>
+</header>
+<main>
+$content
+</main>
+<footer>
+  <p class="privacy">$privacy</p>
+  <p>Mods are made by their authors; every release is reviewed before it is listed. <a href="${root}index.json">index.json</a> &middot; <a href="https://github.com/$repository">Registry on GitHub</a> &middot; <a href="$game_url">OpenYAMM</a></p>
+</footer>
+<script src="${root}static/app.js" defer></script>
+</body>
+</html>

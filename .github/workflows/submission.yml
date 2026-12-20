@@ -1,0 +1,70 @@
+# The submission bot: a "Submit a mod" issue (label "submission") becomes a pull request that adds the release to
+# mods/<id>.yml. Editing the issue runs it again and updates the same pull request.
+#
+# - prepare (read-only): parses the form, downloads the ZIP, computes its SHA-256 and size and runs the same checks
+#   as check.yml. The issue's text is read from the event file by Python, never pasted into a shell command.
+# - open-pr (write): never touches the ZIP; accepts the entry only as main's entry plus the one submitted release,
+#   pushes submission/issue-<n>, opens or updates the pull request, comments the check's result on it and on the
+#   issue, and starts check.yml on the branch (a pull request opened with GITHUB_TOKEN starts no pull_request run).
+name: Submission
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions: {}
+
+concurrency:
+  group: submission-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  prepare:
+    if: contains(github.event.issue.labels.*.name, 'submission') && github.event.issue.state == 'open'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install the tools' packages
+        run: python -m pip install --disable-pip-version-check --quiet -r tools/requirements.txt
+      - name: Read the form and check the release
+        run: python tools/submission.py prepare --event "$GITHUB_EVENT_PATH" --out out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: submission
+          path: out/
+          retention-days: 3
+
+  open-pr:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install the tools' packages
+        run: python -m pip install --disable-pip-version-check --quiet -r tools/requirements.txt
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: submission
+          path: out
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/submission.py open-pr --out out

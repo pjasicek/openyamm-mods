@@ -1,0 +1,50 @@
+<section class="page narrow">
+  <h1>For modders</h1>
+  <p>OpenYAMM content mods (<code>format: 2</code>) add maps, quests, items, NPCs, monsters and more to the worlds
+  of Might and Magic VI, VII and VIII without replacing any game file. Map Studio makes the maps, and
+  <code>oymap mod check</code> checks a mod before you share it.</p>
+  <p>The modding guide is in the game's repository: <a href="$modding_docs_url">devdocs/modding</a>. It is published
+  with the next OpenYAMM release. The example mod, Bloodmoon Isle, is listed here; its
+  <a href="https://github.com/pjasicek/openyamm-mod-bloodmoon-isle">repository</a> shows how a mod is published.</p>
+
+  <h2>The listing</h2>
+  <p>A mod presents itself with <code>listing.yml</code> beside its <code>mod.yml</code>, and its images in a
+  <code>listing/</code> folder. The game shows the same listing on its Mods screen.</p>
+<pre><code>summary: "One line of at most 120 characters."
+description: |
+  A few paragraphs of plain text, at most 3000 characters.
+  A blank line starts a new paragraph.
+adds:                      # at most 12 bullet points, each at most 100 characters
+  - "A new outdoor map with a shrine and a camp"
+tags: [quest, map]         # 1 to 6 from the list below
+preview: listing/preview.png      # PNG, 16:9, 1280x720 to 1920x1080
+gallery:                          # at most 8 PNGs, 16:9, 960x540 to 1920x1080
+  - {image: listing/shrine.png, caption: "The shrine at dusk"}
+links: {source: "https://github.com/you/your-mod"}</code></pre>
+  <p>Tags: $tags.</p>
+  <p>The schema is <a href="https://github.com/$repository/blob/main/schema/listing.schema.json">schema/listing.schema.json</a>.
+  Images are re-encoded by the registry; the game never decodes a modder's own image file. Screenshots look best taken
+  in the game with the HUD off.</p>
+
+  <h2>What a release ZIP may hold</h2>
+  <ul>
+    <li>One folder named after the mod's id, with <code>mod.yml</code> in it (or <code>mod.yml</code> at the top).</li>
+    <li>Only these file types: $extensions.</li>
+    <li>No links, no absolute paths, no <code>..</code>, no two names that differ only in case.</li>
+    <li>At most $max_zip_mib MiB packed, $max_unpacked_gib GiB unpacked and $max_entries files.</li>
+  </ul>
+
+  <h2>Compatibility</h2>
+  <p><code>api</code> in <code>mod.yml</code> is the content API the mod is written against. A game reads every API
+  of its own major version with a minor at most its own, so a mod for 1.0 keeps working on every 1.x game. The mod
+  browser offers the newest release of a mod that fits the player's game and worlds.</p>
+
+  <h2>Rules</h2>
+  <ul>
+    <li>Only content you made or have the right to share. No files taken from other games or other mods without
+      permission.</li>
+    <li>No offensive content and no misleading claims in the listing.</li>
+    <li>Every release is reviewed before it is listed: its scripts are read in full and the mod is played in the
+      game.</li>
+  </ul>
+</section>

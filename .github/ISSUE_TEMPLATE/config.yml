@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Browse the mods
+    url: https://pjasicek.github.io/openyamm-mods/
+    about: Every listed mod, with its comments.
+  - name: Report a bug in OpenYAMM itself
+    url: https://github.com/pjasicek/openyamm/issues
+    about: Bugs in the game, not in a mod.

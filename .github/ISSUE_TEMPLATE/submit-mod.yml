@@ -1,0 +1,67 @@
+name: Submit a mod
+description: Add a mod, or a new release of your mod, to the OpenYAMM mod registry.
+title: "Submit: <mod id> <version>"
+labels: [submission]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A bot turns this form into a pull request and comments the automatic check here within minutes. The
+        registry's owner reviews pending mods every few days, plays them in the game and merges the approved ones.
+        Edit this issue to change the submission; the bot runs again. Rules and help: CONTRIBUTING.md.
+
+        Everything you enter here is public.
+  - type: input
+    id: repository
+    attributes:
+      label: Mod repository
+      description: Your mod's repository or page (HTTPS).
+      placeholder: https://github.com/you/your-mod
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Release ZIP URL
+      description: An HTTPS link that returns the ZIP itself, such as a GitHub, GitLab or Codeberg release asset.
+      placeholder: https://github.com/you/your-mod/releases/download/v1.0.0/your_mod-1.0.0.zip
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The version in the ZIP's mod.yml.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: id
+    attributes:
+      label: Mod id
+      description: The id in the ZIP's mod.yml (lower case letters, digits and underscores).
+      placeholder: your_mod
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Contact
+      description: How the registry reaches you about this mod, e.g. github:yourname or an email address. Public.
+      placeholder: github:yourname
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes for the reviewer
+      description: What changed since the last release, how to reach the new content, anything the review should know.
+    validations:
+      required: false
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights
+      options:
+        - label: I made this mod or have the right to share all of its content, it holds no files taken from other games or other mods without permission, and I agree that the registry mirrors the ZIP.
+          required: true
