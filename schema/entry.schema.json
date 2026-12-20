@@ -29,8 +29,10 @@
       "pattern": "^https://[^\\s\"'<>]+$"
     },
     "releases": {
+      "description": "At most 256: the game refuses an index with more releases of one mod (game/mods/ModRegistry.cpp).",
       "type": "array",
       "minItems": 1,
+      "maxItems": 256,
       "items": {
         "type": "object",
         "required": [

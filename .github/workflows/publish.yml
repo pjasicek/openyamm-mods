@@ -1,14 +1,21 @@
 # Publishes the registry to GitHub Pages: index.json and its signature, stats.json, comments.json, the re-encoded
 # images and the website. Runs on every merge to main, daily (download counts) and on demand (comments.yml).
 #
-# - prepare (contents, discussions: write): mirrors every approved ZIP as a release of this repository, reads the
-#   download counts and opens each mod's discussion. Decodes no image and runs nothing from a ZIP.
-# - build (read-only): checks every release again, re-encodes the images, builds index.json and the site. When the
-#   index's content equals the signed one on the data branch, that signed copy is reused and nothing is signed.
+# - prepare (contents, discussions: write): first the tools' tests with every release required to have its review
+#   record, and tools/publish_prepare.py refuses an unreviewed release before it writes anything; then it mirrors
+#   every approved ZIP as a release of this repository, reads the download counts and opens each mod's discussion.
+#   Decodes no image and runs nothing from a ZIP.
+# - build (read-only): reads each release once (the data branch's release_cache.json keeps every release's metadata by
+#   SHA-256; only new releases are downloaded and checked), re-encodes the newest listing's images, builds index.json,
+#   allocations.json and the site. It fails when a release has no passing review record (reviews/), the index
+#   passes one of the game's limits or holds an address the game's reader refuses, or a release not signed yet
+#   overlaps another mod's id ranges or map numbers anywhere in the registry. When the index's content equals the signed one on the data branch, that signed
+#   copy is reused and nothing is signed.
 # - sign (environment "publish": the owner approves each run; the only job with the signing key): signs index.json
 #   with openssl. It checks out no code and runs nothing but openssl and base64.
 # - deploy (pages): verifies the signature with tools/verify_index.py and deploys to Pages.
-# - store (contents: write): keeps the newly signed index.json and its .sig on the data branch for the next runs.
+# - store (contents: write): keeps the newly signed index.json and its .sig, and the release cache when it changed, on
+#   the data branch for the next runs.
 #
 # Custom domain: registry.yml custom_domain/site_url and the repository's Pages settings (README.md, "Custom domain").
 name: Publish
@@ -47,10 +54,17 @@ jobs:
           python-version: "3.12"
       - name: Install the tools' packages
         run: python -m pip install --disable-pip-version-check --quiet -r tools/requirements.txt
+      - name: Test the registry tools, every release reviewed
+        # On main every release has its review record (or an exemption); a pull request's tests allow a pending one.
+        env:
+          REGISTRY_REQUIRE_REVIEWS: "1"
+        run: python -m unittest discover -s tests
+      - name: Read the data branch
+        run: python tools/data_branch.py get data
       - name: Mirror the ZIPs, count downloads, open discussions
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python tools/publish_prepare.py --state state.json
+        run: python tools/publish_prepare.py --state state.json --data data
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: state
@@ -65,6 +79,7 @@ jobs:
       contents: read
     outputs:
       needs_signature: ${{ steps.build.outputs.needs_signature }}
+      cache_changed: ${{ steps.build.outputs.cache_changed }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -81,11 +96,17 @@ jobs:
         run: python tools/data_branch.py get data
       - name: Build the site
         id: build
-        run: python tools/build_site.py --state state.json --data data --out public
+        run: python tools/build_site.py --state state.json --data data --out public --cache-out cache/release_cache.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site
           path: public/
+          retention-days: 3
+      - if: steps.build.outputs.cache_changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-cache
+          path: cache/release_cache.json
           retention-days: 3
       - if: steps.build.outputs.needs_signature == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -156,21 +177,34 @@ jobs:
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   store:
-    needs: [sign, deploy]
-    if: always() && needs.sign.result == 'success' && needs.deploy.result == 'success'
+    needs: [build, sign, deploy]
+    if: >-
+      always() && needs.deploy.result == 'success'
+      && (needs.sign.result == 'success' || needs.build.outputs.cache_changed == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - if: needs.sign.result == 'success'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: unsigned-index
           path: signed
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - if: needs.sign.result == 'success'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: signature
           path: signed
-      - name: Keep the signed index on the data branch
-        run: python3 tools/data_branch.py put signed/index.json signed/index.json.sig
+      - if: needs.build.outputs.cache_changed == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-cache
+          path: cache
+      - name: Keep the signed index and the release cache on the data branch
+        run: |
+          files=()
+          if [ -f signed/index.json ]; then files+=(signed/index.json signed/index.json.sig); fi
+          if [ -f cache/release_cache.json ]; then files+=(cache/release_cache.json); fi
+          python3 tools/data_branch.py put "${files[@]}"

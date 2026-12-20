@@ -1,0 +1,13 @@
+# Releases merged before review records were required (2026-12-20). The publish step needs no record for these;
+# every other release needs reviews/<id>/<version>.yml (tools/review_record.py, REVIEW_AGENT.md section 8). Only
+# the registry's owner adds to this list, and nothing is added after that date.
+releases:
+  - {mod: bloodmoon_isle, version: "1.0.0", sha256: 41710997671c36aaccc86148575b6c2d8c70cc07e41b44953822822d3a99b73d}
+  - {mod: bloodmoon_isle, version: "1.0.1", sha256: 6cc60150657b6a2ce502a3542081031898b228af466000a5d5f35423270cd38d}
+
+# Releases approved before the cook rule (2026-12-20: a mod ships its cooked textures in both profiles,
+# tools/cook_check.py). An approved ZIP never changes, so the registry check reports what the rule refuses in these as
+# one warning, and the publish build and a review's fixture still read them. Nothing is added after that date: a new
+# release meets the rule.
+before_cook_rule:
+  - {mod: bloodmoon_isle, version: "1.1.0", sha256: 54a9e08b217af05278d6651a736d2eb060e4a44f70c605d1b200bec98d886a12}

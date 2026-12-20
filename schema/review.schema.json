@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "reviews/<id>/<version>.yml: the record of one reviewed release",
+  "description": "Written by tools/review_record.py when the review agent finishes a review (REVIEW_AGENT.md, section 8), and committed with the pull request that adds the release. The publish step refuses a release without a record whose ZIP and results match (reviews/exempt.yml lists the releases merged before records were required). Records stay in this repository: neither index.json nor the game shows them.",
+  "type": "object",
+  "required": ["format", "mod", "version", "sha256", "size", "reviewed", "reviewer", "game", "studio", "lua_api",
+               "dependencies", "results", "lua_read"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"const": 1},
+    "mod": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,47}$"},
+    "version": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+){0,2}$"},
+    "sha256": {"description": "The reviewed ZIP, as mods/<id>.yml pins it.", "type": "string",
+               "pattern": "^[0-9a-f]{64}$"},
+    "size": {"type": "integer", "minimum": 22},
+    "reviewed": {"description": "The day the review finished (UTC).", "type": "string",
+                 "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "reviewer": {"description": "Who reviewed: the agent and the owner whose login carried out the verdict.",
+                 "type": "string", "minLength": 3, "maxLength": 200},
+    "pull_request": {"type": ["integer", "null"], "minimum": 1},
+    "game": {
+      "description": "The OpenYAMM checkout the game runs used.",
+      "type": "object",
+      "required": ["commit", "version", "modified"],
+      "additionalProperties": false,
+      "properties": {
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "version": {"description": "git describe --tags --always of that commit.", "type": "string"},
+        "modified": {"description": "Whether the checkout had uncommitted changes to tracked files.",
+                     "type": "boolean"}
+      }
+    },
+    "studio": {
+      "description": "Map Studio (oymap), built from the same repository.",
+      "type": "object",
+      "required": ["commit"],
+      "additionalProperties": false,
+      "properties": {
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "oymap_sha256": {"description": "The oymap binary used, when known.", "type": "string",
+                         "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "lua_api": {
+      "description": "The Lua contract the scripts were read against: game/events/ModLuaApi.yml (oymap event-functions --mod).",
+      "type": "object",
+      "required": ["api", "features", "contract_sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "api": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+$"},
+        "features": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "contract_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "dependencies": {
+      "description": "The release of each mod the candidate needs in the review's fixture, directly or through another needed mod (for a translation add-on: the mod it translates), in the order the game turns them on.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["mod", "version", "sha256"],
+        "additionalProperties": false,
+        "properties": {
+          "mod": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,47}$"},
+          "version": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "direct": {"type": "boolean", "description": "The candidate's own requirement (false: needed through another mod)."}
+        }
+      }
+    },
+    "results": {
+      "description": "The three results: the package check (the registry's own checks of the ZIP), the Studio check (oymap mod check and audit) and the gameplay review (the game under Standard and MAW, with a save and a reload).",
+      "type": "object",
+      "required": ["package_check", "studio_check", "gameplay"],
+      "additionalProperties": false,
+      "properties": {
+        "package_check": {"$ref": "#/$defs/result"},
+        "studio_check": {"$ref": "#/$defs/result"},
+        "gameplay": {
+          "type": "object",
+          "required": ["standard", "maw", "save_load", "how"],
+          "additionalProperties": false,
+          "properties": {
+            "standard": {"$ref": "#/$defs/outcome"},
+            "maw": {"$ref": "#/$defs/outcome"},
+            "save_load": {"$ref": "#/$defs/outcome"},
+            "scenarios_passed": {"type": "integer", "minimum": 0},
+            "how": {"type": "string", "minLength": 3}
+          }
+        }
+      }
+    },
+    "lua_read": {"description": "How much of the mod's Lua was read: full, or none for a mod without scripts.",
+                 "enum": ["full", "none"]},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "outcome": {"enum": ["pass", "fail"]},
+    "result": {
+      "type": "object",
+      "required": ["result", "how"],
+      "additionalProperties": false,
+      "properties": {
+        "result": {"$ref": "#/$defs/outcome"},
+        "how": {"type": "string", "minLength": 3}
+      }
+    }
+  }
+}

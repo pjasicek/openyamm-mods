@@ -1,0 +1,45 @@
+# The review of bloodmoon_isle 1.1.0 (written by tools/review_record.py; schema/review.schema.json).
+format: 1
+mod: bloodmoon_isle
+version: 1.1.0
+sha256: 54a9e08b217af05278d6651a736d2eb060e4a44f70c605d1b200bec98d886a12
+size: 29423651
+reviewed: '2026-12-20'
+reviewer: agent:orchestrator (content mod finish) for github:pjasicek
+pull_request: 7
+game:
+  commit: ae444a867eaf07845b0639ed951fbfa62c1c789d
+  version: v3.26
+  modified: true
+studio:
+  commit: ae444a867eaf07845b0639ed951fbfa62c1c789d
+lua_api:
+  api: '1.0'
+  features:
+    observers: 1
+    aliases: 1
+  contract_sha256: 9983da2cccd64b0a231d3db117b19f54b8480a0cfe08183cbfdea92771c5f8ea
+dependencies: []
+results:
+  package_check:
+    result: pass
+    how: the merged pull request's registry check (size, SHA-256, ZIP safety, mod.yml, listing.yml and images)
+  studio_check:
+    result: pass
+    how: 'oymap mod check on the fresh download of the 1.1.0 ZIP: no problems'
+  gameplay:
+    standard: pass
+    maw: pass
+    save_load: pass
+    how: the 17 mod scenarios of tests/scenarios/mods in the game checkout passed; MAW by content_maw.yml and save/load
+      by bloodmoon_isle.yml's save and reload, both on the example's source folder (examples/mods/bloodmoon_isle/mods),
+      not on a scenario generated from the downloaded ZIP
+    scenarios_passed: 17
+lua_read: full
+notes:
+- Backfilled on 2026-12-20 from the orchestrator's review notes when review records were introduced; the oymap binary
+  used is not known.
+- 'game.commit is the checkout''s HEAD that day; the content mod work was uncommitted on top of it (modified: true).'
+- 'Later checks (2026-12-20 evening, newer oymap): mod check reports 24 half-cook problems (1.1.0 predates cooking;
+  the game loads it uncooked) and the strict audit of bloodmoonisle.odm 5 errors on the boat copied from Evenmorn (its
+  copy list was not in the ZIP). Both are resolved in 1.1.1; 1.1.0 still loads and plays in the game of that evening (DF, EF2-D checks).'

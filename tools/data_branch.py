@@ -4,8 +4,9 @@
     python3 tools/data_branch.py get <folder>          # its files into <folder> (empty when there is no branch)
     python3 tools/data_branch.py put <file>...         # commit the files (by name) and push; prints changed=...
 
-It holds comments.json (tools/build_comments.py) and the last signed index.json with index.json.sig (publish.yml),
-flat, one commit per change. Writes go through git plumbing, so the main checkout stays on main.
+It holds comments.json (tools/build_comments.py), the last signed index.json with index.json.sig, and
+release_cache.json, every published release's metadata by SHA-256 (tools/build_site.py; publish.yml), flat, one
+commit per change. Writes go through git plumbing, so the main checkout stays on main.
 """
 import os
 import subprocess

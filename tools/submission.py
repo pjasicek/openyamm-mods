@@ -71,6 +71,8 @@ def form_errors(fields):
     for key, label in (("repository", "Mod repository"), ("url", "Release ZIP URL")):
         if not re.match(r"^https://[^\s\"'<>]+$", fields[key]) or len(fields[key]) > 300:
             errors.append(f"{label} must be an HTTPS URL")
+        elif lib.client_url_problem(fields[key]):
+            errors.append(f"{label}: the game cannot read this address: {lib.client_url_problem(fields[key])}")
     if len(fields["contact"]) > 120:
         errors.append("Contact is longer than 120 characters")
     if not re.search(r"^- \[[xX]\] ", fields.get("rights", ""), re.MULTILINE):
@@ -144,13 +146,17 @@ def prepare(args):
 
     check = lib.Report(f"{mod_id} {version}")
     result = lib.check_release_zip(zip_path, mod_id, version, check)
+    if result and result["manifest"]:
+        manifest = result["manifest"]
+        check.notes.append(f"mod.yml: {manifest.get('name')!r} by {manifest.get('author', '?')!r}, api "
+                           f"{manifest.get('api')}, worlds {', '.join(manifest.get('worlds', [])) or '-'}")
+        # The rest of the registry: an add-on's target is listed, the numbers are clear of other mods'.
+        registry_ids = {path.stem for path in lib.ROOT.joinpath("mods").glob("*.yml")}
+        lib.check_registry_fit(mod_id, lib.release_metadata(release, result), check, registry_ids,
+                               lib.published_allocations(check))
     report.errors.extend(check.errors)
     report.warnings.extend(check.warnings)
     report.notes.extend(check.notes)
-    if result and result["manifest"]:
-        manifest = result["manifest"]
-        report.notes.append(f"mod.yml: {manifest.get('name')!r} by {manifest.get('author', '?')!r}, api "
-                            f"{manifest.get('api')}, worlds {', '.join(manifest.get('worlds', [])) or '-'}")
     meta["check_ok"] = check.ok
     return finish()
 

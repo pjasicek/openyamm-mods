@@ -1,12 +1,22 @@
 # Review agent brief: "review pending mods"
 
 The registry's owner asks an agent to "review pending mods" (or names one pull request). The agent reviews, tests and
-decides, and carries out the decision with the owner's `gh` login: it approves the check run, merges, and approves the
-`publish` deployment. The owner does none of this by hand; they read the agent's one-line report and may overrule it.
+decides, and carries out the decision with the owner's `gh` login: it approves the check run, writes the review
+record, merges, and approves the `publish` deployment. The owner does none of this by hand; they read the agent's
+one-line report and may overrule it.
 
-The agent works on the owner's machine with two checkouts: this registry (`<registry>`) and OpenYAMM with a built
-game and Map Studio (`<openyamm>`). It follows OpenYAMM's `AGENTS.md` for game runs (memory caps through
-`tools/heavy.sh`, its own processes only, scripts instead of long shell chains).
+The agent works on the owner's machine with two checkouts: this registry (`<registry>`, on `main`, clean) and OpenYAMM
+with a built game and Map Studio (`<openyamm>`). It follows OpenYAMM's `AGENTS.md` for game runs (memory caps through
+`tools/heavy.sh`, its own processes only, scripts instead of long shell chains). `<work>` is a new folder for one
+review, outside both checkouts.
+
+A review ends with **three recorded results** (section 8, `reviews/<id>/<version>.yml`):
+
+| Result | What it is | Where it comes from |
+|---|---|---|
+| Package check | the ZIP as data: size, SHA-256, ZIP safety and the game's file rules (MP3 music only in `assets/music/`), `mod.yml` (with `lua_api`), `listing.yml` and its images, the game's address rules, the cook rules, an add-on's target, the numbers against every other mod in the registry (`allocations.json` plus releases not published yet) | the pull request's "Registry check" (`tools/check_pr.py`) and the same rules on the review's own download (section 3) |
+| Studio check | `oymap mod check` with no problems and `oymap audit` with no errors on each new map | section 5, steps 1 and 2 |
+| Gameplay review | the game plays the mod under Standard and under MAW, with a save and a reload | section 5, steps 3 and 4 |
 
 When in doubt about admission (section 2), the agent does not guess: it leaves the pull request open, comments nothing,
 and asks the owner one question with a two-line summary of the mod.
@@ -16,6 +26,7 @@ and asks the owner one question with a two-line summary of the mod.
 ```sh
 gh pr list --repo pjasicek/openyamm-mods --state open --json number,title,headRefName,author,url
 gh pr checks <number> --repo pjasicek/openyamm-mods
+gh pr view <number> --repo pjasicek/openyamm-mods --json files,commits,comments
 ```
 
 A bot-opened pull request's "Registry check" waits for approval (run status `action_required`): approve it with
@@ -23,8 +34,13 @@ A bot-opened pull request's "Registry check" waits for approval (run status `act
 pjasicek/openyamm-mods --branch <head branch>` gives the id); it is read-only and holds no secret.
 
 Review the pull requests whose "Registry check" passed and that have no verdict comment newer than their last commit.
-A pull request whose check failed gets no review: the bot has already told the modder what to fix. A pull request
-that changes files outside `mods/` is the owner's own business: skip it.
+A pull request whose check failed gets no review: the bot has already told the modder what to fix.
+
+A reviewable pull request changes one `mods/<id>.yml` and nothing else, except a `reviews/<id>/<version>.yml` that an
+earlier run of this review pushed. Skip, as the owner's own business, a pull request that changes any file outside
+`mods/` and `reviews/` (tools, workflows, schemas, the site): never run tools from its branch. A review record that
+the review did not write itself (`git log origin/main..review/<number> -- reviews/` after section 3's fetch names its
+author) is "changes requested": only the review writes records.
 
 ## 2. Admission: does it belong in the official registry?
 
@@ -48,29 +64,53 @@ Reject, with the reason:
 - a mod that needs a mod that is not in the registry;
 - anything offensive, hateful or sexual, anything that targets real people, and listing claims the files do not keep.
 
-## 3. Fetch the release
+## 3. Fetch the release: one fixture
 
 ```sh
+git -C <registry> pull --ff-only origin main
 git -C <registry> fetch origin pull/<number>/head:review/<number>
-python3 <registry>/tools/fetch_release.py mods/<id>.yml --ref review/<number> --version <version> \
-    --unpack <work>/<id>-<version> --zip <work>/<id>-<version>.zip
+git -C <registry> diff --name-only origin/main...review/<number>
+python3 <registry>/tools/review_fixture.py <id> <version> --ref review/<number> --out <work>/fixture \
+    --previous <work>/previous --zip <work>/<id>-<version>.zip
 ```
 
-`fetch_release.py` downloads the ZIP, checks the pinned size and SHA-256 and every CI rule, and unpacks it with the
-registry's own safe writer into a new folder. If the hash or a rule fails, stop: verdict "reject" with the reason.
-Never run anything from the ZIP outside the game.
+The `diff` must list `mods/<id>.yml` only (section 1). `review_fixture.py` downloads the candidate, checks the pinned
+size and SHA-256 and every rule of the Registry check (ZIP safety, `mod.yml`, `listing.yml` and its images, the cook
+rules of `tools/cook_check.py`, which `check_release_zip` in `tools/registry_lib.py` runs as CI does), prints that
+check (its warnings and notes are part of the review) and unpacks the ZIP with the registry's own safe writer. If the hash or a rule fails, nothing is unpacked: stop, verdict "reject" or
+"changes requested" with the reason. Never run anything from the ZIP outside the game.
+
+`<work>/fixture` is the mods folder of every later step:
+
+- `<id>/`: the candidate;
+- one folder for each mod it requires, and for what those require: approved releases chosen together, each the
+  newest that meets every requirement of every chosen release at once (minimum and `below`), going back to an older
+  release when a later requirement needs that; a required mod that is not in the registry stops the tool
+  (admission, reject), and so does a set no approved releases meet (changes requested: the bounds cannot be met);
+- for a translation add-on, the mod it translates;
+- `enabled.yml`: all of them, each after the mods it needs.
+
+`<work>/previous/<id>` is the newest earlier approved release, for the diff; a first release has none.
+`tools/fetch_release.py mods/<id>.yml --version <version> --unpack <folder>` still fetches one release alone.
 
 ## 4. Security read
 
-If `mods/<id>.yml` on `main` has an earlier release, fetch that one too (`--ref origin/main --version <old>`) and
-diff the two folders; for a first release the whole mod is the diff.
+Diff the earlier release against the candidate; for a first release the whole mod is the diff:
+
+```sh
+git diff --no-index --stat <work>/previous/<id> <work>/fixture/<id>
+```
 
 - **Files:** only the types and sizes the game allows (the check enforces them; a near-limit size needs a reason).
   New file types or large growth in an update need a reason.
 - **Lua:** read every script in full, old and new. Reject file or network access attempts, `load`-like tricks,
-  encoded or obfuscated text, very long string blobs, loops that cannot end, and calls outside the documented
-  `evt` API (`<openyamm>/devdocs/plans/MOD_LUA_API.md`, `oymap event-functions`). The game sandboxes scripts and caps
-  their run time; an attempt to get around that is a reject even if it fails.
+  encoded or obfuscated text, very long string blobs, loops that cannot end, and every call outside the mod Lua API.
+  The API is one list, `<openyamm>/game/events/ModLuaApi.yml` (each name with its kind, scope, arguments and
+  ownership rules); `<openyamm>/openyamm-studio/build/oymap event-functions --mod` prints its names, and
+  `oymap mod check` (section 5) reads the mod's scripts against it. `<openyamm>/devdocs/plans/MOD_LUA_API.md` is
+  background only: it also lists proposed and internal functions, so a name found only there is not allowed. The
+  game sandboxes scripts and caps their run time; an attempt to get around that is a reject even if it fails. The
+  record (section 8) stores the API revision the scripts were read against.
 - **Tables:** new records stay in the mod's own `idRanges`; patches of shipped records (`expect`) match what the
   listing says and do not quietly rebalance the base game.
 - **Binary files** (maps, models, textures, sounds, images): the game's hardened readers take them, but look at each
@@ -78,60 +118,165 @@ diff the two folders; for a first release the whole mod is the diff.
 
 ## 5. Test it
 
-1. `<openyamm>/openyamm-studio/build/oymap mod check <work>/<id>-<version>/<root> --assets <openyamm>/assets_dev
-   --mods <registry mods folder> --json` must report no problems (`<root>` is the mod folder in the ZIP; the mods
-   folder holds every other registry mod, to catch conflicts).
-2. `oymap audit <map> --world <w> --assets <openyamm>/assets_dev --mount <staged mount> --strict --reach --dressing`
-   on each map the mod adds (`oymap mod stage` gives the mount): no errors.
-3. A scenario from `<openyamm>/tests/scenarios/mods/check_template.yml` (`oymap mod check --scenario` writes it):
-   the mod is on, every map it adds or changes loads, a save and a load. Add the quest's start and hand-in when that
-   is cheap. Run it with `tools/heavy.sh 6 timeout 600 ./build/game/openyamm --headless-run-scenario <scenario>
-   --scenario-no-color` from `<openyamm>`. It must pass; read the log's warnings about the mod.
-4. The same scenario under the MAW ruleset (see `<openyamm>/tests/scenarios/README.md`, "Mods"): it must pass too.
-   Read `mod check`'s MAW lines: items, artifacts, relics and maps marked "derived" are fine, but a strong item
-   (an artifact, a relic, a quest reward) should carry its own MAW entry; ask for one in the verdict if it does not.
-5. A desktop tour (`<openyamm>/tools/run_game.py --isolated review_<id> --mods <fixture mods folder>`, HUD off) with
-   screenshots of each new map's arrival and two or three spots the listing names. Look at them yourself.
+Every step uses the fixture. `O` is `<openyamm>/openyamm-studio/build/oymap`, `A` is `<openyamm>/assets_dev`, `M` is
+`<work>/fixture/<id>`.
+
+1. **Studio check, the mod.**
+
+   ```sh
+   $O mod check $M --assets $A --mods <work>/fixture --json --scenario <work>/check.yml > <work>/check.json
+   ```
+
+   Exit status 0, `"clean": true`, no `problems`, no `conflicts`. Read the `warnings`. `--scenario` also writes
+   `<work>/check_mods/enabled.yml`; the scenario copies in the fixture's own folders of the mod and of what it needs
+   (`mods.extra`), which step 3 checks. The check carries the cook
+   rules: a half or stale Android cook (a cooked texture without its counterpart in the other profile, or cooked from
+   another source) is a problem, so a refusal; a model with raw PNG textures or portrait frames without a face atlas
+   is only a note (`notes`), never a reason to refuse. Read the `maw` lines: items, artifacts, relics and maps
+   marked "derived" are fine, but a strong item (an artifact, a relic, a quest reward) should carry its own MAW
+   entry; ask for one in the verdict if it does not.
+
+2. **Studio check, each new map.** `mod stage` writes the mod's records into a mount's tables; `review_mount.py`
+   adds the new maps of `check.json` where their world keeps maps, and prints the audit commands:
+
+   ```sh
+   $O mod stage $M --assets $A --mount <work>/mount
+   python3 <registry>/tools/review_mount.py $M --check <work>/check.json --mount <work>/mount
+   <openyamm>/tools/heavy.sh 8 $O audit <map file> --world <world> --assets $A --mount <work>/mount \
+       --strict --reach --dressing
+   ```
+
+   Each audit: exit status 0, no `error` line.
+
+3. **Gameplay under Standard, with a save and a reload.**
+
+   ```sh
+   python3 <registry>/tools/review_scenarios.py <work>/check.yml --fixture <work>/fixture --out <work>
+   ```
+
+   It writes `<work>/review_standard.yml` and `<work>/review_maw.yml` from Studio's scenario (a new game, every map
+   the mod adds or changes loaded, a save, its load): run on the review fixture itself (`mods: {fixture:
+   <work>/fixture}`), with every mod of the fixture checked on after the new game and again after the reload. It
+   refuses a scenario whose `extra` folders are not the fixture's own (the Studio check then read other bytes), a
+   fixture mod the check did not read, and a scenario without a save and a load. Add the quest's start and hand-in
+   to both files by hand when that is cheap. Run from `<openyamm>` (never `--set` before `--headless-run-scenario`):
+
+   ```sh
+   tools/heavy.sh 6 timeout 600 ./build/game/openyamm --headless-validate-scenario <work>/review_standard.yml \
+       --scenario-no-color
+   tools/heavy.sh 6 timeout 600 ./build/game/openyamm --headless-run-scenario <work>/review_standard.yml \
+       --scenario-no-color
+   ```
+
+   The last line must be `Scenario passed: ...`; read the log's warnings about the mod.
+
+4. **Gameplay under MAW.** The same two commands on `<work>/review_maw.yml` (a new game with `ruleset: {id: maw}`,
+   the party immortal, the ruleset checked after the reload). It must pass too.
+
+5. **A desktop tour**, HUD off, with screenshots of each new map's arrival and two or three spots the listing names.
+   Write `<work>/tour_<stem>.yml` per map (positions from the mod's own files: `tables/transport_locations.yml`,
+   the `to:` of its map additions, `evt.MoveToMap` in its scripts, the scene's `party_start_points`):
+
+   ```yaml
+   output_dir: <work>/shots
+   settle_seconds: 2
+   exit: true
+   shots:
+     - {name: arrival, position: [x, y, z + 160], yaw: <radians>, pitch: 0, commands: ["render hud off"]}
+   ```
+
+   ```sh
+   tools/heavy.sh 6 timeout 600 tools/run_game.sh --isolated review_<id>_<stem> --world <world> --map <map file> \
+       --mods <work>/fixture --set video.vsync=true --set debug.screenshot_tour_path=<work>/tour_<stem>.yml \
+       --warmup 1 --seconds 60
+   ```
+
+   (`--warmup 1`: a short tour's `exit: true` otherwise closes the game during the default warmup, which the
+   launcher reports as a failed run.) Look at every picture yourself.
+
+**A translation add-on** has no maps and no scripts. Step 1 runs on the add-on (`$O mod check <work>/fixture/<id>
+--assets $A --mods <work>/fixture --json`, the mod it translates beside it); step 2 is skipped. The add-on's own
+`--scenario` loads no map, so for steps 3 and 4 write the scenario from the mod it translates, `$O mod check
+<work>/fixture/<target> --assets $A --mods <work>/fixture --json --scenario <work>/check.yml`, and run
+`review_scenarios.py <work>/check.yml --fixture <work>/fixture --out <work>`: the fixture holds the add-on, so the
+target's maps load with both on and both are checked on before and after the reload (it refuses the add-on's own
+scenario). Scenarios do not choose a language: read the text in step 5's tour with `--set
+gameplay.language=<language>`, and read the whole catalogue (section 6 applies to its text).
+
+**Waiting on OpenYAMM, as of 2026-12-20:** `oymap mod check` on an add-on compares the catalogue with the add-on's
+own (empty) texts, so every entry is reported as "translates a text the mod does not have (stale)" (package SP2,
+second-round finding S3#4). Until that lands, those warnings on an add-on are not a reason for changes requested;
+check the entries against the target's texts by reading them.
 
 ## 6. Look at the listing
 
 Every listing image at full size; the summary, description, bullet points and captions: plain, honest, every bullet
 in the files, screenshots taken in OpenYAMM, nothing ripped from other games (MM9, Heroes or other games' art that
-OpenYAMM does not ship is a reject).
+OpenYAMM does not ship is a reject). A translation add-on without `listing.yml` is listed from its target's preview
+and its languages; there is nothing to look at but its name and description in `mod.yml`.
 
 ## 7. Fix what is clerical
 
-Push small fixes to the pull request branch (`git push origin review/<number>:submission/issue-<n>`, or comment if it
-comes from a fork): a URL that redirects to the same file, a tag, a contact's format. Never change the ZIP, its hash or
-anything the modder must decide: those go into the verdict as requests.
+Small fixes to `mods/<id>.yml` (a URL that redirects to the same file, a contact's format) go into the pull request
+with the record: make them in section 8's worktree before its commit. Never change the ZIP, its hash or anything the
+modder must decide: those go into the verdict as requests. A pull request from a fork that the owner cannot push to
+gets its fixes as requests too.
 
-## 8. Decide and carry it out
+## 8. Decide, record and carry it out
 
-Post one comment on the pull request (`gh pr comment <number> --body-file <file>`), under 300 words, starting with
-exactly one of:
+Post one comment on the pull request (`gh pr comment <number> --repo pjasicek/openyamm-mods --body-file <file>`),
+under 300 words, starting with exactly one of:
 
-- **Verdict: approve.** Then what the mod adds (from the files), the test results, the Lua read, the images checked.
+- **Verdict: approve.** Then what the mod adds (from the files), the three results, the Lua read, the images checked.
 - **Verdict: changes requested.** Each item actionable; a new release (a new version) is needed for anything in the ZIP.
 - **Verdict: reject.** The admission or security reason. Close the pull request (`gh pr close <number>`) and the
   submission issue.
 
-On approve, carry it out:
+Only an approved release gets a record: the publish step refuses a release without one whose ZIP matches and whose
+three results all passed, so a record is never written to make a failing review pass. On approve, write it into the
+pull request (a worktree of its branch, brought up to `main` so that it holds the current tools and entries):
+
+```sh
+git -C <registry> worktree add <work>/pr review/<number>
+git -C <work>/pr merge --no-edit origin/main
+python3 <work>/pr/tools/review_record.py <id> <version> --openyamm <openyamm> --fixture <work>/fixture \
+    --zip <work>/<id>-<version>.zip --pr <number> --package-check pass --studio-check pass --standard pass \
+    --maw pass --save-load pass --scenarios 2 --lua-read full \
+    --reviewer "agent:<name> for github:<owner>"
+git -C <work>/pr add reviews/<id>/<version>.yml
+git -C <work>/pr commit -m "Review record of <id> <version>"
+python3 <work>/pr/tools/check_pr.py --base origin/main
+git -C <work>/pr push origin HEAD:<head branch>
+gh pr checks <number> --repo pjasicek/openyamm-mods --watch
+```
+
+`review_record.py` fills in the rest itself: the pinned SHA-256 and size (`--zip` must be that file), the game's
+commit, version and whether the checkout was modified, the `oymap` binary's SHA-256, the Lua API revision
+(`ModLuaApi.yml`: api, features, the file's SHA-256), the fixture's version of each mod the candidate needs,
+directly or through another needed mod (`direct: false`), the date. `--lua-read none` is for a mod without
+scripts; `--note <text>` records anything unusual; `--replace` rewrites the record after the modder pushed again.
+`check_pr.py` must end with "Registry check: passed" and "the review record of <id> <version> matches its release";
+run after `main` was merged in, it also compares the numbers with every release merged since the first check (a
+concurrent submission), published or not. Then the pull request's own "Registry check" must pass on the pushed
+commit (approve the run as in section 1 if it waits). Then merge and publish:
 
 ```sh
 gh pr merge <number> --repo pjasicek/openyamm-mods --squash --delete-branch
 # the merge starts Publish; wait for its sign job to ask for the publish environment, then approve it:
-gh run list --repo pjasicek/openyamm-mods --workflow publish.yml --limit 1 --json databaseId,status
+gh run list --repo pjasicek/openyamm-mods --workflow publish.yml --limit 1 --json databaseId,status,headSha
 gh api repos/pjasicek/openyamm-mods/actions/runs/<run id>/pending_deployments \
     --jq '.[].environment.id'
 gh api -X POST repos/pjasicek/openyamm-mods/actions/runs/<run id>/pending_deployments \
     -F 'environment_ids[]=<environment id>' -f state=approved -f comment='Approved after review of #<number>'
+git -C <registry> worktree remove <work>/pr
+git -C <registry> branch -D review/<number>
 ```
 
 Approve only the run started by your own merge (its head commit is the merge commit). Then check the result:
-`https://mods.jasicek.net/index.json` lists the new version, the mod's page loads, and the mirror ZIP's SHA-256
-matches the entry.
+`https://mods.jasicek.net/index.json` lists the new version, the mod's page loads, the mirror ZIP's SHA-256 matches
+the entry, and `https://mods.jasicek.net/allocations.json` lists the mod's id ranges and map numbers.
 
 ## 9. Report to the owner
 
-One line per pull request: mod, version, verdict, the reason in a few words, link. Then anything you asked or left
-open. Keep the work folder until the owner has read the report.
+One line per pull request: mod, version, verdict, the three results, the reason in a few words, link. Then anything
+you asked or left open. Keep the work folder until the owner has read the report.

@@ -64,7 +64,7 @@
             "minItems": 1,
             "items": {
               "type": "object",
-              "required": ["version", "api", "worlds", "requires", "save_schema", "size", "sha256", "urls",
+              "required": ["version", "api", "worlds", "requires", "save_schema", "lua_api", "size", "sha256", "urls",
                            "published"],
               "properties": {
                 "version": {"type": "string"},
@@ -73,9 +73,24 @@
                 "requires": {
                   "type": "array",
                   "items": {"type": "object", "required": ["mod", "version"],
-                            "properties": {"mod": {"type": "string"}, "version": {"type": "string"}}}
+                            "properties": {"mod": {"type": "string"}, "version": {"type": "string"},
+                                           "below": {"type": "string",
+                                                     "description": "Optional: the first version that no longer fits."}}}
                 },
                 "save_schema": {"type": ["integer", "null"]},
+                "lua_api": {
+                  "description": "mod.yml lua_api: the mod Lua API (game/events/ModLuaApi.yml) the release's scripts need, or null when it declares none (it needs no more than its api). The game installs and activates it only when its contract has the same major version, at least this minor, and each listed feature at least at its revision (ContentModSelection contentModLuaApiProblem).",
+                  "oneOf": [
+                    {"type": "null"},
+                    {"type": "object", "required": ["version", "features"], "additionalProperties": false,
+                     "properties": {
+                       "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+$"},
+                       "features": {"type": "object",
+                                    "propertyNames": {"pattern": "^[a-z0-9_]+$"},
+                                    "additionalProperties": {"type": "integer", "minimum": 1}}
+                     }}
+                  ]
+                },
                 "size": {"type": "integer"},
                 "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
                 "urls": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/url"},
@@ -89,6 +104,7 @@
     }
   },
   "$defs": {
-    "url": {"type": "string", "pattern": "^https://"}
+    "url": {"type": "string", "maxLength": 2048, "pattern": "^https://[a-z0-9.-]+([/?#][!#-;=?-\\[\\]_a-z~]*)?$",
+            "description": "The game's address rules (ModRegistry.cpp parseHttpsUrl; tools/registry_lib.py client_url_problem checks them fully): printable ASCII without \\ \" < > ` { } | ^, a host of lower-case letters, digits, dots and hyphens (no port, no user, no upper case)."}
   }
 }

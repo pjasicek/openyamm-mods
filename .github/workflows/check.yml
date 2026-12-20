@@ -1,6 +1,9 @@
-# The pull request check: downloads every release a pull request adds, checks its size and SHA-256, unpacks it
-# with strict safety rules and reads mod.yml, listing.yml and the listing images as data. Nothing from a ZIP is
-# executed. No secrets and a read-only token: never change this to pull_request_target.
+# The pull request check: runs the registry tools' tests (tests/, no network), then downloads every release a pull
+# request adds, checks its size and SHA-256, unpacks it with strict safety rules and reads mod.yml, listing.yml and
+# the listing images as data. Nothing from a ZIP is executed. No secrets and a read-only token: never change this to
+# pull_request_target. The tests run from the pull request's own tree; that is safe for the same reason: no secret
+# and a read-only token. They allow a release without its review record yet (the review adds it to the pull request
+# after this check passed); a record that is there must match. publish.yml runs them with REGISTRY_REQUIRE_REVIEWS=1.
 #
 # For a pull request opened by the submission bot (GITHUB_TOKEN), GitHub holds this run until the owner approves
 # it ("Approve workflows to run" on the pull request, or gh api -X POST repos/<repo>/actions/runs/<id>/approve);
@@ -34,6 +37,8 @@ jobs:
           python-version: "3.12"
       - name: Install the tools' packages
         run: python -m pip install --disable-pip-version-check --quiet -r tools/requirements.txt
+      - name: Test the registry tools
+        run: python -m unittest discover -s tests
       - name: Check the changed entries
         run: |
           git fetch --no-tags --quiet origin +refs/heads/main:refs/remotes/origin/main

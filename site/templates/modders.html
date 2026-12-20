@@ -31,22 +31,42 @@ example: true              # only for a mod made to teach: marked as an example,
   <h2>What a release ZIP may hold</h2>
   <ul>
     <li>One folder named after the mod's id, with <code>mod.yml</code> in it (or <code>mod.yml</code> at the top).</li>
-    <li>Only these file types: $extensions.</li>
+    <li>Only these file types: $extensions. Music tracks as <code>.mp3</code> directly in
+    <code>assets/music/</code>, at most 24 MiB each; under <code>cooked/</code> only the Android cook's
+    <code>cooked/android/assets/**.oytex</code>.</li>
     <li>No links, no absolute paths, no <code>..</code>, no two names that differ only in case.</li>
     <li>At most $max_zip_mib MiB packed, $max_unpacked_gib GiB unpacked and $max_entries files.</li>
+    <li>The release's download address, the repository and the listing's links as the game reads addresses:
+    <code>https://</code>, a lower-case host without a port or a user name, no spaces or quotes.</li>
   </ul>
+
+  <h2>Id ranges and map numbers</h2>
+  <p>New records live in the <code>idRanges</code> your <code>mod.yml</code> declares, and a new map takes a map
+  number. Two mods must not share either. <a href="${root}allocations.json">allocations.json</a> lists, for every
+  published mod, its id ranges per table and the numbers of its new maps; pick free ones before your first release.
+  The registry check refuses a release whose ranges or map numbers overlap another mod's, published or merged but not
+  published yet, and the publish refuses one that overlaps a release merged after the check.</p>
+
+  <h2>Translations</h2>
+  <p>A translation add-on (<code>translation_for</code> in its <code>mod.yml</code>) translates a mod already in the
+  registry. Its ZIP holds only <code>mod.yml</code> and <code>languages/&lt;language&gt;/text/mod.po</code>, and
+  optionally <code>listing.yml</code> with <code>listing/&lt;name&gt;.png</code>. Without a listing the registry lists
+  it with the translated mod's preview and its languages.</p>
 
   <h2>Compatibility</h2>
   <p><code>api</code> in <code>mod.yml</code> is the content API the mod is written against. A game reads every API
-  of its own major version with a minor at most its own, so a mod for 1.0 keeps working on every 1.x game. The mod
-  browser offers the newest release of a mod that fits the player's game and worlds.</p>
+  of its own major version with a minor at most its own, so a mod for 1.0 keeps working on every 1.x game. A mod
+  whose scripts need a newer mod Lua API declares it in <code>lua_api</code> (<code>version</code> and the
+  <code>features</code> revisions); the index carries it with each release. The mod browser offers the newest
+  release of a mod that fits the player's game and worlds.</p>
 
   <h2>Rules</h2>
   <ul>
     <li>Only content you made or have the right to share. No files taken from other games or other mods without
       permission.</li>
     <li>No offensive content and no misleading claims in the listing.</li>
-    <li>Every release is reviewed before it is listed: its scripts are read in full and the mod is played in the
-      game.</li>
+    <li>Every release is reviewed before it is listed, with three recorded results: the package check (the ZIP as
+      data), the Studio check (<code>oymap mod check</code> and <code>oymap audit</code> on each new map) and the
+      gameplay review (played under Standard and MAW, with a save and a reload). Its scripts are read in full.</li>
   </ul>
 </section>

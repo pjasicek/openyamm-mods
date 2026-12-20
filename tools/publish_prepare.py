@@ -2,11 +2,16 @@
 """The publish job's first step, the only one that writes to GitHub: mirrors every approved ZIP, reads download
 counts and opens each mod's discussion.
 
-    python3 tools/publish_prepare.py --state state.json
+    python3 tools/publish_prepare.py --state state.json [--data <data branch folder>]
+
+Before anything is written it refuses a release without a passing review record (registry_lib.require_reviews, the
+same gate tools/build_site.py applies again).
 
 - Mirror: every release in mods/*.yml is attached to a release of this repository tagged sha256-<hash>, as
   <id>-<version>.zip. Idempotent: an existing mirror is kept; a missing one is downloaded from the modder's URL,
-  checked against the pinned size and SHA-256, and uploaded.
+  checked against the pinned size and SHA-256, and uploaded. A release in the data branch's release_cache.json
+  (published before) whose mirror is gone and whose original cannot be fetched is a warning, not a failed publish.
+- Names: a mod's name comes from the cache; only a release the cache lacks is downloaded for it.
 - Download counts: the mirror's asset count plus the modder's asset count when that URL is a GitHub release.
 - Discussions and likes: one discussion per mod, its likes the thumbs-up reactions on its opening post, found by
   the marker <!-- openyamm-mod: <id> --> in its body, in the category of
@@ -200,11 +205,15 @@ def giscus_installed(repository, discussions, warnings):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--state", required=True, help="where to write state.json")
+    parser.add_argument("--data", help="the data branch's files: its release_cache.json saves downloads")
     args = parser.parse_args()
 
     settings = lib.load_settings()
     repository = settings["repository"]
     entries = lib.load_entries()
+    # The review gate comes before the first public write: no mirror or discussion for an unreviewed release.
+    lib.require_reviews(entries)
+    cache = lib.load_release_cache(Path(args.data)) if args.data else {}
     log, warnings = [], []
     state = {"mods": {}}
     names = {}
@@ -213,12 +222,24 @@ def main():
         for entry in entries:
             mod_state = {"releases": {}}
             for release in entry["releases"]:
-                mirror = ensure_mirror(repository, entry["id"], release, workdir, log)
+                try:
+                    mirror = ensure_mirror(repository, entry["id"], release, workdir, log)
+                except lib.RegistryError as error:
+                    # A release read and published before keeps its listing; only a new one must be mirrored now.
+                    if release["sha256"] not in cache:
+                        raise
+                    warnings.append(f"{entry['id']} {release['version']}: no mirror and the original cannot be "
+                                    f"fetched ({error}); it stays listed with its original URL")
+                    continue
                 mirror["downloads"] += original_downloads(release["url"])
                 mod_state["releases"][release["version"]] = mirror
             newest = max(entry["releases"], key=lambda r: lib.version_key(r["version"]))
-            names[entry["id"]] = mod_name(entry["id"], newest, mod_state["releases"][newest["version"]]["url"],
-                                          workdir)
+            cached = cache.get(newest["sha256"])
+            if cached and cached.get("name"):
+                names[entry["id"]] = cached["name"]
+            else:
+                url = (mod_state["releases"].get(newest["version"]) or {}).get("url", newest["url"])
+                names[entry["id"]] = mod_name(entry["id"], newest, url, workdir)
             state["mods"][entry["id"]] = mod_state
         repository_id, discussions = ensure_discussions(repository, settings, names, log, warnings)
         state["repository_id"] = repository_id

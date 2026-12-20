@@ -1,0 +1,19 @@
+# Real `oymap mod check --scenario` output (OpenYAMM ae444a867e with uncommitted work, oymap built 2026-12-20, SHA-256
+# cb78d5cb278de5a5...), kept verbatim for tests/test_registry.py (ReviewScenarioTests). The tests replace `prefix`
+# with their own temporary folder, where they lay out the review fixtures below with stub mod.yml files.
+# Commands (O = openyamm-studio/build/oymap, A = assets_dev, fixtures copied from the game repository's
+# examples/mods/bloodmoon_isle and tests/scenarios/mods/fixtures/content_two_mods, plus a German add-on):
+#   standalone:   $O mod check fx/standalone/bloodmoon_isle --assets $A --mods fx/standalone --json --scenario work/standalone/check.yml
+#   two:          $O mod check fx/two/fc_trader --assets $A --mods fx/two --json --scenario work/two/check.yml
+#   addon:        $O mod check fx/addon/bloodmoon_isle_de --assets $A --mods fx/addon --json --scenario work/addon/check.yml
+#   addon_target: $O mod check fx/addon/bloodmoon_isle --assets $A --mods fx/addon --json --scenario work/addon_target/check.yml
+prefix: /tmp/claude-1000/s/358260606292/scratchpad/RX2/
+fixtures:
+  standalone:
+    - {id: bloodmoon_isle, version: "1.1.0"}
+  two:
+    - {id: bloodmoon_isle, version: "1.1.0"}
+    - {id: fc_trader, version: "1.0.0", requires: bloodmoon_isle}
+  addon:
+    - {id: bloodmoon_isle, version: "1.1.0"}
+    - {id: bloodmoon_isle_de, version: "1.0.0", translation_for: bloodmoon_isle}

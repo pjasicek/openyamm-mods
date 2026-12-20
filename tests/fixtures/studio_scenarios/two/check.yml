@@ -1,0 +1,33 @@
+# The headless game check of content mod fc_trader 1.0.0, written by oymap mod check --scenario
+# (tests/scenarios/mods/check_template.yml is its example). The run's mods folder holds the mod and the mods it
+# requires and nothing else: the game copies each folder under `extra` beside the fixture, whose enabled.yml turns
+# them on in order. A new game, each map the mod brings or changes loaded, a save, its load, and the mod and
+# the map checked again.
+id: mods.check.fc_trader
+title: "Content mod fc_trader 1.0.0: on, every map it touches loads, a save loads"
+world: mm7
+mode: faithful
+tags: [mods, check]
+mods:
+  fixture: "/tmp/claude-1000/s/358260606292/scratchpad/RX2/work/two/check_mods"
+  extra:
+    - "/tmp/claude-1000/s/358260606292/scratchpad/RX2/fx/two/bloodmoon_isle"
+    - "/tmp/claude-1000/s/358260606292/scratchpad/RX2/fx/two/fc_trader"
+steps:
+  - new_game_flow: {start_map: out09.odm}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "fc_trader 1.0.0: on, content mod"}
+  - load_map: {map: fc_den.blv}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: fc_den.blv}
+  - load_map: {map: bloodmoonisle.odm}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: bloodmoonisle.odm}
+  - load_map: {map: out09.odm}
+  - advance_runtime: {seconds: 0.5}
+  - assert: {map: out09.odm}
+  - save_game: {name: mod_check}
+  - load_game: {name: mod_check}
+  - advance_runtime: {seconds: 0.5}
+  - console: {line: mods, expect_contains: "fc_trader 1.0.0: on, content mod"}
+  - assert: {map: out09.odm}

@@ -42,8 +42,12 @@ def main():
     report = lib.Report(f"{entry['id']} {release['version']}")
     result = lib.check_release(entry["id"], release, report, unpack_to=unpack, keep_zip=args.zip)
     print(report.markdown())
-    if result and unpack:
+    if unpack and result and report.ok:
         print(f"unpacked to {unpack} (mod folder: {result['prefix'] or 'top'})")
+    elif unpack:
+        # A release that failed its check is never unpacked: leave no empty folder behind.
+        unpack.rmdir()
+        print(f"not unpacked: {entry['id']} {release['version']} failed its check")
     return 0 if report.ok else 1
 
 
