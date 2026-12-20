@@ -28,10 +28,13 @@ VERSION_PATTERN = re.compile(r"^[0-9]+(\.[0-9]+){0,2}$")
 API_PATTERN = re.compile(r"^[0-9]+\.[0-9]+$")
 SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
 
-# Caps. A ZIP over these is refused before anything else is read.
+# Caps. A ZIP over these is refused before anything else is read. The file count, the largest file and the unpacked
+# total are the game installer's (engine/ModFileRules.h in the OpenYAMM repository), so the registry never lists a ZIP
+# the game would refuse.
 MAX_ZIP_BYTES = 512 * 1024 * 1024
-MAX_ENTRIES = 10000
-MAX_UNPACKED_BYTES = 2 * 1024 * 1024 * 1024
+MAX_ENTRIES = 4096
+MAX_FILE_BYTES = 256 * 1024 * 1024
+MAX_UNPACKED_BYTES = 1024 * 1024 * 1024
 MAX_PATH_LENGTH = 200
 MAX_MANIFEST_BYTES = 256 * 1024
 MAX_LISTING_BYTES = 32 * 1024
@@ -39,8 +42,9 @@ MAX_IMAGE_BYTES = 8 * 1024 * 1024
 
 # What a format 2 content mod holds: its manifest, tables, map operations and scene files (yml), event scripts (lua),
 # maps (blv, odm) and their companions (lighting, lamps, landshade, nav, render), translations (po), images (png),
-# sounds (wav), models (glb), texture containers (oytex) and notes (txt, md). Anything else is refused.
-ALLOWED_EXTENSIONS = (".yml", ".yaml", ".lua", ".blv", ".odm", ".lighting", ".lamps", ".landshade", ".nav", ".render",
+# sounds (wav), models (glb), texture containers (oytex) and notes (txt, md): the game's ModFileExtensions. Anything
+# else is refused.
+ALLOWED_EXTENSIONS = (".yml", ".lua", ".blv", ".odm", ".lighting", ".lamps", ".landshade", ".nav", ".render",
                       ".po", ".png", ".wav", ".glb", ".oytex", ".txt", ".md")
 
 # Hosts whose share links usually return an HTML page instead of the file, or break when the owner moves it.
@@ -281,6 +285,9 @@ class ModZip:
                 continue
             if not clean.lower().endswith(ALLOWED_EXTENSIONS):
                 self.errors.append(f"{name}: file type not allowed (allowed: {', '.join(ALLOWED_EXTENSIONS)})")
+                continue
+            if info.file_size > MAX_FILE_BYTES:
+                self.errors.append(f"{name}: {info.file_size} bytes; the cap per file is {MAX_FILE_BYTES}")
                 continue
             total += info.file_size
             self.files[clean] = info

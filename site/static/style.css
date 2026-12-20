@@ -161,6 +161,12 @@ button.tag[aria-pressed="true"] { color: #1a140d; background: var(--gold); borde
 .card h3 a { color: var(--gold-2); }
 .by { color: var(--dim); font-size: 0.85rem; }
 .card .summary { margin: 0; color: var(--text); flex: 1; }
+.badge {
+  display: inline-block; vertical-align: middle; margin-left: 0.4em; padding: 0.05em 0.5em;
+  border: 1px solid var(--line-2); border-radius: 3px; background: var(--panel-2);
+  color: var(--muted); font: 600 0.72rem/1.5 var(--sans); letter-spacing: 0.06em; text-transform: uppercase;
+}
+h1 .badge { font-size: 0.85rem; }
 .meta { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; color: var(--muted); font-size: 0.85rem; }
 .likes { color: var(--gold-2); }
 .giscus-wrap { margin: 1rem 0 0.5rem; min-height: 6rem; }

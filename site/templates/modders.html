@@ -5,7 +5,8 @@
   <code>oymap mod check</code> checks a mod before you share it.</p>
   <p>The modding guide is in the game's repository: <a href="$modding_docs_url">devdocs/modding</a>. It is published
   with the next OpenYAMM release. The example mod, Bloodmoon Isle, is listed here; its
-  <a href="https://github.com/pjasicek/openyamm-mod-bloodmoon-isle">repository</a> shows how a mod is published.</p>
+  <a href="https://github.com/pjasicek/openyamm-mod-bloodmoon-isle">repository</a> is a GitHub template with the
+  layout of a mod repository, and <code>oymap mod new</code> writes the same layout.</p>
 
   <h2>The listing</h2>
   <p>A mod presents itself with <code>listing.yml</code> beside its <code>mod.yml</code>, and its images in a
@@ -20,7 +21,8 @@ tags: [quest, map]         # 1 to 6 from the list below
 preview: listing/preview.png      # PNG, 16:9, 1280x720 to 1920x1080
 gallery:                          # at most 8 PNGs, 16:9, 960x540 to 1920x1080
   - {image: listing/shrine.png, caption: "The shrine at dusk"}
-links: {source: "https://github.com/you/your-mod"}</code></pre>
+links: {source: "https://github.com/you/your-mod"}
+example: true              # only for a mod made to teach: marked as an example, listed last</code></pre>
   <p>Tags: $tags.</p>
   <p>The schema is <a href="https://github.com/$repository/blob/main/schema/listing.schema.json">schema/listing.schema.json</a>.
   Images are re-encoded by the registry; the game never decodes a modder's own image file. Screenshots look best taken

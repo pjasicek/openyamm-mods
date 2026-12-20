@@ -13,9 +13,13 @@ trying the flow, and the owner may hold submissions until that release.
   [schema/listing.schema.json](schema/listing.schema.json) and on the website's
   [For modders](https://pjasicek.github.io/openyamm-mods/modders/) page.
 - Pack one ZIP with one folder named after the mod's id (or `mod.yml` at the top). It may hold only these file types:
-  `yml yaml lua blv odm lighting lamps landshade nav render po png wav glb oytex txt md`. No links, no absolute paths,
-  no `..`, no two names that differ only in case; at most 512 MiB packed, 2 GiB unpacked and 10000 files. Name a
-  licence file `LICENSE.txt` or `LICENSE.md`.
+  `yml lua blv odm lighting lamps landshade nav render po png wav glb oytex txt md`. No links, no absolute paths,
+  no `..`, no two names that differ only in case; at most 512 MiB packed, 1 GiB unpacked, 256 MiB a file and 4096
+  files (the game's own installer limits). Name a licence file `LICENSE.txt` or `LICENSE.md`. OpenYAMM's
+  `oymap mod zip <mod folder> --out dist` makes such a ZIP after the game's own checks, with the same bytes every
+  time.
+- A mod made to teach rather than to play sets `example: true` in its listing: the site and the game mark it as an
+  example and list it after the others.
 - Put the ZIP on a release of your own GitHub, GitLab or Codeberg repository. Any HTTPS link that returns the ZIP
   itself works; Google Drive and Dropbox links are discouraged (they show a warning page for large files and break
   when you move the file).
@@ -24,7 +28,9 @@ trying the flow, and the owner may hold submissions until that release.
 
 Open the [submission form](https://github.com/pjasicek/openyamm-mods/issues/new?template=submit-mod.yml): your
 repository, the ZIP's link, the version and id from `mod.yml`, and a contact (public). Tick the box about your rights
-to the content.
+to the content. From an OpenYAMM checkout, `python3 tools/mod_submit.py <mod folder>` fills every field in from the
+mod and its GitHub release and prints the form's link; the bot also accepts an issue whose title starts
+`Submit: ` with the form's sections in its body.
 
 1. **The bot** reads the form within minutes, downloads the ZIP, records its SHA-256 and size, and opens a pull
    request that adds the release to `mods/<id>.yml`. It comments the automatic check on your issue and the pull

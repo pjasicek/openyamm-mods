@@ -110,6 +110,7 @@ def build_mod(entry, mod_state, settings, out):
         "name": manifest["name"],
         "author": str(manifest.get("author", "")),
         "summary": listing["summary"],
+        "example": bool(listing.get("example", False)),
         "description": "\n\n".join(paragraphs(listing["description"])),
         "adds": listing.get("adds", []),
         "tags": listing["tags"],
@@ -186,20 +187,26 @@ def stat_line(mod):
             f'<span><span data-stat="downloads">{mod["downloads"]}</span> downloads</span>')
 
 
+EXAMPLE_BADGE = ('<span class="badge example" title="Made to show how content mods are built, not a full '
+                 'adventure">Example</span>')
+
+
 def front_page(settings, index):
     site = settings["site_url"]
     cards = []
-    for mod in index["mods"]:
+    # Example mods come after the real ones, whatever the sort (app.js keeps that order).
+    for mod in sorted(index["mods"], key=lambda m: m.get("example", False)):
         newest = mod["releases"][0]
         search = " ".join([mod["name"], mod["author"], mod["summary"], " ".join(mod["tags"]), mod["id"]]).lower()
+        example = mod.get("example", False)
         cards.append(f"""
 <article class="card" data-mod="{e(mod['id'])}" data-name="{e(mod['name'].lower())}" data-search="{e(search)}"
   data-tags="{e(' '.join(mod['tags']))}" data-updated="{e(mod['updated'] or '')}" data-downloads="{mod['downloads']}"
-  data-likes="{mod['likes']}">
+  data-likes="{mod['likes']}" data-example="{'1' if example else '0'}">
   <a class="thumb" href="mods/{e(mod['id'])}/"><img src="{e(relative(site, mod['preview']['thumb'], ''))}" alt=""
     width="640" height="360" loading="lazy"></a>
   <div class="body">
-    <h3><a href="mods/{e(mod['id'])}/">{e(mod['name'])}</a></h3>
+    <h3><a href="mods/{e(mod['id'])}/">{e(mod['name'])}</a>{' ' + EXAMPLE_BADGE if example else ''}</h3>
     <div class="by">by {e(mod['author'] or 'unknown')} &middot; version {e(newest['version'])}</div>
     <p class="summary">{e(mod['summary'])}</p>
     <div class="meta">{stat_line(mod)}</div>
@@ -284,7 +291,8 @@ def mod_page(settings, mod, comments, repository_id, giscus_on):
     giscus = giscus_block(settings, mod, repository_id, giscus_on)
     content = f"""
 <div class="crumbs"><a href="{root}">Mods</a> &rsaquo; {e(mod['name'])}</div>
-<h1>{e(mod['name'])}</h1>
+<h1>{e(mod['name'])}{' ' + EXAMPLE_BADGE if mod.get('example') else ''}</h1>
+{'<p class="notice">An example mod: small, made to show how content mods are built.</p>' if mod.get('example') else ''}
 <div class="mod-head" data-mod="{e(mod['id'])}">
   <img class="preview" src="{e(relative(site, mod['preview']['url'], root))}" alt="" width="1280" height="720">
   <div class="side">

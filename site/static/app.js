@@ -83,8 +83,9 @@
       if (visible) shown += 1;
     });
     var comparator = comparators[sort.value] || comparators.liked;
+    // Example mods always come after the real ones.
     cards.slice().sort(function (a, b) {
-      return comparator(a, b) || comparators.name(a, b);
+      return count(a, "example") - count(b, "example") || comparator(a, b) || comparators.name(a, b);
     }).forEach(function (card) { grid.appendChild(card); });
     countLine.textContent = shown === 1 ? "1 mod" : shown + " mods";
     emptyLine.hidden = shown !== 0;

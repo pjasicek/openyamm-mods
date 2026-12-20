@@ -23,13 +23,14 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "name", "author", "summary", "description", "adds", "tags", "links", "preview", "gallery",
+        "required": ["id", "name", "author", "summary", "example", "description", "adds", "tags", "links", "preview", "gallery",
                      "page", "discussion", "discussion_number", "updated", "likes", "downloads", "releases"],
         "properties": {
           "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,47}$"},
           "name": {"type": "string"},
           "author": {"type": "string"},
           "summary": {"type": "string"},
+          "example": {"type": "boolean", "description": "listing.yml's example: a mod made to show how mods are built; listed after the others."},
           "description": {"type": "string", "description": "Plain text; paragraphs separated by a blank line."},
           "adds": {"type": "array", "items": {"type": "string"}},
           "tags": {"type": "array", "items": {"type": "string"}},

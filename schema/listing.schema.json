@@ -94,6 +94,10 @@
         }
       }
     },
+    "example": {
+      "description": "True for a mod made to show how content mods are built, not to be played for its own sake. The Mods screen and the registry mark it as an example and list it after the other mods. Absent: false.",
+      "type": "boolean"
+    },
     "links": {
       "description": "Where to find more: HTTPS URLs of at most 300 characters.",
       "type": "object",

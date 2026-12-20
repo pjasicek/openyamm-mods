@@ -1,5 +1,7 @@
-# The submission bot: a "Submit a mod" issue (label "submission") becomes a pull request that adds the release to
-# mods/<id>.yml. Editing the issue runs it again and updates the same pull request.
+# The submission bot: a "Submit a mod" issue (label "submission", or a title starting "Submit: ", because GitHub drops
+# the labels of an issue opened through the API by someone without push access, as OpenYAMM's tools/mod_submit.py
+# does) becomes a pull request that adds the release to mods/<id>.yml. Editing the issue runs it again and updates the
+# same pull request.
 #
 # - prepare (read-only): parses the form, downloads the ZIP, computes its SHA-256 and size and runs the same checks
 #   as check.yml. The issue's text is read from the event file by Python, never pasted into a shell command.
@@ -20,7 +22,7 @@ concurrency:
 
 jobs:
   prepare:
-    if: contains(github.event.issue.labels.*.name, 'submission') && github.event.issue.state == 'open'
+    if: (contains(github.event.issue.labels.*.name, 'submission') || startsWith(github.event.issue.title, 'Submit: ')) && github.event.issue.state == 'open'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
