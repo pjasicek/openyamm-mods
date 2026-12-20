@@ -1,7 +1,7 @@
 {
  "format": 1,
  "name": "OpenYAMM mod registry",
- "generated": "2026-12-20T07:54:30Z",
+ "generated": "2026-12-20T09:54:48Z",
  "site": "https://mods.jasicek.net/",
  "info": {
   "privacy": "Checking for mods contacts GitHub.",
@@ -14,14 +14,15 @@
    "id": "bloodmoon_isle",
    "name": "Bloodmoon Isle",
    "author": "OpenYAMM",
-   "summary": "A cursed island off Evenmorn, the dungeon under its shrine and Sister Vela's quest.",
-   "description": "Far south of Evenmorn Island lies an isle the sailors avoid. Under a blood-red moon a cult of the moon has raised a shrine over an old dungeon, and Sister Vela, who left the cult, waits in her hut for someone brave enough to go down.\n\nTake Evenmorn's boat Sacred Sails on a Monday or a Thursday, or light the signal brazier on Evenmorn's beach to call a rowboat any day. Fight through the cult camp and the House of the Blood Moon, find the Blood Moon Seal in its treasury and bring it back to Vela for her reward.\n\nBloodmoon Isle is the example content mod of OpenYAMM: everything in it was made with Map Studio and the content mod format, and its files show how a mod adds maps, a quest, items, an NPC and a boat route. It needs Might and Magic VII's world.",
+   "summary": "Example mod: a small island, a dungeon and one quest, made to show how content mods work.",
+   "example": true,
+   "description": "Bloodmoon Isle is OpenYAMM's example content mod. It is small and not a full adventure: its files show how a mod adds maps, a quest, items, an NPC and a boat route.\n\nIt adds an island south of Evenmorn Island, a dungeon under its shrine and one quest from Sister Vela. Take Evenmorn's boat on a Monday or a Thursday, or light the signal brazier on Evenmorn's beach.\n\nIt needs the Might and Magic VII world.",
    "adds": [
-    "Bloodmoon Isle: a new outdoor map with a shrine, a cult camp, Vela's hut and three chests",
-    "The House of the Blood Moon: a 24-room dungeon with doors, switches, traps and five chests",
-    "Sister Vela and her quest, with a journal entry and a reward",
-    "Two new items: the Moonsilver Blade and the Blood Moon Seal",
-    "A boat route from Evenmorn Island and a signal brazier on its beach"
+    "Bloodmoon Isle, an outdoor map",
+    "The House of the Blood Moon, a dungeon",
+    "Sister Vela's quest",
+    "Two items: the Moonsilver Blade and the Blood Moon Seal",
+    "A boat route and a signal brazier on Evenmorn Island"
    ],
    "tags": [
     "quest",
@@ -35,55 +36,71 @@
     "source": "https://github.com/pjasicek/openyamm-mod-bloodmoon-isle"
    },
    "preview": {
-    "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/preview.png",
-    "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/preview-thumb.png",
+    "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.1/preview.png",
+    "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.1/preview-thumb.png",
     "width": 1280,
     "height": 720
    },
    "gallery": [
     {
-     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/gallery-1.png",
-     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/gallery-1-thumb.png",
+     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.1/gallery-1.png",
+     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.1/gallery-1-thumb.png",
      "width": 1600,
      "height": 900,
-     "caption": "The shrine over the dungeon's door, kept by the clerics of the moon"
+     "caption": "The shrine over the dungeon"
     },
     {
-     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/gallery-2.png",
-     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/gallery-2-thumb.png",
+     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.1/gallery-2.png",
+     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.1/gallery-2-thumb.png",
      "width": 1600,
      "height": 900,
-     "caption": "The cult camp by the shore"
+     "caption": "The cult camp"
     },
     {
-     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/gallery-3.png",
-     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/gallery-3-thumb.png",
+     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.1/gallery-3.png",
+     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.1/gallery-3-thumb.png",
      "width": 1600,
      "height": 900,
-     "caption": "Sister Vela's hut among the dead trees"
+     "caption": "Sister Vela's hut"
     },
     {
-     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/gallery-4.png",
-     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/gallery-4-thumb.png",
+     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.1/gallery-4.png",
+     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.1/gallery-4-thumb.png",
      "width": 1600,
      "height": 900,
-     "caption": "The Court of the Eclipse in the House of the Blood Moon"
+     "caption": "A hall in the dungeon"
     },
     {
-     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/gallery-5.png",
-     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/gallery-5-thumb.png",
+     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.1/gallery-5.png",
+     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.1/gallery-5-thumb.png",
      "width": 1600,
      "height": 900,
-     "caption": "The treasury, where the Blood Moon Seal lies"
+     "caption": "The treasury"
     }
    ],
    "page": "https://mods.jasicek.net/mods/bloodmoon_isle/",
    "discussion": "https://github.com/pjasicek/openyamm-mods/discussions/3",
    "discussion_number": 3,
-   "updated": "2026-12-20T07:47:21Z",
+   "updated": "2026-12-20T09:53:01Z",
    "likes": 0,
-   "downloads": 0,
+   "downloads": 21,
    "releases": [
+    {
+     "version": "1.0.1",
+     "api": "1.0",
+     "worlds": [
+      "mm7"
+     ],
+     "requires": [],
+     "save_schema": 1,
+     "size": 18715372,
+     "sha256": "6cc60150657b6a2ce502a3542081031898b228af466000a5d5f35423270cd38d",
+     "urls": [
+      "https://github.com/pjasicek/openyamm-mods/releases/download/sha256-6cc60150657b6a2ce502a3542081031898b228af466000a5d5f35423270cd38d/bloodmoon_isle-1.0.1.zip",
+      "https://github.com/pjasicek/openyamm-mod-bloodmoon-isle/releases/download/v1.0.1/bloodmoon_isle-1.0.1.zip"
+     ],
+     "published": "2026-12-20T09:53:01Z"
+    },
     {
      "version": "1.0.0",
      "api": "1.0",
