@@ -157,16 +157,26 @@ def ensure_discussions(repository, settings, names, log, warnings):
                     "game's mod browser. The latest comments here are shown on the mod's page and, as plain text, in "
                     "the game. Bug reports are welcome; please be kind.\n\n"
                     f"<!-- openyamm-mod: {mod_id} -->")
-            created = api.graphql(CREATE_DISCUSSION, repositoryId=data["id"], categoryId=category, title=title,
-                                  body=body)
+            try:
+                created = api.graphql(CREATE_DISCUSSION, repositoryId=data["id"], categoryId=category, title=title,
+                                      body=body)
+            except api.GitHubError as error:
+                # An announcement-format category takes new discussions from maintainers only, not this job's token.
+                warnings.append(f"could not open {mod_id}'s discussion ({error}); the category must use the "
+                                f"open-ended discussion format")
+                continue
             discussion = created["createDiscussion"]["discussion"]
             found[mod_id] = {"url": discussion["url"], "number": discussion["number"], "likes": 0}
             log.append(f"opened the discussion of {mod_id}: {discussion['url']}")
             continue
         found[mod_id] = {"url": node["url"], "number": node["number"], "likes": node["reactions"]["totalCount"]}
         if categories.get(wanted) and node["category"]["id"] != categories[wanted]:
-            api.graphql(MOVE_DISCUSSION, discussionId=node["id"], categoryId=categories[wanted])
-            log.append(f"moved the discussion of {mod_id} to {wanted}")
+            try:
+                api.graphql(MOVE_DISCUSSION, discussionId=node["id"], categoryId=categories[wanted])
+                log.append(f"moved the discussion of {mod_id} to {wanted}")
+            except api.GitHubError as error:
+                warnings.append(f"could not move {mod_id}'s discussion to {wanted} ({error}); the category must use "
+                                f"the open-ended discussion format")
     return data["id"], found
 
 
