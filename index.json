@@ -1,13 +1,13 @@
 {
  "format": 1,
  "name": "OpenYAMM mod registry",
- "generated": "2026-12-20T07:48:05Z",
- "site": "https://pjasicek.github.io/openyamm-mods/",
+ "generated": "2026-12-20T07:54:30Z",
+ "site": "https://mods.jasicek.net/",
  "info": {
   "privacy": "Checking for mods contacts GitHub.",
   "submit": "https://github.com/pjasicek/openyamm-mods/issues/new?template=submit-mod.yml",
-  "comments": "https://pjasicek.github.io/openyamm-mods/comments.json",
-  "stats": "https://pjasicek.github.io/openyamm-mods/stats.json"
+  "comments": "https://mods.jasicek.net/comments.json",
+  "stats": "https://mods.jasicek.net/stats.json"
  },
  "mods": [
   {
@@ -35,49 +35,49 @@
     "source": "https://github.com/pjasicek/openyamm-mod-bloodmoon-isle"
    },
    "preview": {
-    "url": "https://pjasicek.github.io/openyamm-mods/images/bloodmoon_isle/1.0.0/preview.png",
-    "thumb": "https://pjasicek.github.io/openyamm-mods/images/bloodmoon_isle/1.0.0/preview-thumb.png",
+    "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/preview.png",
+    "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/preview-thumb.png",
     "width": 1280,
     "height": 720
    },
    "gallery": [
     {
-     "url": "https://pjasicek.github.io/openyamm-mods/images/bloodmoon_isle/1.0.0/gallery-1.png",
-     "thumb": "https://pjasicek.github.io/openyamm-mods/images/bloodmoon_isle/1.0.0/gallery-1-thumb.png",
+     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/gallery-1.png",
+     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/gallery-1-thumb.png",
      "width": 1600,
      "height": 900,
      "caption": "The shrine over the dungeon's door, kept by the clerics of the moon"
     },
     {
-     "url": "https://pjasicek.github.io/openyamm-mods/images/bloodmoon_isle/1.0.0/gallery-2.png",
-     "thumb": "https://pjasicek.github.io/openyamm-mods/images/bloodmoon_isle/1.0.0/gallery-2-thumb.png",
+     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/gallery-2.png",
+     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/gallery-2-thumb.png",
      "width": 1600,
      "height": 900,
      "caption": "The cult camp by the shore"
     },
     {
-     "url": "https://pjasicek.github.io/openyamm-mods/images/bloodmoon_isle/1.0.0/gallery-3.png",
-     "thumb": "https://pjasicek.github.io/openyamm-mods/images/bloodmoon_isle/1.0.0/gallery-3-thumb.png",
+     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/gallery-3.png",
+     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/gallery-3-thumb.png",
      "width": 1600,
      "height": 900,
      "caption": "Sister Vela's hut among the dead trees"
     },
     {
-     "url": "https://pjasicek.github.io/openyamm-mods/images/bloodmoon_isle/1.0.0/gallery-4.png",
-     "thumb": "https://pjasicek.github.io/openyamm-mods/images/bloodmoon_isle/1.0.0/gallery-4-thumb.png",
+     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/gallery-4.png",
+     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/gallery-4-thumb.png",
      "width": 1600,
      "height": 900,
      "caption": "The Court of the Eclipse in the House of the Blood Moon"
     },
     {
-     "url": "https://pjasicek.github.io/openyamm-mods/images/bloodmoon_isle/1.0.0/gallery-5.png",
-     "thumb": "https://pjasicek.github.io/openyamm-mods/images/bloodmoon_isle/1.0.0/gallery-5-thumb.png",
+     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/gallery-5.png",
+     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.0.0/gallery-5-thumb.png",
      "width": 1600,
      "height": 900,
      "caption": "The treasury, where the Blood Moon Seal lies"
     }
    ],
-   "page": "https://pjasicek.github.io/openyamm-mods/mods/bloodmoon_isle/",
+   "page": "https://mods.jasicek.net/mods/bloodmoon_isle/",
    "discussion": "https://github.com/pjasicek/openyamm-mods/discussions/3",
    "discussion_number": 3,
    "updated": "2026-12-20T07:47:21Z",
