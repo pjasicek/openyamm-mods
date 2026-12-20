@@ -1,0 +1,13 @@
+{
+ "format": 1,
+ "name": "OpenYAMM mod registry",
+ "generated": "2026-12-20T07:41:02Z",
+ "site": "https://pjasicek.github.io/openyamm-mods/",
+ "info": {
+  "privacy": "Checking for mods contacts GitHub.",
+  "submit": "https://github.com/pjasicek/openyamm-mods/issues/new?template=submit-mod.yml",
+  "comments": "https://pjasicek.github.io/openyamm-mods/comments.json",
+  "stats": "https://pjasicek.github.io/openyamm-mods/stats.json"
+ },
+ "mods": []
+}
