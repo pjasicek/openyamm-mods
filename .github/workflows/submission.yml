@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   prepare:
-    if: (contains(github.event.issue.labels.*.name, 'submission') || startsWith(github.event.issue.title, 'Submit: ')) && github.event.issue.state == 'open'
+    if: "(contains(github.event.issue.labels.*.name, 'submission') || startsWith(github.event.issue.title, 'Submit: ')) && github.event.issue.state == 'open'"
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
