@@ -87,7 +87,10 @@ diff the two folders; for a first release the whole mod is the diff.
    the mod is on, every map it adds or changes loads, a save and a load. Add the quest's start and hand-in when that
    is cheap. Run it with `tools/heavy.sh 6 timeout 600 ./build/game/openyamm --headless-run-scenario <scenario>
    --scenario-no-color` from `<openyamm>`. It must pass; read the log's warnings about the mod.
-4. A desktop tour (`<openyamm>/tools/run_game.py --isolated review_<id> --mods <fixture mods folder>`, HUD off) with
+4. The same scenario under the MAW ruleset (see `<openyamm>/tests/scenarios/README.md`, "Mods"): it must pass too.
+   Read `mod check`'s MAW lines: items, artifacts, relics and maps marked "derived" are fine, but a strong item
+   (an artifact, a relic, a quest reward) should carry its own MAW entry; ask for one in the verdict if it does not.
+5. A desktop tour (`<openyamm>/tools/run_game.py --isolated review_<id> --mods <fixture mods folder>`, HUD off) with
    screenshots of each new map's arrival and two or three spots the listing names. Look at them yourself.
 
 ## 6. Look at the listing
