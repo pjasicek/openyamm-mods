@@ -30,8 +30,8 @@ The list of reviewed mods for [OpenYAMM](https://github.com/pjasicek/openyamm), 
 
 | Workflow | When | What |
 |---|---|---|
-| `check.yml` | pull requests, and started by the bot | downloads each new release, checks size, SHA-256, ZIP safety, `mod.yml`, `listing.yml` and images; job summary. No secrets, read-only. |
-| `submission.yml` | an issue with the `submission` label is opened or edited | the bot: form to pull request, check result commented on the issue and the pull request, then starts `check.yml` on the branch |
+| `check.yml` | pull requests (for the bot's, after the owner approves the run) | downloads each new release, checks size, SHA-256, ZIP safety, `mod.yml`, `listing.yml` and images; job summary. No secrets, read-only. |
+| `submission.yml` | an issue with the `submission` label is opened or edited | the bot: form to pull request, the same check's result commented on the issue and the pull request |
 | `publish.yml` | push to main, daily, on demand | mirror, discussions, index, images, site; signs `index.json` in the `publish` environment (owner's approval; only when the index changed) and deploys to Pages |
 | `comments.yml` | discussion events, hourly | `comments.json` (likes and the latest 20 comments per mod, plain text) to the `data` branch; redeploys when it changed |
 

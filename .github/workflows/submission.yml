@@ -4,8 +4,8 @@
 # - prepare (read-only): parses the form, downloads the ZIP, computes its SHA-256 and size and runs the same checks
 #   as check.yml. The issue's text is read from the event file by Python, never pasted into a shell command.
 # - open-pr (write): never touches the ZIP; accepts the entry only as main's entry plus the one submitted release,
-#   pushes submission/issue-<n>, opens or updates the pull request, comments the check's result on it and on the
-#   issue, and starts check.yml on the branch (a pull request opened with GITHUB_TOKEN starts no pull_request run).
+#   pushes submission/issue-<n>, opens or updates the pull request and comments the check's result on it and on
+#   the issue. check.yml's pull_request run for it waits for the owner's approval (a bot-opened pull request).
 name: Submission
 
 on:
@@ -50,7 +50,6 @@ jobs:
       contents: write
       pull-requests: write
       issues: write
-      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

@@ -2,8 +2,9 @@
 # with strict safety rules and reads mod.yml, listing.yml and the listing images as data. Nothing from a ZIP is
 # executed. No secrets and a read-only token: never change this to pull_request_target.
 #
-# Pull requests opened by the submission bot (GITHUB_TOKEN) start no pull_request run, so the bot starts this
-# workflow on its branch with workflow_dispatch; it checks the branch against main the same way.
+# For a pull request opened by the submission bot (GITHUB_TOKEN), GitHub holds this run until the owner approves
+# it ("Approve workflows to run" on the pull request, or gh api -X POST repos/<repo>/actions/runs/<id>/approve);
+# the bot has already commented the same check's result. workflow_dispatch reruns it on any branch.
 name: Check
 
 on:

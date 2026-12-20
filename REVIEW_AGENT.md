@@ -14,6 +14,10 @@ gh pr list --repo pjasicek/openyamm-mods --state open --json number,title,headRe
 gh pr checks <number> --repo pjasicek/openyamm-mods
 ```
 
+A bot-opened pull request's "Registry check" waits for approval (run status `action_required`): approve it with
+`gh api -X POST repos/pjasicek/openyamm-mods/actions/runs/<run id>/approve` (`gh run list --repo
+pjasicek/openyamm-mods --branch <head branch>` gives the id); it is read-only and holds no secret.
+
 Review the pull requests whose "Registry check" passed and that have no verdict comment from an earlier review
 newer than their last commit. A pull request whose check failed gets no review: the bot has already told the modder
 what to fix. A pull request that changes files outside `mods/` is the owner's own business: skip it.

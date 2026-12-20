@@ -7,9 +7,9 @@
 `prepare` runs with a read-only token: it parses the issue form, downloads the ZIP, computes its SHA-256 and size,
 checks the release as tools/check_pr.py does and writes out/meta.json, out/entry.yml and out/report.md. `open-pr`
 runs with write access and never touches the ZIP: it accepts entry.yml only if it is main's entry plus exactly the
-submitted release, pushes the branch submission/issue-<n>, opens or updates the pull request, comments the check's
-result on the pull request and the issue, and starts check.yml on the branch (a pull request opened with the
-workflow's token starts no pull_request workflow by itself).
+submitted release, pushes the branch submission/issue-<n>, opens or updates the pull request, and comments the
+check's result on the pull request and the issue. GitHub starts check.yml's pull_request run for the bot's pull
+request only after the owner approves it ("Approve workflows to run"); the comment gives the same result at once.
 """
 import argparse
 import json
@@ -238,7 +238,6 @@ def open_pr(args):
     upsert_comment(repository, int(number), f"The submission check {verdict}.\n\n" + report + footer)
     upsert_comment(repository, issue, f"Pull request #{number} adds {title}. The check {verdict}.\n\n" + report
                    + footer)
-    run("gh", "workflow", "run", "check.yml", "--ref", branch, capture=True)
     return 0
 
 
