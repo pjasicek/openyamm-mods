@@ -1,7 +1,7 @@
 {
  "format": 1,
  "name": "OpenYAMM mod registry",
- "generated": "2026-12-20T13:17:58Z",
+ "generated": "2026-12-20T21:18:19Z",
  "site": "https://mods.jasicek.net/",
  "info": {
   "privacy": "Checking for mods contacts GitHub.",
@@ -86,7 +86,7 @@
    "discussion_number": 3,
    "updated": "2026-12-20T13:17:09Z",
    "likes": 0,
-   "downloads": 39,
+   "downloads": 55,
    "releases": [
     {
      "version": "1.1.0",
@@ -96,6 +96,7 @@
      ],
      "requires": [],
      "save_schema": 1,
+     "lua_api": null,
      "size": 29423651,
      "sha256": "54a9e08b217af05278d6651a736d2eb060e4a44f70c605d1b200bec98d886a12",
      "urls": [
@@ -112,6 +113,7 @@
      ],
      "requires": [],
      "save_schema": 1,
+     "lua_api": null,
      "size": 18715372,
      "sha256": "6cc60150657b6a2ce502a3542081031898b228af466000a5d5f35423270cd38d",
      "urls": [
@@ -128,6 +130,7 @@
      ],
      "requires": [],
      "save_schema": 1,
+     "lua_api": null,
      "size": 17902660,
      "sha256": "41710997671c36aaccc86148575b6c2d8c70cc07e41b44953822822d3a99b73d",
      "urls": [
