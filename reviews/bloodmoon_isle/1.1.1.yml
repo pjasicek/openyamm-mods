@@ -1,0 +1,46 @@
+# The review of bloodmoon_isle 1.1.1 (written by tools/review_record.py; schema/review.schema.json).
+format: 1
+mod: bloodmoon_isle
+version: 1.1.1
+sha256: 7c074fbbc77e74e68ca99bab066124e0a3e23cdd1a7302ed94f30774573943c9
+size: 41446015
+reviewed: '2026-12-20'
+reviewer: agent:claude (registry review) for github:pjasicek
+pull_request: 9
+game:
+  commit: ae444a867eaf07845b0639ed951fbfa62c1c789d
+  version: v3.26
+  modified: true
+studio:
+  commit: ae444a867eaf07845b0639ed951fbfa62c1c789d
+  oymap_sha256: 073fe296f8908251b22a2b9ca44622303d0a3501b65fcbe2d4bae33432c39a84
+lua_api:
+  api: '1.0'
+  features:
+    observers: 2
+    aliases: 1
+    questions: 1
+    player_bits: 1
+  contract_sha256: 6d8157252ea2d91d5507c5e3292b8ade5a43425a29bc41a7af4b15904c6909e9
+dependencies: []
+results:
+  package_check:
+    result: pass
+    how: 'tools/review_fixture.py: size, SHA-256 and every rule of the registry check, on the downloaded ZIP'
+  studio_check:
+    result: pass
+    how: oymap mod check --json on the fixture (no problems) and oymap audit --strict --reach --dressing on each
+      new map (no errors)
+  gameplay:
+    standard: pass
+    maw: pass
+    save_load: pass
+    how: 'the fixture''s review scenario under Standard and under MAW: the mod on, every map it touches loaded,
+      a save, a reload and a check after the reload'
+    scenarios_passed: 2
+lua_read: full
+notes:
+- 'game.commit is the checkout''s HEAD; the content mod work was uncommitted on top of it (modified: true).'
+- 'Lua read in full: maps/bloodmoonisle.lua, maps/bloodmoon.lua, scripts/revenant.lua, scripts/isle.lua; new in
+  1.1.1 against 1.1.0: the isle altar''s question and player bit (+5 base Might once per character) and isle.lua''s
+  map_enter travel line. Every call is in ModLuaApi.yml.'
