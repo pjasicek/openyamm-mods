@@ -107,7 +107,7 @@ git diff --no-index --stat <work>/previous/<id> <work>/fixture/<id>
   encoded or obfuscated text, very long string blobs, loops that cannot end, and every call outside the mod Lua API.
   The API is one list, `<openyamm>/game/events/ModLuaApi.yml` (each name with its kind, scope, arguments and
   ownership rules); `<openyamm>/openyamm-studio/build/oymap event-functions --mod` prints its names, and
-  `oymap mod check` (section 5) reads the mod's scripts against it. `<openyamm>/devdocs/plans/MOD_LUA_API.md` is
+  `oymap mod check` (section 5) reads the mod's scripts against it. `<openyamm>/docs/plans/MOD_LUA_API.md` is
   background only: it also lists proposed and internal functions, so a name found only there is not allowed. The
   game sandboxes scripts and caps their run time; an attempt to get around that is a reject even if it fails. The
   record (section 8) stores the API revision the scripts were read against.

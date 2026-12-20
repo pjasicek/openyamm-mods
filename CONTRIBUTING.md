@@ -6,7 +6,7 @@ trying the flow, and the owner may hold submissions until that release.
 ## Before you submit
 
 - Make the mod with OpenYAMM's content mod format (`mod.yml` with `format: 2`). The modding guide is in the game's
-  repository, [devdocs/modding](https://github.com/pjasicek/openyamm/tree/main/devdocs/modding), published with the
+  repository, [docs/modding](https://github.com/pjasicek/openyamm/tree/main/docs/modding), published with the
   next OpenYAMM release.
 - Add `listing.yml` beside `mod.yml`, with its images in a `listing/` folder: a one-line summary, a description,
   what the mod adds, tags, a preview and a gallery. Its rules are in

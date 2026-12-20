@@ -66,7 +66,7 @@ GALLERY_SIZE_RANGE = ((960, 540), (1920, 1080))
 
 # A translation add-on (mod.yml translation_for) holds its manifest and its catalogues; the game's installer
 # (ContentModInstaller) refuses anything else. Its listing is optional: listing.yml and its pictures under listing/,
-# which the installer keeps beside the mod for the Mods screen and never mounts (devdocs/plans/MOD_REGISTRY.md,
+# which the installer keeps beside the mod for the Mods screen and never mounts (docs/plans/MOD_REGISTRY.md,
 # "Translation add-ons"). Without one, the registry derives the listing from the target mod and the languages.
 LANGUAGE_CATALOGUE = re.compile(r"^languages/([A-Za-z][A-Za-z0-9_-]{0,15})/text/mod\.po$")
 ADDON_LISTING_PICTURE = re.compile(r"^listing/[a-z0-9][a-z0-9_-]{0,63}\.png$")

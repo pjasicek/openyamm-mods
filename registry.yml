@@ -20,7 +20,7 @@ discussion_category_until_created: General
 listing_schema_upstream: https://raw.githubusercontent.com/pjasicek/openyamm/main/openyamm-studio/schema/listing.schema.json
 
 # Links shown on the website.
-modding_docs_url: https://github.com/pjasicek/openyamm/tree/main/devdocs/modding
+modding_docs_url: https://github.com/pjasicek/openyamm/tree/main/docs/modding
 game_url: https://github.com/pjasicek/openyamm
 
 privacy: "Checking for mods contacts GitHub."

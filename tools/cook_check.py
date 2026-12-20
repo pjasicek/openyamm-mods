@@ -1,5 +1,5 @@
 """The cook rules of a content mod's release ZIP, as `oymap mod check` and `oymap mod zip` apply them (OpenYAMM:
-openyamm-studio/core/Mods.cpp checkModCook, tools/cook_mod.py, devdocs/modding/TEXTURES_AND_PROPS.md "Cooking").
+openyamm-studio/core/Mods.cpp checkModCook, tools/cook_mod.py, docs/modding/TEXTURES_AND_PROPS.md "Cooking").
 
 A mod ships its cooked textures (.oytex) in two profiles: desktop (BC) under assets/, Android (ETC2, EAC, ASTC) under
 cooked/android/assets/ at the same relative paths. Refused: anything else under cooked/, a texture of one profile

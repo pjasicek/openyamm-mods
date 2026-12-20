@@ -5,7 +5,7 @@ The list of reviewed mods for [OpenYAMM](https://github.com/pjasicek/openyamm), 
 
 **Submissions open with the OpenYAMM release that ships the in-game mod browser.** How to submit:
 [CONTRIBUTING.md](CONTRIBUTING.md). The modding guide is in the game's repository,
-[devdocs/modding](https://github.com/pjasicek/openyamm/tree/main/devdocs/modding), published with the next release.
+[docs/modding](https://github.com/pjasicek/openyamm/tree/main/docs/modding), published with the next release.
 
 ## How it works
 
