@@ -1,0 +1,52 @@
+# The review of bloodmoon_isle 1.1.2 (written by tools/review_record.py; schema/review.schema.json).
+format: 1
+mod: bloodmoon_isle
+version: 1.1.2
+sha256: cd7a206cd1060a42ac84fa19c7a086ebad63d2410deb3ea52c8ecc413436f0ad
+size: 49815847
+reviewed: '2026-12-21'
+reviewer: agent:Codex for github:pjasicek
+pull_request: 11
+game:
+  commit: a079222364e390f4f9f5af9cd1e5f112847be6b8
+  version: v3.28
+  modified: true
+studio:
+  commit: a079222364e390f4f9f5af9cd1e5f112847be6b8
+  oymap_sha256: 28907e064937bb530d51776ea229015dc12e4adb59ab7b138e220c66484f43a4
+lua_api:
+  api: '1.0'
+  features:
+    observers: 2
+    aliases: 1
+    questions: 1
+    player_bits: 1
+    followers: 1
+    arcomage: 1
+    npc_dialogue: 1
+    map_timers: 1
+    map_objects: 1
+    summons: 1
+  contract_sha256: d6313de82198ddd5900bbab1c26ec9dd50d1be23969ca44cf688b4d1fb127377
+dependencies: []
+results:
+  package_check:
+    result: pass
+    how: 'tools/review_fixture.py: size, SHA-256 and every rule of the registry check, on the downloaded ZIP'
+  studio_check:
+    result: pass
+    how: oymap mod check --json on the fixture (no problems) and oymap audit --strict --reach --dressing on each
+      new map (no errors)
+  gameplay:
+    standard: pass
+    maw: pass
+    save_load: pass
+    how: 'the fixture''s review scenario under Standard and under MAW: the mod on, every map it touches loaded,
+      a save, a reload and a check after the reload'
+    scenarios_passed: 3
+lua_read: full
+notes:
+- Used the published Linux v3.28 executable with a separate asset tree containing the v3.28 versions of locally
+  modified files. Standard and MAW save checks and the 266-step walkthrough passed.
+- Checked all eight listing images and toured the island, dungeon and Evenmorn. The new market and seal views show
+  current art. The older cover and wide hall view predate those changes.
