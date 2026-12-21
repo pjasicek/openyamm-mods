@@ -2,7 +2,8 @@
 openyamm-studio/core/Mods.cpp checkModCook, tools/cook_mod.py, docs/modding/TEXTURES_AND_PROPS.md "Cooking").
 
 A mod ships its cooked textures (.oytex) in two profiles: desktop (BC) under assets/, Android (ETC2, EAC, ASTC) under
-cooked/android/assets/ at the same relative paths. Refused: anything else under cooked/, a texture of one profile
+cooked/android/assets/. Map faces use textures_x4/ on desktop and textures_x2/ on Android. Other paths match.
+Refused: anything else under cooked/, a texture of one profile
 without its counterpart in the other (a half cook: neither GPU samples the other's codecs), a texture in the other
 profile's place, a pair cooked from different sources or for different uses, a texture a cooked GLB names that the ZIP
 lacks, a face atlas manifest without its atlas. Noted, never refused (PNG works everywhere): a GLB with embedded PNG
@@ -22,7 +23,7 @@ MAX_GLB_JSON_BYTES = 16 * 1024 * 1024
 
 
 def header_fields(data):
-    """(codec, semantic, cutoff, levels, source hash) of a cooked texture, or a problem text."""
+    """(codec, semantic, cutoff, levels, source hash, width, height) of a cooked texture, or a problem text."""
     if len(data) < HEADER_BYTES:
         return "truncated"
     fields = struct.unpack("<15Q", data[:HEADER_BYTES])
@@ -30,7 +31,7 @@ def header_fields(data):
         return "not a cooked texture"
     if fields[1] != VERSION:
         return f"cooked texture version {fields[1]}, not {VERSION}"
-    return fields[2], fields[3], fields[4], fields[7], fields[8]
+    return fields[2], fields[3], fields[4], fields[7], fields[8], fields[5], fields[6]
 
 
 def glb_images(data):
@@ -59,8 +60,17 @@ def check_cook(read, names, report):
                 report.errors.append(f"{name}: cooked/ holds only cooked/android/assets/**.oytex (the Android "
                                      "overlay)")
                 continue
-            android[lowered[len(OVERLAY):]] = name
+            key = lowered[len(OVERLAY):]
+            if key.startswith("assets/textures_x4/"):
+                report.errors.append(f"{name}: mobile surfaces belong in assets/textures_x2/")
+                continue
+            if key.startswith("assets/textures_x2/"):
+                key = "assets/textures_x4/" + key.removeprefix("assets/textures_x2/")
+            android[key] = name
         elif lowered.startswith("assets/") and lowered.endswith(".oytex"):
+            if lowered.startswith("assets/textures_x2/"):
+                report.errors.append(f"{name}: desktop surfaces belong in assets/textures_x4/")
+                continue
             desktop[lowered] = name
 
     headers = {}
@@ -75,12 +85,21 @@ def check_cook(read, names, report):
                 headers[(profile, key)] = fields
     for key in sorted(set(desktop) | set(android)):
         if key not in android:
-            report.errors.append(f"{desktop[key]}: no Android counterpart in {OVERLAY}{key} (a half cook: Android "
+            mobile = key.replace("assets/textures_x4/", "assets/textures_x2/", 1) if key.startswith(
+                "assets/textures_x4/") else key
+            report.errors.append(f"{desktop[key]}: no Android counterpart in {OVERLAY}{mobile} (a half cook: Android "
                                  "samples no desktop BC texture; tools/cook_mod.py cooks both)")
         elif key not in desktop:
             report.errors.append(f"{android[key]}: no desktop counterpart at {key} (a half cook)")
         else:
             first, second = headers.get(("desktop", key)), headers.get(("Android", key))
+            if first and second and key.startswith("assets/textures_x4/"):
+                width, height = first[5:]
+                if (first[0] != 1 or second[0] != 9 or first[1] != 1
+                        or any(n < 8 or n > 8192 or n & (n - 1) for n in (width, height))
+                        or (width // 2, height // 2) != second[5:]
+                        or first[3] != max(width, height).bit_length() or second[3] != first[3] - 1):
+                    report.errors.append(f"{desktop[key]}: expected x4 BC7 and half-size x2 ASTC with full mip chains")
             if first and second and (first[1], first[2], first[4], first[3] > 1) != \
                     (second[1], second[2], second[4], second[3] > 1):
                 report.errors.append(f"{desktop[key]}: its Android counterpart was cooked from another source or "

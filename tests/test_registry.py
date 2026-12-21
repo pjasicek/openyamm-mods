@@ -773,6 +773,29 @@ class CookRuleTests(Workspace):
         report, _, _ = self.check(folder)
         self.assertEqual(report.errors, [])
 
+    def test_map_faces_use_matching_x4_and_x2_cooks(self):
+        def surface(codec, size, levels, source=7):
+            return struct.pack("<15Q", cook_check.MAGIC, cook_check.VERSION, codec, 1, 0,
+                               size, size, levels, source, 0, 0, 0, 0, 0, 0)
+
+        folder = self.copy_fixture("mods/isle_target")
+        desktop = folder / "assets/textures_x4/isle_wall.oytex"
+        mobile = folder / "cooked/android/assets/textures_x2/isle_wall.oytex"
+        desktop.parent.mkdir(parents=True)
+        mobile.parent.mkdir(parents=True)
+        desktop.write_bytes(surface(1, 256, 9))
+        mobile.write_bytes(surface(9, 128, 8))
+        self.assertEqual(self.check(folder)[0].errors, [])
+        for bad in (surface(9, 256, 9), surface(4, 128, 8), surface(9, 128, 4), surface(9, 128, 8, 8)):
+            mobile.write_bytes(bad)
+            self.assertTrue(self.check(folder)[0].errors)
+        mobile.unlink()
+        self.assertIn("textures_x2/isle_wall.oytex", self.check(folder)[0].errors[0])
+        wrong = mobile.parent.with_name("textures_x4") / mobile.name
+        wrong.parent.mkdir()
+        wrong.write_bytes(surface(9, 128, 8))
+        self.assertTrue(self.check(folder)[0].errors)
+
     def test_release_approved_before_the_rule_is_read_with_a_warning(self):
         path, release = self.release(self.half_cooked())
         report = lib.Report("isle_target")
