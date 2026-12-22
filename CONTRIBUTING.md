@@ -27,7 +27,8 @@ trying the flow, and the owner may hold submissions until that release.
   the same check, and `oymap audit` on each new map, and refuses a release that fails either.
 - Pack one ZIP with one folder named after the mod's id (or `mod.yml` at the top). It may hold only these file types:
   `yml lua blv odm lighting lamps landshade nav render po png wav glb oytex txt md`, music tracks as `.mp3` directly
-  in `assets/music/` (at most 24 MiB each), and under `cooked/` only the Android cook's
+  in `assets/music/` (at most 24 MiB each), ending movies as `.ogv` directly in `assets/videos/` (at most 64 MiB each),
+  and under `cooked/` only the Android cook's
   `cooked/android/assets/**.oytex` (the game's own rules, `engine/ModFileRules.h`). No links, no absolute paths,
   no `..`, no two names that differ only in case; at most 512 MiB packed, 1 GiB unpacked, 256 MiB a file and 4096
   files (the game's own installer limits). Name a licence file `LICENSE.txt` or `LICENSE.md`. OpenYAMM's

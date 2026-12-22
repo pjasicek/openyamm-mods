@@ -50,6 +50,8 @@ ALLOWED_EXTENSIONS = (".yml", ".lua", ".blv", ".odm", ".lighting", ".lamps", ".l
                       ".po", ".png", ".wav", ".glb", ".oytex", ".txt", ".md")
 # A mod's music tracks (its `music` table): MP3 files directly in assets/music/ (any case), each at most 24 MiB
 # (ModFileRules.h ModMusicFolder, ModMusicFileSizeLimit). Paths are relative to the mod's folder.
+VIDEO_FOLDER = "assets/videos/"
+MAX_VIDEO_BYTES = 64 * 1024 * 1024
 MUSIC_FOLDER = "assets/music/"
 MAX_MUSIC_BYTES = 24 * 1024 * 1024
 
@@ -70,8 +72,8 @@ GALLERY_SIZE_RANGE = ((960, 540), (1920, 1080))
 # "Translation add-ons"). Without one, the registry derives the listing from the target mod and the languages.
 LANGUAGE_CATALOGUE = re.compile(r"^languages/([A-Za-z][A-Za-z0-9_-]{0,15})/text/mod\.po$")
 ADDON_LISTING_PICTURE = re.compile(r"^listing/[a-z0-9][a-z0-9_-]{0,63}\.png$")
-ADDON_FORBIDDEN_KEYS = ("save_schema", "worlds", "requires", "tables", "maps", "scripts", "idRanges", "bindings",
-                        "writes_qbits", "aliases", "lua_api")
+ADDON_FORBIDDEN_KEYS = ("compatible_from", "map_state_revisions", "save_schema", "worlds", "requires", "tables", "maps", "scripts", "idRanges", "bindings",
+                        "writes_qbits", "aliases", "lua_api", "settings", "endings", "replaces_events")
 # mod.yml lua_api (game/content/ContentModManifest.cpp): the mod Lua API version "<major>.<minor>" and the least
 # revision of each feature the scripts need.
 LUA_FEATURE_PATTERN = re.compile(r"^[a-z0-9_]+$")
@@ -115,6 +117,12 @@ def load_settings():
 
 class NoAliasLoader(yaml.SafeLoader):
     """SafeLoader without anchors and aliases: a modder's YAML cannot expand into a billion nodes."""
+
+    def construct_mapping(self, node, deep=False):
+        result = super().construct_mapping(node, deep)
+        if len(result) != len(node.value):
+            raise yaml.constructor.ConstructorError(None, None, "duplicate mapping key", node.start_mark)
+        return result
 
     def compose_node(self, parent, index):
         if self.check_event(yaml.AliasEvent):
@@ -356,7 +364,7 @@ def ascii_lower(text):
 def is_allowed_mod_file(path):
     """Whether a path inside a mod's folder names a file the game installs (ModFileRules.h isAllowedModFile): an
     allowed extension (the last one, any case); under cooked/ only cooked/android/assets/**.oytex; an .mp3 only
-    directly in assets/music/."""
+    directly in assets/music/ and an .ogv only directly in assets/videos/."""
     slash = path.rfind("/")
     dot = path.rfind(".")
     if dot < 0 or (slash >= 0 and dot < slash) or dot + 1 == len(path):
@@ -365,6 +373,8 @@ def is_allowed_mod_file(path):
     if lowered.startswith("cooked/"):
         return lowered.startswith("cooked/android/assets/") and lowered.endswith(".oytex")
     extension = lowered[dot:]
+    if extension == ".ogv":
+        return lowered.startswith(VIDEO_FOLDER) and "/" not in lowered[len(VIDEO_FOLDER):]
     if extension == ".mp3":
         return lowered.startswith(MUSIC_FOLDER) and "/" not in lowered[len(MUSIC_FOLDER):]
     return extension in ALLOWED_EXTENSIONS
@@ -372,6 +382,8 @@ def is_allowed_mod_file(path):
 
 def mod_file_size_limit(path):
     """The largest a file at this path inside a mod may be (ModFileRules.h modFileSizeLimit)."""
+    if ascii_lower(path).endswith(".ogv"):
+        return MAX_VIDEO_BYTES
     return MAX_MUSIC_BYTES if ascii_lower(path).endswith(".mp3") else MAX_FILE_BYTES
 
 
@@ -435,7 +447,8 @@ class ModZip:
             inside = clean[len(prefix):] if clean.startswith(prefix) else clean
             if not is_allowed_mod_file(inside):
                 self.errors.append(f"{clean}: file type or place not allowed (allowed: "
-                                   f"{', '.join(ALLOWED_EXTENSIONS)}; .mp3 only directly in {MUSIC_FOLDER}; under "
+                                   f"{', '.join(ALLOWED_EXTENSIONS)}; .mp3 only directly in {MUSIC_FOLDER}; "
+                                   f".ogv only directly in {VIDEO_FOLDER}; under "
                                    "cooked/ only cooked/android/assets/**.oytex)")
                 continue
             limit = mod_file_size_limit(inside)
@@ -540,6 +553,37 @@ def markdown_escape(text):
     return re.sub(r"([\\`*_{}\[\]<>|#@!])", r"\\\1", text)
 
 
+def save_compatibility_problems(manifest):
+    if not {"compatible_from", "map_state_revisions"}.intersection(manifest):
+        return []
+    problems = []
+    if not re.fullmatch(r"1\.[0-9]+", str(manifest.get("api"))) or not str(manifest["api"]).split(".")[1].strip("0"):
+        problems.append("mod.yml: save compatibility requires api 1.1")
+    if "compatible_from" in manifest:
+        def parts(value):
+            if isinstance(value, str) and VERSION_PATTERN.fullmatch(value):
+                numbers = [int(n) for n in value.split(".") if len(n) <= 10]
+                if len(numbers) == len(value.split(".")) and max(numbers) <= 4294967295:
+                    return numbers + [0] * (3 - len(numbers))
+            return []
+
+        floor = parts(manifest["compatible_from"])
+        if not floor or floor >= parts(manifest.get("version")):
+            problems.append("mod.yml: compatible_from must be an earlier quoted dotted version")
+    revisions = manifest.get("map_state_revisions", {})
+    targets = set()
+    for section, key in (("maps", "file"), ("scripts", "map")):
+        entries = manifest.get(section)
+        if isinstance(entries, list):
+            targets.update(row[key].lower() for row in entries
+                           if isinstance(row, dict) and isinstance(row.get(key), str) and row[key])
+    if not isinstance(revisions, dict) or any(
+            name not in targets or type(value) is not int or not 1 <= value <= 4294967295
+            for name, value in revisions.items()):
+        problems.append("mod.yml: map_state_revisions needs declared map filenames and positive revisions")
+    return problems
+
+
 def check_manifest(manifest, mod_id, version, report):
     if not isinstance(manifest, dict):
         report.errors.append("mod.yml is not a mapping")
@@ -592,6 +636,7 @@ def check_manifest(manifest, mod_id, version, report):
                     or padded_version_key(below) <= padded_version_key(requirement["version"]):
                 report.errors.append(f"mod.yml: requires {requirement['mod']}: below must be a version above "
                                      f"{requirement['version']}")
+    report.errors.extend(save_compatibility_problems(manifest))
     save_schema = manifest.get("save_schema")
     if not (isinstance(save_schema, int) and save_schema >= 1):
         report.errors.append("mod.yml: save_schema must be a whole number of 1 or more")

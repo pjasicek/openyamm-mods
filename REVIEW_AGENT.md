@@ -71,8 +71,14 @@ git -C <registry> pull --ff-only origin main
 git -C <registry> fetch origin pull/<number>/head:review/<number>
 git -C <registry> diff --name-only origin/main...review/<number>
 python3 <registry>/tools/review_fixture.py <id> <version> --ref review/<number> --out <work>/fixture \
-    --previous <work>/previous --zip <work>/<id>-<version>.zip
+    --previous <work>/previous --zip <work>/<id>-<version>.zip \
+    --oymap <openyamm>/openyamm-studio/build/oymap --assets <openyamm>/assets_dev
 ```
+
+For a gameplay release with `compatible_from`, the fixture tool also runs Studio's `mod check --against`
+for each approved release covered by that floor and schema. Read each warning. Compare the source ID locks
+when available, Lua registrations, placement order and one-time rewards. Continue a save from a covered
+release and verify that the declared map resets leave the campaign playable.
 
 The `diff` must list `mods/<id>.yml` only (section 1). `review_fixture.py` downloads the candidate, checks the pinned
 size and SHA-256 and every rule of the Registry check (ZIP safety, `mod.yml`, `listing.yml` and its images, the cook

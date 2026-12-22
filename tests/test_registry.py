@@ -169,14 +169,15 @@ class ModFileRuleTests(Workspace):
         self.assertIn(f"the cap for this file is {lib.MAX_MUSIC_BYTES}", report.errors[0])
 
     def test_rules_match_the_game(self):
-        allowed = ["mod.yml", "assets/music/a.mp3", "ASSETS/Music/A.MP3", "maps/x.odm", "scripts/a.lua",
+        allowed = ["mod.yml", "assets/videos/end.ogv", "assets/music/a.mp3", "ASSETS/Music/A.MP3", "maps/x.odm", "scripts/a.lua",
                    "cooked/android/assets/models/a.oytex", "Cooked/Android/Assets/a.OYTEX", "notes/readme.md",
                    "a.tar.png"]
-        refused = ["assets/music/sub/a.mp3", "assets/a.mp3", "cooked/android/assets/a.png", "cooked/a.oytex",
+        refused = ["assets/videos/x/end.ogv", "end.ogv", "assets/music/sub/a.mp3", "assets/a.mp3", "cooked/android/assets/a.png", "cooked/a.oytex",
                    "a.exe", "noextension", "folder.yml/file", "a.", "assets/music/a.ogg", "a.yml.zip"]
         self.assertEqual([path for path in allowed if not lib.is_allowed_mod_file(path)], [])
         self.assertEqual([path for path in refused if lib.is_allowed_mod_file(path)], [])
         self.assertEqual(lib.mod_file_size_limit("assets/music/a.MP3"), 24 * 1024 * 1024)
+        self.assertEqual(lib.mod_file_size_limit("assets/videos/end.OGV"), 64 * 1024 * 1024)
         self.assertEqual(lib.mod_file_size_limit("maps/a.odm"), 256 * 1024 * 1024)
 
 
@@ -224,6 +225,20 @@ class ClientUrlTests(Workspace):
         problems = lib.index_url_problems(index)
         self.assertEqual(len(problems), 1, problems)
         self.assertIn("isle_target 1.0.0: download https://example.org:444/a.zip", problems[0])
+
+
+class SaveCompatibilityTests(unittest.TestCase):
+    def test_floor_and_declared_maps(self):
+        manifest = {"api": "1.1", "version": "0.2.10", "compatible_from": "0.2.9",
+                    "scripts": [{"file": "gate.lua", "map": "gate.blv"}], "map_state_revisions": {"gate.blv": 2}}
+        self.assertEqual(lib.save_compatibility_problems(manifest), [])
+        self.assertEqual(lib.save_compatibility_problems({**manifest, "map_state_revisions": {"gate.blv": 4294967295}}), [])
+        for bad in ({"map_state_revisions": {"gate.blv": 4294967296}},
+                    {"api": "1.0"}, {"compatible_from": "0.2.10"}, {"map_state_revisions": {"gate.blv": 0}},
+                    {"map_state_revisions": {"else.blv": 1}}):
+            self.assertTrue(lib.save_compatibility_problems({**manifest, **bad}))
+        with self.assertRaises(lib.RegistryError):
+            lib.safe_yaml("map_state_revisions: {gate.blv: 2, gate.blv: 1}", "mod.yml")
 
 
 class LuaApiTests(Workspace):

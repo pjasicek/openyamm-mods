@@ -179,6 +179,8 @@ def main():
     parser.add_argument("version")
     parser.add_argument("--out", type=Path, required=True, help="a folder that does not exist yet")
     parser.add_argument("--ref", help="read the candidate's entry from this git ref (the pull request's branch)")
+    parser.add_argument("--oymap", type=Path, help="Studio CLI for checking every compatible prior release")
+    parser.add_argument("--assets", type=Path, help="asset root for Studio")
     parser.add_argument("--previous", type=Path, help="also unpack the last approved release here (a new folder)")
     parser.add_argument("--zip", type=Path, help="also keep the candidate's downloaded ZIP here")
     args = parser.parse_args()
@@ -230,6 +232,20 @@ def main():
     chosen = {mod_id: chosen_release["version"] for mod_id, chosen_release in solved.items()}
     order = enabled_order(chosen, manifests)
     args.out.joinpath("enabled.yml").write_text("format: 1\nenabled: [" + ", ".join(order) + "]\n", encoding="utf-8")
+
+    if "compatible_from" in candidate_manifest:
+        if not args.oymap or not args.assets:
+            sys.exit("review_fixture: compatible_from requires --oymap and --assets for release comparisons")
+        approved = entry_at(args.id, None) or {}
+        for prior in approved.get("releases", []):
+            if not fits(prior["version"], candidate_manifest["compatible_from"], args.version):
+                continue
+            with tempfile.TemporaryDirectory(prefix="oyreg-compare-") as work:
+                previous = fetch_into(args.id, prior, Path(work))
+                if previous.get("save_schema") == candidate_manifest["save_schema"]:
+                    print(f"Checking save compatibility with {prior['version']}", flush=True)
+                    subprocess.run([args.oymap, "mod", "check", args.out / args.id, "--assets", args.assets,
+                                    "--mods", args.out, "--against", Path(work) / args.id], check=True)
 
     if args.previous:
         approved = entry_at(args.id, None)
