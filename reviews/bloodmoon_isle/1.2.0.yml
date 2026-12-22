@@ -1,0 +1,60 @@
+# The review of bloodmoon_isle 1.2.0 (written by tools/review_record.py; schema/review.schema.json).
+format: 1
+mod: bloodmoon_isle
+version: 1.2.0
+sha256: 8f7b7b0980dcb1258404c8dc042e1ecfdc64c4e58dbbede6cde46397454ef3e2
+size: 51684770
+reviewed: '2026-12-22'
+reviewer: agent:Claude for github:pjasicek
+pull_request: 13
+game:
+  commit: cc85205a2930501f7b695451a7121e398b05c3c3
+  version: v3.29-1-gcc85205a29
+  modified: true
+studio:
+  commit: cc85205a2930501f7b695451a7121e398b05c3c3
+  oymap_sha256: 14edeb39de3a3e966e52666719eea55bacc62808444617892b00a881676a2fa3
+lua_api:
+  api: '1.1'
+  features:
+    observers: 3
+    settings: 1
+    endings: 1
+    equipment: 1
+    combat: 1
+    aliases: 1
+    questions: 1
+    player_bits: 1
+    followers: 1
+    arcomage: 1
+    npc_dialogue: 1
+    map_timers: 1
+    map_objects: 3
+    behaviors: 1
+    party: 1
+    event_replacement: 1
+    summons: 1
+  contract_sha256: adcd9a4c9baa14324e5811e393aac78efec1c5d6038ef29206e4e990402e01b6
+dependencies: []
+results:
+  package_check:
+    result: pass
+    how: 'tools/review_fixture.py: size, SHA-256 and every rule of the registry check, on the downloaded ZIP'
+  studio_check:
+    result: pass
+    how: oymap mod check --json on the fixture (no problems) and oymap audit --strict --reach --dressing on each
+      new map (no errors)
+  gameplay:
+    standard: pass
+    maw: pass
+    save_load: pass
+    how: 'the fixture''s review scenario under Standard and under MAW: the mod on, every map it touches loaded,
+      a save, a reload and a check after the reload'
+    scenarios_passed: 4
+lua_read: full
+notes:
+- Built from OpenYAMM main just after v3.29; game code and assets are the release's. Both walkthroughs of the mod's
+  repository passed on the downloaded ZIP.
+- 'A save made with the published 1.1.2 continued with 1.2.0 under Standard and MAW: the quest bits and the blade
+  were kept, and Evenmorn was rebuilt with the new cache and ghouls.'
+- 'Known: in a save where Ysolde has already joined the party, her new quest is not available.'
