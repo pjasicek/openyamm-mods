@@ -1,7 +1,7 @@
 {
  "format": 1,
  "name": "OpenYAMM mod registry",
- "generated": "2026-12-21T15:05:07Z",
+ "generated": "2026-12-22T10:17:34Z",
  "site": "https://mods.jasicek.net/",
  "info": {
   "privacy": "Checking for mods contacts GitHub.",
@@ -16,19 +16,19 @@
    "author": "OpenYAMM",
    "summary": "Explore an island, win an Arcomage wager and break the Blood Moon pact in this MM7 example mod.",
    "example": true,
-   "description": "Bloodmoon Isle is OpenYAMM's example content mod. It is small and not a full adventure: its files show how a mod adds maps, a quest, items, NPCs, monsters, an adventurer, a boat route, a walkable decoration, scripts and a translation.\n\nIt adds an island south of Evenmorn Island, a dungeon under its shrine, the Blood Moon Ghouls that haunt both and one quest from Sister Vela. Once it is done, Ysolde the moon hunter, in Evenmorn's tavern, joins the party. Take Evenmorn's boat on a Monday or a Thursday, or light the signal brazier on Evenmorn's beach.\n\nFollow the road south from the pier. Look for a barrel by the red-roofed inn. Win at Arcomage in the Red Lantern and return to the barrel for the hunters' purse. The shops across the road sell spellbooks, bows and blades.\n\nListen for the bell under the shrine. When Abbot Corvin falls, ask Sister Vela about the silent bell.\n\nRequires OpenYAMM 3.28 or later and the Might and Magic VII world.",
+   "description": "Bloodmoon Isle is OpenYAMM's example content mod. It is small and not a full adventure: its files show how a mod adds maps, a quest, items, NPCs, monsters, an adventurer, a boat route, a walkable decoration, scripts and a translation. It also has a boss script, matched gear, options, an ending and its own handler for one of the game's events.\n\nIt adds an island south of Evenmorn Island, a dungeon under its shrine, the Blood Moon Ghouls that haunt both and two quests, from Sister Vela and from Ysolde the moon hunter in Evenmorn's tavern. Once both are done, Ysolde joins the party. Take Evenmorn's boat on a Monday or a Thursday, or light the signal brazier on Evenmorn's beach.\n\nFollow the road south from the pier. Look for a barrel by the red-roofed inn. Win at Arcomage in the Red Lantern and return to the barrel for the hunters' purse. The shops across the road sell spellbooks, bows and blades.\n\nListen for the bell under the shrine. When Abbot Corvin falls, ask Sister Vela about the silent bell.\n\nYsolde needs help on Evenmorn's south shore. Wear her talisman with the hunters' ring and the Moonsilver Blade. Choose how many ghouls answer Corvin in Settings, on the Rules tab.\n\nTwo things change outside the isle: Destroy Undead does a tenth more damage everywhere, and Evenmorn's own altar asks about the letter from the beach and answers a party that broke the pact.\n\nRequires OpenYAMM 3.29 or later and the Might and Magic VII world.",
    "adds": [
-    "Bloodmoon Isle, an outdoor map",
-    "The House of the Blood Moon, a dungeon",
-    "Sister Vela's quest",
-    "Two items: the Moonsilver Blade and the Blood Moon Seal",
-    "The Blood Moon Ghouls in three tiers, and Abbot Corvin, a named Revenant",
+    "Bloodmoon Isle, an outdoor map, and the House of the Blood Moon, a dungeon",
+    "Two quests: Sister Vela's on the isle and Ysolde's shore watch on Evenmorn Island",
+    "The Moonsilver Blade, and the moon hunters' ring and talisman that make a set with it",
+    "The Blood Moon Ghouls in three tiers, and Abbot Corvin, who fights in phases",
     "Ysolde the moon hunter, who joins the party",
     "A boat route, a signal brazier, an altar and a ruined arch on Evenmorn Island",
     "An altar on the isle that asks before it marks each adventurer once",
     "The Red Lantern inn, custom Arcomage rules and a wager with a one-time prize",
     "Tidebound Books and Strand Outfitters, with separate standard and special weapon shelves",
     "Wren, a follower from Vela's Hut",
+    "Four options in Settings and an ending",
     "A Czech translation"
    ],
    "tags": [
@@ -43,57 +43,57 @@
     "source": "https://github.com/pjasicek/openyamm-mod-bloodmoon-isle"
    },
    "preview": {
-    "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.1.2/preview.png",
-    "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.1.2/preview-thumb.png",
+    "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.2.0/preview.png",
+    "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.2.0/preview-thumb.png",
     "width": 1280,
     "height": 720
    },
    "gallery": [
     {
-     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.1.2/gallery-1.png",
-     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.1.2/gallery-1-thumb.png",
+     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.2.0/gallery-1.png",
+     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.2.0/gallery-1-thumb.png",
      "width": 1600,
      "height": 900,
      "caption": "Pier road, with the Red Lantern on the right"
     },
     {
-     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.1.2/gallery-2.png",
-     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.1.2/gallery-2-thumb.png",
+     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.2.0/gallery-2.png",
+     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.2.0/gallery-2-thumb.png",
      "width": 1600,
      "height": 900,
      "caption": "The shrine over the dungeon"
     },
     {
-     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.1.2/gallery-3.png",
-     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.1.2/gallery-3-thumb.png",
+     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.2.0/gallery-3.png",
+     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.2.0/gallery-3-thumb.png",
      "width": 1600,
      "height": 900,
      "caption": "The cult camp"
     },
     {
-     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.1.2/gallery-4.png",
-     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.1.2/gallery-4-thumb.png",
+     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.2.0/gallery-4.png",
+     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.2.0/gallery-4-thumb.png",
      "width": 1600,
      "height": 900,
      "caption": "Sister Vela's hut"
     },
     {
-     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.1.2/gallery-5.png",
-     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.1.2/gallery-5-thumb.png",
+     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.2.0/gallery-5.png",
+     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.2.0/gallery-5-thumb.png",
      "width": 1600,
      "height": 900,
      "caption": "A hall in the dungeon"
     },
     {
-     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.1.2/gallery-6.png",
-     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.1.2/gallery-6-thumb.png",
+     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.2.0/gallery-6.png",
+     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.2.0/gallery-6-thumb.png",
      "width": 1600,
      "height": 900,
      "caption": "The Rain and Ash seals in the Court of the Eclipse"
     },
     {
-     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.1.2/gallery-7.png",
-     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.1.2/gallery-7-thumb.png",
+     "url": "https://mods.jasicek.net/images/bloodmoon_isle/1.2.0/gallery-7.png",
+     "thumb": "https://mods.jasicek.net/images/bloodmoon_isle/1.2.0/gallery-7-thumb.png",
      "width": 1600,
      "height": 900,
      "caption": "The treasury"
@@ -102,10 +102,48 @@
    "page": "https://mods.jasicek.net/mods/bloodmoon_isle/",
    "discussion": "https://github.com/pjasicek/openyamm-mods/discussions/3",
    "discussion_number": 3,
-   "updated": "2026-12-21T15:04:06Z",
+   "updated": "2026-12-22T10:16:24Z",
    "likes": 0,
-   "downloads": 111,
+   "downloads": 182,
    "releases": [
+    {
+     "version": "1.2.0",
+     "api": "1.1",
+     "worlds": [
+      "mm7"
+     ],
+     "requires": [],
+     "save_schema": 1,
+     "lua_api": {
+      "version": "1.1",
+      "features": {
+       "aliases": 1,
+       "arcomage": 1,
+       "behaviors": 1,
+       "combat": 1,
+       "endings": 1,
+       "equipment": 1,
+       "event_replacement": 1,
+       "followers": 1,
+       "map_objects": 3,
+       "map_timers": 1,
+       "npc_dialogue": 1,
+       "observers": 3,
+       "party": 1,
+       "player_bits": 1,
+       "questions": 1,
+       "settings": 1,
+       "summons": 1
+      }
+     },
+     "size": 51684770,
+     "sha256": "8f7b7b0980dcb1258404c8dc042e1ecfdc64c4e58dbbede6cde46397454ef3e2",
+     "urls": [
+      "https://github.com/pjasicek/openyamm-mods/releases/download/sha256-8f7b7b0980dcb1258404c8dc042e1ecfdc64c4e58dbbede6cde46397454ef3e2/bloodmoon_isle-1.2.0.zip",
+      "https://github.com/pjasicek/openyamm-mod-bloodmoon-isle/releases/download/v1.2.0/bloodmoon_isle-1.2.0.zip"
+     ],
+     "published": "2026-12-22T10:16:24Z"
+    },
     {
      "version": "1.1.2",
      "api": "1.0",

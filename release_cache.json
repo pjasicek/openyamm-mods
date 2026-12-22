@@ -515,6 +515,215 @@
     "gallery-5-thumb.png": "24e27f8a8cb207be729cbb4c18f6c0a0890104972ec147074438c9180beacbf4"
    }
   },
+  "8f7b7b0980dcb1258404c8dc042e1ecfdc64c4e58dbbede6cde46397454ef3e2": {
+   "version": "1.2.0",
+   "sha256": "8f7b7b0980dcb1258404c8dc042e1ecfdc64c4e58dbbede6cde46397454ef3e2",
+   "size": 51684770,
+   "name": "Bloodmoon Isle",
+   "author": "OpenYAMM",
+   "description": "The example content mod (docs/modding/README.md): a new MM7 island south of Evenmorn with the House of the Blood Moon under it, Sister Vela and her quest, the Blood Moon Ghouls and their named Revenant, Ysolde the moon hunter who joins the party, Wren the acolyte who follows it, the Red Lantern and its Arcomage wager, two shops, two new items, a boat route, a signal brazier, an altar and a ruined arch on Evenmorn Island, an altar on the isle that marks each adventurer once, the moon hunters' matched gear and shore watch, options in the game's Settings and an ending.",
+   "api": "1.1",
+   "worlds": [
+    "mm7"
+   ],
+   "requires": [],
+   "save_schema": 1,
+   "lua_api": {
+    "version": "1.1",
+    "features": {
+     "aliases": 1,
+     "arcomage": 1,
+     "behaviors": 1,
+     "combat": 1,
+     "endings": 1,
+     "equipment": 1,
+     "event_replacement": 1,
+     "followers": 1,
+     "map_objects": 3,
+     "map_timers": 1,
+     "npc_dialogue": 1,
+     "observers": 3,
+     "party": 1,
+     "player_bits": 1,
+     "questions": 1,
+     "settings": 1,
+     "summons": 1
+    }
+   },
+   "translation_for": null,
+   "languages": [
+    "cs"
+   ],
+   "id_ranges": {
+    "maps": [
+     9673,
+     9674
+    ],
+    "qbits": [
+     140001,
+     140099
+    ],
+    "npcs": [
+     7001,
+     7099
+    ],
+    "npc_topics": [
+     61001,
+     61099
+    ],
+    "npc_texts": [
+     61001,
+     61099
+    ],
+    "houses": [
+     2001,
+     2099
+    ],
+    "awards": [
+     42021,
+     42022
+    ],
+    "autonotes": [
+     42021,
+     42021
+    ],
+    "npc_greetings": [
+     42021,
+     42022
+    ],
+    "transitions": [
+     42021,
+     42021
+    ],
+    "items": [
+     14001,
+     14099
+    ],
+    "transport_locations": [
+     900,
+     909
+    ],
+    "roster": [
+     7001,
+     7009
+    ],
+    "characters": [
+     7001,
+     7009
+    ],
+    "monsters": [
+     20401,
+     20409
+    ],
+    "decorations": [
+     5001,
+     5009
+    ],
+    "sprites": [
+     30001,
+     30009
+    ],
+    "sounds": [
+     38001,
+     38009
+    ],
+    "music": [
+     100011,
+     100019
+    ],
+    "placed_monster_names": [
+     2001,
+     2009
+    ],
+    "player_bits": [
+     51520,
+     51539
+    ]
+   },
+   "map_numbers": [
+    9673,
+    9674
+   ],
+   "listing": {
+    "summary": "Explore an island, win an Arcomage wager and break the Blood Moon pact in this MM7 example mod.",
+    "example": true,
+    "description": "Bloodmoon Isle is OpenYAMM's example content mod. It is small and not a full adventure: its files show how a mod\nadds maps, a quest, items, NPCs, monsters, an adventurer, a boat route, a walkable decoration, scripts and a\ntranslation. It also has a boss script, matched gear, options, an ending and its own handler for one of the game's\nevents.\n\nIt adds an island south of Evenmorn Island, a dungeon under its shrine, the Blood Moon Ghouls that haunt both and\ntwo quests, from Sister Vela and from Ysolde the moon hunter in Evenmorn's tavern. Once both are done, Ysolde joins\nthe party. Take Evenmorn's boat on a Monday or a Thursday, or light the signal brazier on Evenmorn's beach.\n\nFollow the road south from the pier. Look for a barrel by the red-roofed inn. Win at Arcomage in the Red Lantern\nand return to the barrel for the hunters' purse. The shops across the road sell spellbooks, bows and blades.\n\nListen for the bell under the shrine. When Abbot Corvin falls, ask Sister Vela about the silent bell.\n\nYsolde needs help on Evenmorn's south shore. Wear her talisman with the hunters' ring and the Moonsilver Blade.\nChoose how many ghouls answer Corvin in Settings, on the Rules tab.\n\nTwo things change outside the isle: Destroy Undead does a tenth more damage everywhere, and Evenmorn's own altar asks\nabout the letter from the beach and answers a party that broke the pact.\n\nRequires OpenYAMM 3.29 or later and the Might and Magic VII world.\n",
+    "adds": [
+     "Bloodmoon Isle, an outdoor map, and the House of the Blood Moon, a dungeon",
+     "Two quests: Sister Vela's on the isle and Ysolde's shore watch on Evenmorn Island",
+     "The Moonsilver Blade, and the moon hunters' ring and talisman that make a set with it",
+     "The Blood Moon Ghouls in three tiers, and Abbot Corvin, who fights in phases",
+     "Ysolde the moon hunter, who joins the party",
+     "A boat route, a signal brazier, an altar and a ruined arch on Evenmorn Island",
+     "An altar on the isle that asks before it marks each adventurer once",
+     "The Red Lantern inn, custom Arcomage rules and a wager with a one-time prize",
+     "Tidebound Books and Strand Outfitters, with separate standard and special weapon shelves",
+     "Wren, a follower from Vela's Hut",
+     "Four options in Settings and an ending",
+     "A Czech translation"
+    ],
+    "tags": [
+     "quest",
+     "map",
+     "dungeon",
+     "monsters",
+     "items",
+     "translation"
+    ],
+    "preview": "listing/preview.png",
+    "gallery": [
+     {
+      "image": "listing/market.png",
+      "caption": "Pier road, with the Red Lantern on the right"
+     },
+     {
+      "image": "listing/shrine.png",
+      "caption": "The shrine over the dungeon"
+     },
+     {
+      "image": "listing/camp.png",
+      "caption": "The cult camp"
+     },
+     {
+      "image": "listing/hut.png",
+      "caption": "Sister Vela's hut"
+     },
+     {
+      "image": "listing/dungeon.png",
+      "caption": "A hall in the dungeon"
+     },
+     {
+      "image": "listing/seals.png",
+      "caption": "The Rain and Ash seals in the Court of the Eclipse"
+     },
+     {
+      "image": "listing/treasury.png",
+      "caption": "The treasury"
+     }
+    ],
+    "links": {
+     "source": "https://github.com/pjasicek/openyamm-mod-bloodmoon-isle"
+    }
+   },
+   "images": {
+    "preview.png": "2c1aa12d38d4fef766f0973539bb21a0bd055ff18a0048f18f035f3c911d53e1",
+    "preview-thumb.png": "faaf585240a3e392d80cab789ee24691cadb59268cde22caf48345dc0aca5133",
+    "gallery-1.png": "fb4f6bf7d24a5f0b01253bdd03e093cbc06223fdd2805cfd2b385d52c41fb214",
+    "gallery-1-thumb.png": "965b8653b914fafa9f5f0bed3050f72ae6ceef8cf30345244e486edeb2bf8977",
+    "gallery-2.png": "dcaef307aef6a5b94fef317b31545bc8a322725b240e9ff1d3e2d06c311a781b",
+    "gallery-2-thumb.png": "068be9c038a901fd030af8d5392931ac298aabccc7fc2b30b7bd5c49cab21df1",
+    "gallery-3.png": "f88f9c3d738edb485ee350042f4ae2fecd692c2a2931e02cf82295b5b63b7868",
+    "gallery-3-thumb.png": "42f1c9b9b91bc8fb9ece282d25c3dc87b6d9b43c92a22bb1e1f55c508730e073",
+    "gallery-4.png": "635e6f95de12bc09c34e68f9071cd44c88c11ec07c8fb65c1b15642e6094e449",
+    "gallery-4-thumb.png": "9b73e17f65aa478ffd15f98ad0a2fe9b7ec09a5277642bf451ef8619dba10099",
+    "gallery-5.png": "4ff8710763204098e8b50e51145315ac4f600a90997f5a3dc40d8e40364820a1",
+    "gallery-5-thumb.png": "addb13f08ae21b9d162d5ce196739ef26c4ec3eaa47ee182cbcfe174ef304a82",
+    "gallery-6.png": "8ab6879e8358115af895f082e19bba2bcd295827a3484f018e61abf083ce519c",
+    "gallery-6-thumb.png": "bdb5171df599e66be5ad6486d45b3e3e5db0e0aaa6ffc9f377859e2a3d84c849",
+    "gallery-7.png": "85d6e9dbfea6b3e1987de98a577307ae4105e06d1202ee988fcf2978d7cbc3af",
+    "gallery-7-thumb.png": "24e27f8a8cb207be729cbb4c18f6c0a0890104972ec147074438c9180beacbf4"
+   }
+  },
   "cd7a206cd1060a42ac84fa19c7a086ebad63d2410deb3ea52c8ecc413436f0ad": {
    "version": "1.1.2",
    "sha256": "cd7a206cd1060a42ac84fa19c7a086ebad63d2410deb3ea52c8ecc413436f0ad",
