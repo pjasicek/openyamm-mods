@@ -926,6 +926,57 @@
     "gallery-7-thumb.png": "24e27f8a8cb207be729cbb4c18f6c0a0890104972ec147074438c9180beacbf4"
    }
   },
+  "d88a6154b83a382c9cdf98476f28b9f84747883205fe7a8fc3475f0918d6dcaf": {
+   "version": "1.1",
+   "sha256": "d88a6154b83a382c9cdf98476f28b9f84747883205fe7a8fc3475f0918d6dcaf",
+   "size": 5440127,
+   "name": "Might & Magic 6 NPCs as PCs",
+   "author": "gt",
+   "description": "This mod aims to convert a series of Might & Magic 6 NPCs into playable characters.  On release, it is only the Cultist of Baa, Andover Potbello, from the New Sorpigal tavern, but as I find time I will continue to add more. I have plans to turn a few into dwarves, elves, dark elves, and vampires, as well, so that Might & Magic 6 themed parties can be more than just humans.",
+   "api": "1.1",
+   "worlds": [
+    "mm6"
+   ],
+   "requires": [],
+   "save_schema": 1,
+   "lua_api": null,
+   "translation_for": null,
+   "languages": [],
+   "id_ranges": {
+    "characters": [
+     8501,
+     8599
+    ]
+   },
+   "map_numbers": [],
+   "listing": {
+    "summary": "Converts Might & Magic 6's Andover Potbello into a playable character, with more to come.",
+    "example": false,
+    "description": "The point of this mod is simple: I happen to like a lot of the NPCs you encounter throughout Might & Magic VI,\nand I want to convert some of them into playable characters. I chose Andover Potbello, the first character that\nmost players talk to, to be the first to be converted.  I have a small list of others I intend to add as well,\nbut that will be surprises for later.\n",
+    "adds": [
+     "Andover Potbello, Male Human Player Character"
+    ],
+    "tags": [
+     "npcs"
+    ],
+    "preview": "listing/preview.png",
+    "gallery": [
+     {
+      "image": "listing/andover.png",
+      "caption": "Andover Potbello, ready to see what Baa is REALLY up to"
+     }
+    ],
+    "links": {
+     "source": "https://github.com/gtkazmo/mm6_npcs.git"
+    }
+   },
+   "images": {
+    "preview.png": "e232a135b1359f6cc712ac31e5206561085e290498241feeb8ee090835495547",
+    "preview-thumb.png": "84d4982eb72e6e88889ccde4d40e23f86e42d3a0cbb5af5f9e7bd971687550a6",
+    "gallery-1.png": "008d385aa757f67987bed2bd6fa9265e475dab19bbe3da97ad5cda00554f35d8",
+    "gallery-1-thumb.png": "ba44c4ee71c4eb0d3418e5258803ac2bcf4aaf1721b06eb8bc6c28c18536654b"
+   }
+  },
   "ff22ea090e9e2bc9c6ac39c02081078fa99a9e7b0769b1fd5bdf60d0350a35ef": {
    "version": "1.1.0",
    "sha256": "ff22ea090e9e2bc9c6ac39c02081078fa99a9e7b0769b1fd5bdf60d0350a35ef",
