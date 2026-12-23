@@ -1,7 +1,7 @@
 {
  "format": 1,
  "name": "OpenYAMM mod registry",
- "generated": "2026-12-22T10:17:34Z",
+ "generated": "2026-12-23T12:15:39Z",
  "site": "https://mods.jasicek.net/",
  "info": {
   "privacy": "Checking for mods contacts GitHub.",
@@ -104,7 +104,7 @@
    "discussion_number": 3,
    "updated": "2026-12-22T10:16:24Z",
    "likes": 0,
-   "downloads": 182,
+   "downloads": 236,
    "releases": [
     {
      "version": "1.2.0",
@@ -250,6 +250,137 @@
       "https://github.com/pjasicek/openyamm-mod-bloodmoon-isle/releases/download/v1.0.0/bloodmoon_isle-1.0.0.zip"
      ],
      "published": "2026-12-20T07:47:21Z"
+    }
+   ]
+  },
+  {
+   "id": "the_exiles",
+   "name": "流亡者 The Exiles",
+   "author": "jimmy",
+   "summary": "Go back to Lord Ironfist's first two years in Enroth: settle the exiles, then get four lords under one flag.",
+   "example": false,
+   "description": "Near Castle Ironfist the Seer's acolyte sends the party back to the year Lord Morglin Ironfist came through the gate.\n\nAs his vanguard you help the exiles' camp take root, and may join the Shadow Guild, the Dragoons and the Brotherhood of Shepherds and rise to their highest rank.\n\nChapter two goes west, to a small town with no lord and four who want it. Visit them in the Rosewood, the White Reach and the Red Gorge, then go down under a frozen lake and into a dragons' hoard.\n\nNeeds OpenYAMM 3.29 or newer and the Might and Magic VI world. Saves made with 0.5.0 or later go on.",
+   "adds": [
+    "Pillar Pass, an outdoor map",
+    "Four dungeons: a cave and the halls of three guilds",
+    "The exiles' camp: Lord Ironfist, Lord Kilburn, Sir Gallant and their people",
+    "A main story, side quests, three guilds and the end of the first chapter",
+    "Three guild sets of four pieces, and five leaders with camps and ways of fighting of their own",
+    "Small finds in the wild: shells, pearls, letters in bottles, and a favour for a child",
+    "Chapter two: Gateway, the Rosewood, the White Reach and the Red Gorge, four outdoor maps",
+    "Two more dungeons: the Sunken Cloister and the Dragons' Hoard",
+    "A second ending: the night of four flags",
+    "Chinese translation"
+   ],
+   "tags": [
+    "quest",
+    "map",
+    "dungeon",
+    "translation"
+   ],
+   "links": {},
+   "preview": {
+    "url": "https://mods.jasicek.net/images/the_exiles/1.1.0/preview.png",
+    "thumb": "https://mods.jasicek.net/images/the_exiles/1.1.0/preview-thumb.png",
+    "width": 1280,
+    "height": 720
+   },
+   "gallery": [
+    {
+     "url": "https://mods.jasicek.net/images/the_exiles/1.1.0/gallery-1.png",
+     "thumb": "https://mods.jasicek.net/images/the_exiles/1.1.0/gallery-1-thumb.png",
+     "width": 1600,
+     "height": 900,
+     "caption": "The exiles' camp at the end of the first chapter"
+    },
+    {
+     "url": "https://mods.jasicek.net/images/the_exiles/1.1.0/gallery-2.png",
+     "thumb": "https://mods.jasicek.net/images/the_exiles/1.1.0/gallery-2-thumb.png",
+     "width": 1600,
+     "height": 900,
+     "caption": "A goblin chief keeps his distance behind a fence"
+    },
+    {
+     "url": "https://mods.jasicek.net/images/the_exiles/1.1.0/gallery-3.png",
+     "thumb": "https://mods.jasicek.net/images/the_exiles/1.1.0/gallery-3-thumb.png",
+     "width": 1600,
+     "height": 900,
+     "caption": "The Dragoons' stable, a guild hall in the hill"
+    },
+    {
+     "url": "https://mods.jasicek.net/images/the_exiles/1.1.0/gallery-4.png",
+     "thumb": "https://mods.jasicek.net/images/the_exiles/1.1.0/gallery-4-thumb.png",
+     "width": 1600,
+     "height": 900,
+     "caption": "Gateway, the town that keeps nobody's flag (chapter two)"
+    },
+    {
+     "url": "https://mods.jasicek.net/images/the_exiles/1.1.0/gallery-5.png",
+     "thumb": "https://mods.jasicek.net/images/the_exiles/1.1.0/gallery-5-thumb.png",
+     "width": 1600,
+     "height": 900,
+     "caption": "The Rosewood"
+    },
+    {
+     "url": "https://mods.jasicek.net/images/the_exiles/1.1.0/gallery-6.png",
+     "thumb": "https://mods.jasicek.net/images/the_exiles/1.1.0/gallery-6-thumb.png",
+     "width": 1600,
+     "height": 900,
+     "caption": "The White Reach, and a bell tower in the ice"
+    },
+    {
+     "url": "https://mods.jasicek.net/images/the_exiles/1.1.0/gallery-7.png",
+     "thumb": "https://mods.jasicek.net/images/the_exiles/1.1.0/gallery-7-thumb.png",
+     "width": 1600,
+     "height": 900,
+     "caption": "The Sunken Cloister, under the lake"
+    },
+    {
+     "url": "https://mods.jasicek.net/images/the_exiles/1.1.0/gallery-8.png",
+     "thumb": "https://mods.jasicek.net/images/the_exiles/1.1.0/gallery-8-thumb.png",
+     "width": 1600,
+     "height": 900,
+     "caption": "Three hundred years of wages"
+    }
+   ],
+   "page": "https://mods.jasicek.net/mods/the_exiles/",
+   "discussion": "https://github.com/pjasicek/openyamm-mods/discussions/16",
+   "discussion_number": 16,
+   "updated": "2026-12-23T12:14:16Z",
+   "likes": 0,
+   "downloads": 6,
+   "releases": [
+    {
+     "version": "1.1.0",
+     "api": "1.1",
+     "worlds": [
+      "mm6"
+     ],
+     "requires": [],
+     "save_schema": 1,
+     "lua_api": {
+      "version": "1.1",
+      "features": {
+       "behaviors": 1,
+       "endings": 1,
+       "equipment": 1,
+       "followers": 1,
+       "map_objects": 3,
+       "map_timers": 1,
+       "npc_dialogue": 1,
+       "observers": 3,
+       "party": 1,
+       "settings": 1,
+       "summons": 1
+      }
+     },
+     "size": 205885880,
+     "sha256": "ff22ea090e9e2bc9c6ac39c02081078fa99a9e7b0769b1fd5bdf60d0350a35ef",
+     "urls": [
+      "https://github.com/pjasicek/openyamm-mods/releases/download/sha256-ff22ea090e9e2bc9c6ac39c02081078fa99a9e7b0769b1fd5bdf60d0350a35ef/the_exiles-1.1.0.zip",
+      "https://github.com/jimmyownd-hash/the-exiles/releases/download/v1.1.0/the_exiles-1.1.0.zip"
+     ],
+     "published": "2026-12-23T12:14:16Z"
     }
    ]
   }

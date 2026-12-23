@@ -925,6 +925,188 @@
     "gallery-7.png": "85d6e9dbfea6b3e1987de98a577307ae4105e06d1202ee988fcf2978d7cbc3af",
     "gallery-7-thumb.png": "24e27f8a8cb207be729cbb4c18f6c0a0890104972ec147074438c9180beacbf4"
    }
+  },
+  "ff22ea090e9e2bc9c6ac39c02081078fa99a9e7b0769b1fd5bdf60d0350a35ef": {
+   "version": "1.1.0",
+   "sha256": "ff22ea090e9e2bc9c6ac39c02081078fa99a9e7b0769b1fd5bdf60d0350a35ef",
+   "size": 205885880,
+   "name": "流亡者 The Exiles",
+   "author": "jimmy",
+   "description": "A story mod for the Might and Magic VI world. The Seer near Castle Ironfist sends the party back to the first year after Lord Ironfist came to Enroth. As his vanguard they help the exiles settle in the valley, join three companies and see what became of them. Based on the letters in the Heroes of Might and Magic manual.",
+   "api": "1.1",
+   "worlds": [
+    "mm6"
+   ],
+   "requires": [],
+   "save_schema": 1,
+   "lua_api": {
+    "version": "1.1",
+    "features": {
+     "behaviors": 1,
+     "endings": 1,
+     "equipment": 1,
+     "followers": 1,
+     "map_objects": 3,
+     "map_timers": 1,
+     "npc_dialogue": 1,
+     "observers": 3,
+     "party": 1,
+     "settings": 1,
+     "summons": 1
+    }
+   },
+   "translation_for": null,
+   "languages": [
+    "zh-cn"
+   ],
+   "id_ranges": {
+    "maps": [
+     9681,
+     9699
+    ],
+    "qbits": [
+     150001,
+     150299
+    ],
+    "npcs": [
+     7101,
+     7199
+    ],
+    "npc_topics": [
+     61201,
+     61499
+    ],
+    "npc_texts": [
+     61201,
+     61499
+    ],
+    "houses": [
+     2101,
+     2139
+    ],
+    "items": [
+     14101,
+     14159
+    ],
+    "placed_monster_names": [
+     2101,
+     2119
+    ],
+    "monsters": [
+     20503,
+     20579
+    ],
+    "awards": [
+     42101,
+     42109
+    ],
+    "music": [
+     100101,
+     100119
+    ],
+    "decorations": [
+     5101,
+     5299
+    ],
+    "sprites": [
+     31001,
+     31299
+    ],
+    "sounds": [
+     43001,
+     43060
+    ]
+   },
+   "map_numbers": [
+    9681,
+    9682,
+    9683,
+    9684,
+    9685,
+    9686,
+    9687,
+    9688,
+    9689,
+    9690,
+    9691
+   ],
+   "listing": {
+    "summary": "Go back to Lord Ironfist's first two years in Enroth: settle the exiles, then get four lords under one flag.",
+    "description": "Near Castle Ironfist the Seer's acolyte sends the party back to the year Lord Morglin Ironfist came through the gate.\n\nAs his vanguard you help the exiles' camp take root, and may join the Shadow Guild, the Dragoons and the Brotherhood of Shepherds and rise to their highest rank.\n\nChapter two goes west, to a small town with no lord and four who want it. Visit them in the Rosewood, the White Reach and the Red Gorge, then go down under a frozen lake and into a dragons' hoard.\n\nNeeds OpenYAMM 3.29 or newer and the Might and Magic VI world. Saves made with 0.5.0 or later go on.\n",
+    "adds": [
+     "Pillar Pass, an outdoor map",
+     "Four dungeons: a cave and the halls of three guilds",
+     "The exiles' camp: Lord Ironfist, Lord Kilburn, Sir Gallant and their people",
+     "A main story, side quests, three guilds and the end of the first chapter",
+     "Three guild sets of four pieces, and five leaders with camps and ways of fighting of their own",
+     "Small finds in the wild: shells, pearls, letters in bottles, and a favour for a child",
+     "Chapter two: Gateway, the Rosewood, the White Reach and the Red Gorge, four outdoor maps",
+     "Two more dungeons: the Sunken Cloister and the Dragons' Hoard",
+     "A second ending: the night of four flags",
+     "Chinese translation"
+    ],
+    "tags": [
+     "quest",
+     "map",
+     "dungeon",
+     "translation"
+    ],
+    "preview": "listing/preview.png",
+    "gallery": [
+     {
+      "image": "listing/camp.png",
+      "caption": "The exiles' camp at the end of the first chapter"
+     },
+     {
+      "image": "listing/goblins.png",
+      "caption": "A goblin chief keeps his distance behind a fence"
+     },
+     {
+      "image": "listing/stable.png",
+      "caption": "The Dragoons' stable, a guild hall in the hill"
+     },
+     {
+      "image": "listing/town.png",
+      "caption": "Gateway, the town that keeps nobody's flag (chapter two)"
+     },
+     {
+      "image": "listing/rosewood.png",
+      "caption": "The Rosewood"
+     },
+     {
+      "image": "listing/reach.png",
+      "caption": "The White Reach, and a bell tower in the ice"
+     },
+     {
+      "image": "listing/cloister.png",
+      "caption": "The Sunken Cloister, under the lake"
+     },
+     {
+      "image": "listing/hoard.png",
+      "caption": "Three hundred years of wages"
+     }
+    ]
+   },
+   "images": {
+    "preview.png": "cace72c7b8da0ccaa5db1e60af834179e210bcc1af0ef9e572b61facd765858b",
+    "preview-thumb.png": "5e765bb4553515c3267f9b4375082d5a3f754bc111f9d9d1f3e904e2a9c2bc5e",
+    "gallery-1.png": "3bb6d188a437fa25a773290e3e7387fdd9f1b771848f147676d1dfda79329225",
+    "gallery-1-thumb.png": "96ffbb5600a476b62e8231107c2329d588a9f52e26cb283b7577a78fbc10755f",
+    "gallery-2.png": "692795f86693328f257bb0852983cd829f83897a0eed1d1133d23a0ba5c7a304",
+    "gallery-2-thumb.png": "a5f98890d73f949b38379e63fb3d3d64c8ac08df7df8b647d2dc167fd30b5dba",
+    "gallery-3.png": "1d06935ff6a23cc4078a6f51ccb96c2126512268970c153ee374e87d7d8d8c7b",
+    "gallery-3-thumb.png": "5738c40617e793f6f512897b1b831c186841722e308d6296c6783761dde35b7f",
+    "gallery-4.png": "5e854ba32ec56aec6ff32cbe0821238dbaae4edc01f6ab95eda8e6791f65fd66",
+    "gallery-4-thumb.png": "bd6c65a56b51b13eb89aeb50f118a5be3c6521c641421163afd7b4ffbf5e7dbf",
+    "gallery-5.png": "0497314905e25687732f66bdb6ec701c037da5c0a1ab542de3623e1a8b77f485",
+    "gallery-5-thumb.png": "317ba786da8a332707cc1c255aee5093353ae6ad68dd2170e89d402164cc7a0c",
+    "gallery-6.png": "93497067c279e64664c477339ac90a7a709b185d1531392bf1832f94e7148e28",
+    "gallery-6-thumb.png": "181e1e56655af3f6ef0faf1ef0261bc697dd27489fd5108824746d7d48345866",
+    "gallery-7.png": "910c148dfbf36a5214cfccd66df7a80a45a98874ec977113d3923efc0876b0b1",
+    "gallery-7-thumb.png": "96773cabb26c5b774945bc0b45e518d30c707f2625e41e2b76138d96ea5936a7",
+    "gallery-8.png": "c6caf5b2b6682f97fe8a70bc4a270639d6f3831ffd25dc833f7e806346d4ce44",
+    "gallery-8-thumb.png": "e232b0faee04aefbe77a943c7bfb6e1b10babf00b3b637dd28fc9289fd8ef7c9"
+   }
   }
  }
 }
