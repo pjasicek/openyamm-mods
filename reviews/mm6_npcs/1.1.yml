@@ -1,0 +1,57 @@
+# The review of mm6_npcs 1.1 (written by tools/review_record.py; schema/review.schema.json).
+format: 1
+mod: mm6_npcs
+version: '1.1'
+sha256: d88a6154b83a382c9cdf98476f28b9f84747883205fe7a8fc3475f0918d6dcaf
+size: 5440127
+reviewed: '2026-12-23'
+reviewer: agent:Claude for github:pjasicek
+pull_request: 18
+game:
+  commit: aeb153e3a153b4e4a3a344dbc8a58e276385a5fb
+  version: v3.29
+  modified: false
+studio:
+  commit: aeb153e3a153b4e4a3a344dbc8a58e276385a5fb
+  oymap_sha256: d53472b54fae6bc0d31ccf4d2f1f82f5903d4dc31e8fa1f1a22f16d985ef6bc6
+lua_api:
+  api: '1.1'
+  features:
+    observers: 3
+    settings: 1
+    endings: 1
+    equipment: 1
+    combat: 1
+    aliases: 1
+    questions: 1
+    player_bits: 1
+    followers: 1
+    arcomage: 1
+    npc_dialogue: 1
+    map_timers: 1
+    map_objects: 3
+    behaviors: 1
+    party: 1
+    event_replacement: 1
+    summons: 1
+  contract_sha256: adcd9a4c9baa14324e5811e393aac78efec1c5d6038ef29206e4e990402e01b6
+dependencies: []
+results:
+  package_check:
+    result: pass
+    how: 'tools/review_fixture.py: size, SHA-256 and every rule of the registry check, on the downloaded ZIP'
+  studio_check:
+    result: pass
+    how: oymap mod check --json on the fixture (no problems) and oymap audit --strict --reach --dressing on each
+      new map (no errors)
+  gameplay:
+    standard: pass
+    maw: pass
+    save_load: pass
+    how: 'the fixture''s review scenario under Standard and under MAW: the mod on, every map it touches loaded,
+      a save, a reload and a check after the reload'
+    scenarios_passed: 4
+lua_read: none
+notes:
+- 'One playable character; admitted by the owner. Also run: the added character in the party under both rulesets,
+  and his paperdoll in four outfits on a desktop run.'
