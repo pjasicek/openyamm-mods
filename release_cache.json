@@ -818,6 +818,58 @@
     "gallery-7-thumb.png": "24e27f8a8cb207be729cbb4c18f6c0a0890104972ec147074438c9180beacbf4"
    }
   },
+  "9b97ea076a5b6f371a88373a0388e43cae9b4262ee0acd1263501c45bd0f5fc2": {
+   "version": "1.0.5",
+   "sha256": "9b97ea076a5b6f371a88373a0388e43cae9b4262ee0acd1263501c45bd0f5fc2",
+   "size": 7081135,
+   "name": "Backgrounds by Gundulka",
+   "author": "Gundulka",
+   "description": "Five original paperdoll backdrops with remastered textures and lighting, two elf scenes; halfling backdrop separate.",
+   "api": "1.0",
+   "worlds": [
+    "mm7",
+    "mm8",
+    "mm9"
+   ],
+   "requires": [],
+   "save_schema": 1,
+   "lua_api": null,
+   "translation_for": null,
+   "languages": [],
+   "id_ranges": {},
+   "map_numbers": [],
+   "listing": {
+    "summary": "Five original paperdoll backdrops with remastered textures and lighting, two elf scenes; halfling backdrop separate.",
+    "description": "• Five remastered standard body-type backgrounds (T0–T4).\n• Elven banner hall for male elves and ivy sanctuary for female elves.\n• Background assignments for 12 existing elf characters.",
+    "adds": [
+     "Five remastered standard body-type backgrounds (T0–T4).",
+     "Elven banner hall for male elves and ivy sanctuary for female elves.",
+     "Background assignments for 12 existing elf characters."
+    ],
+    "tags": [
+     "textures"
+    ],
+    "preview": "listing/preview.png",
+    "gallery": [
+     {
+      "image": "listing/standard_backdrops.png",
+      "caption": "The five remastered standard body-type backdrops (T0–T4)."
+     },
+     {
+      "image": "listing/elven_backdrops.png",
+      "caption": "Elven banner hall and ivy sanctuary, with paperdoll fitting previews."
+     }
+    ]
+   },
+   "images": {
+    "preview.png": "b5892e27e488f56957e561ce107ea8dbeab9662551acb315961988d3382544c4",
+    "preview-thumb.png": "365c0a55815607f911a8117704cfb73de915c749d69b9402b8857535cd323b88",
+    "gallery-1.png": "ed816f0dc9c549afd3c17d559ae2ae444540d41361d47967179df02a9270dcff",
+    "gallery-1-thumb.png": "8182e9a07ee043f5c072e44fa0ccb59f90a7b2721ff57a161c90b687f21dc917",
+    "gallery-2.png": "ae15182a40c1d372268d675fc4564848941ebb75c79a63ba39d393e524e4c2fd",
+    "gallery-2-thumb.png": "63a2f1e74d611408558e4c6bcb3b9ba6167447aa9d8d395df6a3303558eb73b6"
+   }
+  },
   "cd7a206cd1060a42ac84fa19c7a086ebad63d2410deb3ea52c8ecc413436f0ad": {
    "version": "1.1.2",
    "sha256": "cd7a206cd1060a42ac84fa19c7a086ebad63d2410deb3ea52c8ecc413436f0ad",

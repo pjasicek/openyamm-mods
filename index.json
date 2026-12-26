@@ -1,7 +1,7 @@
 {
  "format": 1,
  "name": "OpenYAMM mod registry",
- "generated": "2026-12-26T02:23:51Z",
+ "generated": "2026-12-26T03:00:54Z",
  "site": "https://mods.jasicek.net/",
  "info": {
   "privacy": "Checking for mods contacts GitHub.",
@@ -104,7 +104,7 @@
    "discussion_number": 3,
    "updated": "2026-12-22T10:16:24Z",
    "likes": 0,
-   "downloads": 276,
+   "downloads": 278,
    "releases": [
     {
      "version": "1.2.0",
@@ -297,7 +297,7 @@
    "discussion_number": 28,
    "updated": "2026-12-26T02:21:20Z",
    "likes": 0,
-   "downloads": 0,
+   "downloads": 5,
    "releases": [
     {
      "version": "1.8.1",
@@ -325,6 +325,72 @@
       "https://raw.githubusercontent.com/Gundulka/OpenYAMM-Mods/0d9230becc7fa25f80d6a7f3660752406013bbd3/releases/halflings-1.8.1.zip"
      ],
      "published": "2026-12-26T02:21:20Z"
+    }
+   ]
+  },
+  {
+   "id": "kubla_remastered_backdrops",
+   "name": "Backgrounds by Gundulka",
+   "author": "Gundulka",
+   "summary": "Five original paperdoll backdrops with remastered textures and lighting, two elf scenes; halfling backdrop separate.",
+   "example": false,
+   "description": "• Five remastered standard body-type backgrounds (T0–T4). • Elven banner hall for male elves and ivy sanctuary for female elves. • Background assignments for 12 existing elf characters.",
+   "adds": [
+    "Five remastered standard body-type backgrounds (T0–T4).",
+    "Elven banner hall for male elves and ivy sanctuary for female elves.",
+    "Background assignments for 12 existing elf characters."
+   ],
+   "tags": [
+    "textures"
+   ],
+   "links": {},
+   "preview": {
+    "url": "https://mods.jasicek.net/images/kubla_remastered_backdrops/1.0.5/preview.png",
+    "thumb": "https://mods.jasicek.net/images/kubla_remastered_backdrops/1.0.5/preview-thumb.png",
+    "width": 1280,
+    "height": 720
+   },
+   "gallery": [
+    {
+     "url": "https://mods.jasicek.net/images/kubla_remastered_backdrops/1.0.5/gallery-1.png",
+     "thumb": "https://mods.jasicek.net/images/kubla_remastered_backdrops/1.0.5/gallery-1-thumb.png",
+     "width": 1600,
+     "height": 900,
+     "caption": "The five remastered standard body-type backdrops (T0–T4)."
+    },
+    {
+     "url": "https://mods.jasicek.net/images/kubla_remastered_backdrops/1.0.5/gallery-2.png",
+     "thumb": "https://mods.jasicek.net/images/kubla_remastered_backdrops/1.0.5/gallery-2-thumb.png",
+     "width": 1600,
+     "height": 900,
+     "caption": "Elven banner hall and ivy sanctuary, with paperdoll fitting previews."
+    }
+   ],
+   "page": "https://mods.jasicek.net/mods/kubla_remastered_backdrops/",
+   "discussion": "https://github.com/pjasicek/openyamm-mods/discussions/29",
+   "discussion_number": 29,
+   "updated": "2026-12-26T03:00:06Z",
+   "likes": 0,
+   "downloads": 7,
+   "releases": [
+    {
+     "version": "1.0.5",
+     "api": "1.0",
+     "worlds": [
+      "mm7",
+      "mm8",
+      "mm9"
+     ],
+     "requires": [],
+     "save_schema": 1,
+     "lua_api": null,
+     "size": 7081135,
+     "sha256": "9b97ea076a5b6f371a88373a0388e43cae9b4262ee0acd1263501c45bd0f5fc2",
+     "urls": [
+      "https://github.com/pjasicek/openyamm-mods/releases/download/sha256-9b97ea076a5b6f371a88373a0388e43cae9b4262ee0acd1263501c45bd0f5fc2/kubla_remastered_backdrops-1.0.5.zip",
+      "https://github.com/Gundulka/OpenYAMM-Mods/releases/download/backgrounds-v1.0.5/kubla_remastered_backdrops-1.0.5.zip"
+     ],
+     "published": "2026-12-26T03:00:06Z"
     }
    ]
   },
@@ -372,7 +438,7 @@
    "discussion_number": 19,
    "updated": "2026-12-26T02:21:20Z",
    "likes": 0,
-   "downloads": 47,
+   "downloads": 56,
    "releases": [
     {
      "version": "1.2",
@@ -505,7 +571,7 @@
    "discussion_number": 16,
    "updated": "2026-12-23T12:14:16Z",
    "likes": 0,
-   "downloads": 66,
+   "downloads": 68,
    "releases": [
     {
      "version": "1.1.0",
