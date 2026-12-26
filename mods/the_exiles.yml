@@ -6,3 +6,7 @@ releases:
     url: https://github.com/jimmyownd-hash/the-exiles/releases/download/v1.1.0/the_exiles-1.1.0.zip
     sha256: ff22ea090e9e2bc9c6ac39c02081078fa99a9e7b0769b1fd5bdf60d0350a35ef
     size: 205885880
+  - version: "1.2.0"
+    url: https://github.com/jimmyownd-hash/the-exiles/releases/download/v1.2.0/the_exiles-1.2.0.zip
+    sha256: 751fdd7da6f714f52282240f2c5ba36bd57041ae170cef4f2a80f6d8e7e92ca5
+    size: 334302876
