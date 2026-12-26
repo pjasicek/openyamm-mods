@@ -51,6 +51,8 @@ The registry lists mods a player would notice and go looking for. Accept a mod t
 - a monster family placed in the world (on new maps or through spawn additions);
 - a coherent themed pack whose content the player meets in play: items with a way to get them (a shop, a quest, a
   drop, a chest), NPCs and house dialogue that form a feature, decorations and sounds used on real maps;
+- a purely cosmetic pack (backgrounds, portraits, textures) that players see in ordinary play: a finished, coherent set
+  of good quality, its own work or remastered from the game's art, that changes no rules or numbers;
 - a translation add-on for a mod already in the registry.
 
 Reject, with the reason:
