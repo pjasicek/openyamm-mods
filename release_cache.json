@@ -1,6 +1,100 @@
 {
  "format": 2,
  "releases": {
+  "3881d55c2880acdf3fcf0dfe9dce3708e678caf99a2328d7bf17edafec4078ee": {
+   "version": "1.8.1",
+   "sha256": "3881d55c2880acdf3fcf0dfe9dce3708e678caf99a2328d7bf17edafec4078ee",
+   "size": 15614686,
+   "name": "Halflings! by Gundulka",
+   "author": "Gundulka",
+   "description": "Five playable halflings from Eofol, each with a story to tell and a reason to join your party.",
+   "api": "1.2",
+   "worlds": [
+    "xeen",
+    "mm8",
+    "mm7"
+   ],
+   "requires": [],
+   "save_schema": 1,
+   "lua_api": {
+    "version": "1.1",
+    "features": {
+     "equipment": 1,
+     "map_timers": 1,
+     "npc_dialogue": 1,
+     "observers": 3
+    }
+   },
+   "translation_for": null,
+   "languages": [],
+   "id_ranges": {
+    "items": [
+     14248,
+     14248
+    ],
+    "characters": [
+     22748,
+     22752
+    ],
+    "npc_greetings": [
+     42248,
+     42252
+    ],
+    "npcs": [
+     22748,
+     22752
+    ],
+    "npc_topics": [
+     61548,
+     61576
+    ],
+    "npc_texts": [
+     61548,
+     61575
+    ],
+    "roster": [
+     22748,
+     22752
+    ],
+    "qbits": [
+     142248,
+     142263
+    ]
+   },
+   "map_numbers": [],
+   "listing": {
+    "summary": "Five playable halflings from Eofol, each with a story to tell and a reason to join your party.",
+    "description": "Ask Jollycock about the Land of the Giants and he'll tell you about the orchards. Ask Cholzo and he'll remember the doors nobody thought to lock.\n\nWhen the Kreegans invaded Eofol, the artificers who lived in the hills helped most of the halflings escape to Jadame. A few stayed behind in Erathia. You can start your adventure with any of the five or meet them along the way.\n\nBuy Jollycock a beer in Ravenshore, bail Cholzo out in Harmondale, or help Tiny Tansy tend the wounded in Stone City. In Alvar, Veyra has lost a ring among some very angry dwarves. Over in Garrote Gorge, Kellan has a lesson for you at the three wells.\n\nHalflings use the Dwarf race and body type in OpenYAMM.",
+    "adds": [
+     "Five animated player portraits, matching paper dolls and a meadow inventory backdrop",
+     "Five Classic NPC portraits with individual dialogue about Eofol and the dwarves",
+     "Two thieves, a cleric, a wizard and a monk to recruit, with three journal quests"
+    ],
+    "tags": [
+     "npcs",
+     "quest"
+    ],
+    "preview": "listing/preview.png",
+    "gallery": [
+     {
+      "image": "listing/companions.png",
+      "caption": "Where to meet the five halflings in Jadame and Antagarich."
+     },
+     {
+      "image": "listing/features.png",
+      "caption": "The five paper dolls against the Eofol meadow, with classes and levels at recruitment."
+     }
+    ]
+   },
+   "images": {
+    "preview.png": "f10cb69e87da51301fca4ab8e91f422cc0877c081b19037fd356bd2fb6685ccd",
+    "preview-thumb.png": "3f88884b505b49c865faa6224cd72cb97d0640f4815ed30bac771d45964e1c60",
+    "gallery-1.png": "a01f3bfefff21c7dc69b72660ac64c750b436bdc43b362fc0fec8e7b96bc05b4",
+    "gallery-1-thumb.png": "930bb94dab9510c2c04859be716e3aa55c1f64228f997e64b1e5c318250f7b1c",
+    "gallery-2.png": "ad59c6854f53b8dad7527abbaf3a41f36b4b3708c21b7774c4d24830ca921089",
+    "gallery-2-thumb.png": "cc2aae369346dd08e6f4d6eb6e46df7659fa1a1efb570cc74577e7e50d2999ea"
+   }
+  },
   "41710997671c36aaccc86148575b6c2d8c70cc07e41b44953822822d3a99b73d": {
    "version": "1.0.0",
    "sha256": "41710997671c36aaccc86148575b6c2d8c70cc07e41b44953822822d3a99b73d",

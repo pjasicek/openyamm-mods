@@ -1,7 +1,7 @@
 {
  "format": 1,
  "name": "OpenYAMM mod registry",
- "generated": "2026-12-26T02:22:01Z",
+ "generated": "2026-12-26T02:23:51Z",
  "site": "https://mods.jasicek.net/",
  "info": {
   "privacy": "Checking for mods contacts GitHub.",
@@ -250,6 +250,81 @@
       "https://github.com/pjasicek/openyamm-mod-bloodmoon-isle/releases/download/v1.0.0/bloodmoon_isle-1.0.0.zip"
      ],
      "published": "2026-12-20T07:47:21Z"
+    }
+   ]
+  },
+  {
+   "id": "halflings",
+   "name": "Halflings! by Gundulka",
+   "author": "Gundulka",
+   "summary": "Five playable halflings from Eofol, each with a story to tell and a reason to join your party.",
+   "example": false,
+   "description": "Ask Jollycock about the Land of the Giants and he'll tell you about the orchards. Ask Cholzo and he'll remember the doors nobody thought to lock.\n\nWhen the Kreegans invaded Eofol, the artificers who lived in the hills helped most of the halflings escape to Jadame. A few stayed behind in Erathia. You can start your adventure with any of the five or meet them along the way.\n\nBuy Jollycock a beer in Ravenshore, bail Cholzo out in Harmondale, or help Tiny Tansy tend the wounded in Stone City. In Alvar, Veyra has lost a ring among some very angry dwarves. Over in Garrote Gorge, Kellan has a lesson for you at the three wells.\n\nHalflings use the Dwarf race and body type in OpenYAMM.",
+   "adds": [
+    "Five animated player portraits, matching paper dolls and a meadow inventory backdrop",
+    "Five Classic NPC portraits with individual dialogue about Eofol and the dwarves",
+    "Two thieves, a cleric, a wizard and a monk to recruit, with three journal quests"
+   ],
+   "tags": [
+    "npcs",
+    "quest"
+   ],
+   "links": {},
+   "preview": {
+    "url": "https://mods.jasicek.net/images/halflings/1.8.1/preview.png",
+    "thumb": "https://mods.jasicek.net/images/halflings/1.8.1/preview-thumb.png",
+    "width": 1280,
+    "height": 720
+   },
+   "gallery": [
+    {
+     "url": "https://mods.jasicek.net/images/halflings/1.8.1/gallery-1.png",
+     "thumb": "https://mods.jasicek.net/images/halflings/1.8.1/gallery-1-thumb.png",
+     "width": 1600,
+     "height": 900,
+     "caption": "Where to meet the five halflings in Jadame and Antagarich."
+    },
+    {
+     "url": "https://mods.jasicek.net/images/halflings/1.8.1/gallery-2.png",
+     "thumb": "https://mods.jasicek.net/images/halflings/1.8.1/gallery-2-thumb.png",
+     "width": 1600,
+     "height": 900,
+     "caption": "The five paper dolls against the Eofol meadow, with classes and levels at recruitment."
+    }
+   ],
+   "page": "https://mods.jasicek.net/mods/halflings/",
+   "discussion": "https://github.com/pjasicek/openyamm-mods/discussions/28",
+   "discussion_number": 28,
+   "updated": "2026-12-26T02:21:20Z",
+   "likes": 0,
+   "downloads": 0,
+   "releases": [
+    {
+     "version": "1.8.1",
+     "api": "1.2",
+     "worlds": [
+      "xeen",
+      "mm8",
+      "mm7"
+     ],
+     "requires": [],
+     "save_schema": 1,
+     "lua_api": {
+      "version": "1.1",
+      "features": {
+       "equipment": 1,
+       "map_timers": 1,
+       "npc_dialogue": 1,
+       "observers": 3
+      }
+     },
+     "size": 15614686,
+     "sha256": "3881d55c2880acdf3fcf0dfe9dce3708e678caf99a2328d7bf17edafec4078ee",
+     "urls": [
+      "https://github.com/pjasicek/openyamm-mods/releases/download/sha256-3881d55c2880acdf3fcf0dfe9dce3708e678caf99a2328d7bf17edafec4078ee/halflings-1.8.1.zip",
+      "https://raw.githubusercontent.com/Gundulka/OpenYAMM-Mods/0d9230becc7fa25f80d6a7f3660752406013bbd3/releases/halflings-1.8.1.zip"
+     ],
+     "published": "2026-12-26T02:21:20Z"
     }
    ]
   },
