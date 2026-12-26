@@ -1,0 +1,8 @@
+id: kubla_remastered_backdrops
+contact: "github:Gundulka"
+repository: https://github.com/Gundulka/OpenYAMM-Mods
+releases:
+  - version: "1.0.5"
+    url: https://github.com/Gundulka/OpenYAMM-Mods/releases/download/backgrounds-v1.0.5/kubla_remastered_backdrops-1.0.5.zip
+    sha256: 9b97ea076a5b6f371a88373a0388e43cae9b4262ee0acd1263501c45bd0f5fc2
+    size: 7081135
