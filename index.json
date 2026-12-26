@@ -1,7 +1,7 @@
 {
  "format": 1,
  "name": "OpenYAMM mod registry",
- "generated": "2026-12-23T14:33:08Z",
+ "generated": "2026-12-26T02:22:01Z",
  "site": "https://mods.jasicek.net/",
  "info": {
   "privacy": "Checking for mods contacts GitHub.",
@@ -104,7 +104,7 @@
    "discussion_number": 3,
    "updated": "2026-12-22T10:16:24Z",
    "likes": 0,
-   "downloads": 239,
+   "downloads": 276,
    "releases": [
     {
      "version": "1.2.0",
@@ -257,11 +257,12 @@
    "id": "mm6_npcs",
    "name": "Might & Magic 6 NPCs as PCs",
    "author": "gt",
-   "summary": "Converts Might & Magic 6's Andover Potbello into a playable character, with more to come.",
+   "summary": "Converts a small selection of Might & Magic 6's NPCs into playable character.",
    "example": false,
-   "description": "The point of this mod is simple: I happen to like a lot of the NPCs you encounter throughout Might & Magic VI, and I want to convert some of them into playable characters. I chose Andover Potbello, the first character that most players talk to, to be the first to be converted.  I have a small list of others I intend to add as well, but that will be surprises for later.",
+   "description": "The point of this mod is simple: I happen to like a lot of the NPCs you encounter throughout Might & Magic VI, and I want to convert some of them into playable characters. I chose Andover Potbello, the first character that most players talk to, to be the first to be converted, to test out how viable and easy this would be to do.  I have additionally added Amber Praetor, the hireling Bard from Free Haven.  More are to come - keep tuned!",
    "adds": [
-    "Andover Potbello, Male Human Player Character"
+    "Andover Potbello, Male Human Player Character",
+    "Amber Praetor the Bard, Female Human Player Character"
    ],
    "tags": [
     "npcs"
@@ -270,27 +271,51 @@
     "source": "https://github.com/gtkazmo/mm6_npcs.git"
    },
    "preview": {
-    "url": "https://mods.jasicek.net/images/mm6_npcs/1.1/preview.png",
-    "thumb": "https://mods.jasicek.net/images/mm6_npcs/1.1/preview-thumb.png",
+    "url": "https://mods.jasicek.net/images/mm6_npcs/1.2/preview.png",
+    "thumb": "https://mods.jasicek.net/images/mm6_npcs/1.2/preview-thumb.png",
     "width": 1280,
     "height": 720
    },
    "gallery": [
     {
-     "url": "https://mods.jasicek.net/images/mm6_npcs/1.1/gallery-1.png",
-     "thumb": "https://mods.jasicek.net/images/mm6_npcs/1.1/gallery-1-thumb.png",
+     "url": "https://mods.jasicek.net/images/mm6_npcs/1.2/gallery-1.png",
+     "thumb": "https://mods.jasicek.net/images/mm6_npcs/1.2/gallery-1-thumb.png",
      "width": 1600,
      "height": 900,
      "caption": "Andover Potbello, ready to see what Baa is REALLY up to"
+    },
+    {
+     "url": "https://mods.jasicek.net/images/mm6_npcs/1.2/gallery-2.png",
+     "thumb": "https://mods.jasicek.net/images/mm6_npcs/1.2/gallery-2-thumb.png",
+     "width": 1600,
+     "height": 900,
+     "caption": "Amber Praetor the Bard, setting out to write her own story"
     }
    ],
    "page": "https://mods.jasicek.net/mods/mm6_npcs/",
    "discussion": "https://github.com/pjasicek/openyamm-mods/discussions/19",
    "discussion_number": 19,
-   "updated": "2026-12-23T14:32:04Z",
+   "updated": "2026-12-26T02:21:20Z",
    "likes": 0,
-   "downloads": 5,
+   "downloads": 47,
    "releases": [
+    {
+     "version": "1.2",
+     "api": "1.1",
+     "worlds": [
+      "mm6"
+     ],
+     "requires": [],
+     "save_schema": 1,
+     "lua_api": null,
+     "size": 9913928,
+     "sha256": "d412dae094b6ac697f02e37d7cb9e25f0cb36e07bd84a4f0d17752a89a246bd8",
+     "urls": [
+      "https://github.com/pjasicek/openyamm-mods/releases/download/sha256-d412dae094b6ac697f02e37d7cb9e25f0cb36e07bd84a4f0d17752a89a246bd8/mm6_npcs-1.2.zip",
+      "https://github.com/gtkazmo/mm6_npcs/releases/download/1.2/mm6_npcs.1.2.zip"
+     ],
+     "published": "2026-12-26T02:21:20Z"
+    },
     {
      "version": "1.1",
      "api": "1.1",
@@ -405,7 +430,7 @@
    "discussion_number": 16,
    "updated": "2026-12-23T12:14:16Z",
    "likes": 0,
-   "downloads": 21,
+   "downloads": 66,
    "releases": [
     {
      "version": "1.1.0",
