@@ -1,0 +1,8 @@
+id: halflings
+contact: "github:Gundulka"
+repository: https://github.com/Gundulka/OpenYAMM-Mods
+releases:
+  - version: "1.8.1"
+    url: https://raw.githubusercontent.com/Gundulka/OpenYAMM-Mods/0d9230becc7fa25f80d6a7f3660752406013bbd3/releases/halflings-1.8.1.zip
+    sha256: 3881d55c2880acdf3fcf0dfe9dce3708e678caf99a2328d7bf17edafec4078ee
+    size: 15614686
