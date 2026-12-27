@@ -596,7 +596,7 @@ def main():
                fragment("modders.html", root="../", repository=e(settings["repository"]),
                         modding_docs_url=e(settings["modding_docs_url"]), tags=e(", ".join(tags)),
                         extensions=e(", ".join(lib.ALLOWED_EXTENSIONS)),
-                        max_zip_mib=lib.MAX_ZIP_BYTES // (1024 * 1024),
+                        max_zip_gib=lib.MAX_ZIP_BYTES // (1024 ** 3),
                         max_unpacked_gib=lib.MAX_UNPACKED_BYTES // (1024 ** 3), max_entries=lib.MAX_ENTRIES)))
     # GitHub Pages serves 404.html at any depth, so its links start at the site's absolute path.
     site_path = "/" + site.split("/", 3)[3]

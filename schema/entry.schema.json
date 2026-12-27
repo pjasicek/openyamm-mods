@@ -62,7 +62,7 @@
             "description": "The ZIP's size in bytes.",
             "type": "integer",
             "minimum": 22,
-            "maximum": 536870912
+            "maximum": 2147483648
           }
         }
       }

@@ -30,8 +30,8 @@ trying the flow, and the owner may hold submissions until that release.
   in `assets/music/` (at most 24 MiB each), ending movies as `.ogv` directly in `assets/videos/` (at most 64 MiB each),
   and under `cooked/` only the Android cook's
   `cooked/android/assets/**.oytex` (the game's own rules, `engine/ModFileRules.h`). No links, no absolute paths,
-  no `..`, no two names that differ only in case; at most 512 MiB packed, 1 GiB unpacked, 256 MiB a file and 4096
-  files (the game's own installer limits). Name a licence file `LICENSE.txt` or `LICENSE.md`. OpenYAMM's
+  no `..`, no two names that differ only in case; at most 2 GiB packed, 4 GiB unpacked, 256 MiB a file and 4096
+  files (the game's own installer limits; OpenYAMM v3.30 and older install at most 1 GiB unpacked). Name a licence file `LICENSE.txt` or `LICENSE.md`. OpenYAMM's
   `oymap mod zip <mod folder> --out dist` makes such a ZIP after the game's own checks, with the same bytes every
   time.
 - A mod made to teach rather than to play sets `example: true` in its listing: the site and the game mark it as an

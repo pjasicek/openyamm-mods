@@ -33,10 +33,10 @@ SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
 # Caps. A ZIP over these is refused before anything else is read. The file count, the largest file and the unpacked
 # total are the game installer's (engine/ModFileRules.h in the OpenYAMM repository), so the registry never lists a ZIP
 # the game would refuse.
-MAX_ZIP_BYTES = 512 * 1024 * 1024
+MAX_ZIP_BYTES = 2 * 1024 * 1024 * 1024
 MAX_ENTRIES = 4096
 MAX_FILE_BYTES = 256 * 1024 * 1024
-MAX_UNPACKED_BYTES = 1024 * 1024 * 1024
+MAX_UNPACKED_BYTES = 4 * 1024 * 1024 * 1024
 MAX_PATH_LENGTH = 200
 MAX_MANIFEST_BYTES = 256 * 1024
 MAX_LISTING_BYTES = 32 * 1024
@@ -73,7 +73,7 @@ GALLERY_SIZE_RANGE = ((960, 540), (1920, 1080))
 LANGUAGE_CATALOGUE = re.compile(r"^languages/([A-Za-z][A-Za-z0-9_-]{0,15})/text/mod\.po$")
 ADDON_LISTING_PICTURE = re.compile(r"^listing/[a-z0-9][a-z0-9_-]{0,63}\.png$")
 ADDON_FORBIDDEN_KEYS = ("compatible_from", "map_state_revisions", "save_schema", "worlds", "requires", "tables", "maps", "scripts", "idRanges", "bindings",
-                        "writes_qbits", "aliases", "lua_api", "settings", "endings", "replaces_events")
+                        "writes_qbits", "aliases", "lua_api", "settings", "endings", "replaces_events", "defeats")
 # mod.yml lua_api (game/content/ContentModManifest.cpp): the mod Lua API version "<major>.<minor>" and the least
 # revision of each feature the scripts need.
 LUA_FEATURE_PATTERN = re.compile(r"^[a-z0-9_]+$")
