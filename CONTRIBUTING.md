@@ -15,7 +15,10 @@ trying the flow, and the owner may hold submissions until that release.
 - Pick `idRanges` and map numbers no other mod uses: [allocations.json](https://mods.jasicek.net/allocations.json)
   lists every published mod's ranges per table and its new maps' numbers. The check refuses an overlap with any mod
   in the registry, also one merged but not published yet, and the publish refuses one that a submission merged in
-  the meantime would make.
+  the meantime would make. Look at the open submissions too: one may claim the numbers you are about to take. A released
+  mod that has to leave its block follows
+  [When numbers clash](https://github.com/pjasicek/openyamm/blob/main/docs/modding/README.md#when-numbers-clash-or-a-block-is-full),
+  so that its players' saves keep loading.
 - Ship the textures cooked for both profiles (`tools/cook_mod.py <mod folder>` in OpenYAMM): a half or stale Android
   cook is refused. Raw PNG textures and portrait frames without a face atlas are only noted.
 - Scripts call only the mod Lua API: `game/events/ModLuaApi.yml` in the game's repository is the list, and
@@ -30,8 +33,8 @@ trying the flow, and the owner may hold submissions until that release.
   in `assets/music/` (at most 24 MiB each), ending movies as `.ogv` directly in `assets/videos/` (at most 64 MiB each),
   and under `cooked/` only the Android cook's
   `cooked/android/assets/**.oytex` (the game's own rules, `engine/ModFileRules.h`). No links, no absolute paths,
-  no `..`, no two names that differ only in case; at most 2 GiB packed, 4 GiB unpacked, 256 MiB a file and 4096
-  files (the game's own installer limits; OpenYAMM v3.30 and older install at most 1 GiB unpacked). Name a licence file `LICENSE.txt` or `LICENSE.md`. OpenYAMM's
+  no `..`, no two names that differ only in case; at most 2 GiB packed, 4 GiB unpacked, 256 MiB a file and 16384
+  files (the game's own installer limits; OpenYAMM v3.30 and older install at most 1 GiB unpacked and 4096 files). Name a licence file `LICENSE.txt` or `LICENSE.md`. OpenYAMM's
   `oymap mod zip <mod folder> --out dist` makes such a ZIP after the game's own checks, with the same bytes every
   time.
 - A mod made to teach rather than to play sets `example: true` in its listing: the site and the game mark it as an
