@@ -1,0 +1,56 @@
+# The review of mm6_npcs 1.3 (written by tools/review_record.py; schema/review.schema.json).
+format: 1
+mod: mm6_npcs
+version: '1.3'
+sha256: a7a18b7876b22d1df3e2160b065001d2790eac8a1f308cab0f7cf09f76dae234
+size: 13783542
+reviewed: '2026-12-29'
+reviewer: agent:Claude for github:pjasicek
+pull_request: 33
+game:
+  commit: 89e43731dbe9cdb651533fa625bf5743242dd410
+  version: v3.31
+  modified: true
+studio:
+  commit: 89e43731dbe9cdb651533fa625bf5743242dd410
+  oymap_sha256: 086c157f7a2476891d0d393d9397f50a82b676a1d4aaaf2d24992aec81bae4f2
+lua_api:
+  api: '1.3'
+  features:
+    observers: 4
+    settings: 1
+    endings: 1
+    equipment: 1
+    combat: 2
+    aliases: 1
+    questions: 1
+    player_bits: 1
+    followers: 1
+    arcomage: 1
+    npc_dialogue: 2
+    map_timers: 1
+    map_objects: 4
+    behaviors: 1
+    party: 4
+    event_replacement: 1
+    summons: 1
+  contract_sha256: 175a2c501107afbc4b5d13bb37954ad66ef7a4f77a3247b35565061f7e42fc9c
+dependencies: []
+results:
+  package_check:
+    result: pass
+    how: 'tools/review_fixture.py: size, SHA-256 and every rule of the registry check, on the downloaded ZIP'
+  studio_check:
+    result: pass
+    how: oymap mod check --json on the fixture (no problems) and oymap audit --strict --reach --dressing on each
+      new map (no errors)
+  gameplay:
+    standard: pass
+    maw: pass
+    save_load: pass
+    how: 'the fixture''s review scenario under Standard and under MAW: the mod on, every map it touches loaded,
+      a save, a reload and a check after the reload'
+    scenarios_passed: 2
+lua_read: none
+notes:
+- A save made with 1.2 (a character with portrait 8502) continues in 1.3. The mod has no scripts.
