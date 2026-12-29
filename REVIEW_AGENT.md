@@ -80,7 +80,10 @@ python3 <registry>/tools/review_fixture.py <id> <version> --ref review/<number> 
 For a gameplay release with `compatible_from`, the fixture tool also runs Studio's `mod check --against`
 for each approved release covered by that floor and schema. Read each warning. Compare the source ID locks
 when available, Lua registrations, placement order and one-time rewards. Continue a save from a covered
-release and verify that the declared map resets leave the campaign playable.
+release and verify that the declared map resets leave the campaign playable. When the release has `renumbered` (its
+topics moved to other numbers), talk in that save to an NPC whose topics moved. When the check refuses overlapping
+numbers, send the author to "When numbers clash" in the game's `docs/modding/README.md`, and compare the open pull
+requests with each other: `allocations.json` holds published releases only.
 
 The `diff` must list `mods/<id>.yml` only (section 1). `review_fixture.py` downloads the candidate, checks the pinned
 size and SHA-256 and every rule of the Registry check (ZIP safety, `mod.yml`, `listing.yml` and its images, the cook
@@ -239,6 +242,12 @@ under 300 words, starting with exactly one of:
 - **Verdict: changes requested.** Each item actionable; a new release (a new version) is needed for anything in the ZIP.
 - **Verdict: reject.** The admission or security reason. Close the pull request (`gh pr close <number>`) and the
   submission issue.
+
+**Known issues the owner accepts.** A release whose maps have audit errors is "changes requested", unless the owner
+says to take it as it is. Then the record says so instead of "pass": `--studio-check accepted --accepted-by
+github:<owner>` with one `--known-issue` per map, `--studio-how` with what was found, and an open issue that asks the
+author for the fixes. Only the owner decides this, for one release at a time; the package check and the gameplay review
+must still pass. An overlap of numbers the owner accepts goes into `accepted_overlaps` in `reviews/exempt.yml`.
 
 Only an approved release gets a record: the publish step refuses a release without one whose ZIP matches and whose
 three results all passed, so a record is never written to make a failing review pass. On approve, write it into the

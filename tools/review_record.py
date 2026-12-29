@@ -126,8 +126,13 @@ def main():
     parser.add_argument("--no-oymap-hash", action="store_true", help="leave the oymap binary's hash out (unknown)")
     parser.add_argument("--game-commit", help="the commit the review ran (default: the checkout's HEAD)")
     parser.add_argument("--modified", choices=("yes", "no"), help="override: the checkout had uncommitted changes")
-    for name in ("package-check", "studio-check", "standard", "maw", "save-load"):
+    for name in ("package-check", "standard", "maw", "save-load"):
         parser.add_argument(f"--{name}", choices=("pass", "fail"), required=True)
+    parser.add_argument("--studio-check", choices=("pass", "fail", "accepted"), required=True,
+                        help="accepted: the audit has errors and the registry's owner takes the release with them")
+    parser.add_argument("--accepted-by", help="with --studio-check accepted: the owner, github:<login>")
+    parser.add_argument("--known-issue", action="append", default=[],
+                        help="with --studio-check accepted: one known issue (repeat it)")
     parser.add_argument("--package-how", default="tools/review_fixture.py: size, SHA-256 and every rule of the "
                                                   "registry check, on the downloaded ZIP")
     parser.add_argument("--studio-how", default="oymap mod check --json on the fixture (no problems) and oymap audit "
@@ -185,6 +190,10 @@ def main():
         },
         "lua_read": args.lua_read,
     }
+    if args.accepted_by:
+        record["results"]["studio_check"]["accepted_by"] = args.accepted_by
+    if args.known_issue:
+        record["results"]["studio_check"]["known_issues"] = args.known_issue
     if args.scenarios is not None:
         record["results"]["gameplay"]["scenarios_passed"] = args.scenarios
     if args.note:

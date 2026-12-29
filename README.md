@@ -85,7 +85,8 @@ cases in `tests/fixtures/client_urls.json`), since one address the game refuses 
   release whose ranges or map numbers overlap another mod's in the whole registry: this file plus each release in
   `mods/` it does not list yet, read from its ZIP (all of them when the file cannot be read). The publish refuses a
   release not in the signed index yet that overlaps any other (concurrent submissions merged one after the other);
-  an overlap among published releases only is a warning. Modders read it before choosing `idRanges`.
+  an overlap among published releases only is a warning, and one the owner accepted (`accepted_overlaps` in
+  `reviews/exempt.yml`) is left out. Modders read it before choosing `idRanges`.
 - `comments.json`: per mod, its discussion, its likes and the latest 20 comments as plain text with author, date
   and link.
 - `mods/<id>/`: a page per mod; `submit/`, `modders/`.
