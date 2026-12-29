@@ -1,7 +1,7 @@
 {
  "format": 1,
  "name": "OpenYAMM mod registry",
- "generated": "2026-12-26T03:00:54Z",
+ "generated": "2026-12-29T07:01:48Z",
  "site": "https://mods.jasicek.net/",
  "info": {
   "privacy": "Checking for mods contacts GitHub.",
@@ -104,7 +104,7 @@
    "discussion_number": 3,
    "updated": "2026-12-22T10:16:24Z",
    "likes": 0,
-   "downloads": 278,
+   "downloads": 309,
    "releases": [
     {
      "version": "1.2.0",
@@ -297,7 +297,7 @@
    "discussion_number": 28,
    "updated": "2026-12-26T02:21:20Z",
    "likes": 0,
-   "downloads": 5,
+   "downloads": 42,
    "releases": [
     {
      "version": "1.8.1",
@@ -371,7 +371,7 @@
    "discussion_number": 29,
    "updated": "2026-12-26T03:00:06Z",
    "likes": 0,
-   "downloads": 7,
+   "downloads": 57,
    "releases": [
     {
      "version": "1.0.5",
@@ -400,7 +400,7 @@
    "author": "gt",
    "summary": "Converts a small selection of Might & Magic 6's NPCs into playable character.",
    "example": false,
-   "description": "The point of this mod is simple: I happen to like a lot of the NPCs you encounter throughout Might & Magic VI, and I want to convert some of them into playable characters. I chose Andover Potbello, the first character that most players talk to, to be the first to be converted, to test out how viable and easy this would be to do.  I have additionally added Amber Praetor, the hireling Bard from Free Haven.  More are to come - keep tuned!",
+   "description": "The point of this mod is simple: I happen to like a lot of the NPCs you encounter throughout Might & Magic VI, and I want to convert some of them into playable characters. So far I have added Andover Potbello the Cultist of Baa from New Sorpigal, Amber Praetor the Bard hireling from Free Haven, and Hitomi Mirumoto the Water Magic Expert Trainer from Free Haven (as a Vampire).  More will continue to show up as long as I keep having fun!",
    "adds": [
     "Andover Potbello, Male Human Player Character",
     "Amber Praetor the Bard, Female Human Player Character"
@@ -412,34 +412,58 @@
     "source": "https://github.com/gtkazmo/mm6_npcs.git"
    },
    "preview": {
-    "url": "https://mods.jasicek.net/images/mm6_npcs/1.2/preview.png",
-    "thumb": "https://mods.jasicek.net/images/mm6_npcs/1.2/preview-thumb.png",
+    "url": "https://mods.jasicek.net/images/mm6_npcs/1.3/preview.png",
+    "thumb": "https://mods.jasicek.net/images/mm6_npcs/1.3/preview-thumb.png",
     "width": 1280,
     "height": 720
    },
    "gallery": [
     {
-     "url": "https://mods.jasicek.net/images/mm6_npcs/1.2/gallery-1.png",
-     "thumb": "https://mods.jasicek.net/images/mm6_npcs/1.2/gallery-1-thumb.png",
+     "url": "https://mods.jasicek.net/images/mm6_npcs/1.3/gallery-1.png",
+     "thumb": "https://mods.jasicek.net/images/mm6_npcs/1.3/gallery-1-thumb.png",
      "width": 1600,
      "height": 900,
      "caption": "Andover Potbello, ready to see what Baa is REALLY up to"
     },
     {
-     "url": "https://mods.jasicek.net/images/mm6_npcs/1.2/gallery-2.png",
-     "thumb": "https://mods.jasicek.net/images/mm6_npcs/1.2/gallery-2-thumb.png",
+     "url": "https://mods.jasicek.net/images/mm6_npcs/1.3/gallery-2.png",
+     "thumb": "https://mods.jasicek.net/images/mm6_npcs/1.3/gallery-2-thumb.png",
      "width": 1600,
      "height": 900,
      "caption": "Amber Praetor the Bard, setting out to write her own story"
+    },
+    {
+     "url": "https://mods.jasicek.net/images/mm6_npcs/1.3/gallery-3.png",
+     "thumb": "https://mods.jasicek.net/images/mm6_npcs/1.3/gallery-3-thumb.png",
+     "width": 1600,
+     "height": 900,
+     "caption": "Hitomi Mirumoto the Teacher, freshly turned to vampirism"
     }
    ],
    "page": "https://mods.jasicek.net/mods/mm6_npcs/",
    "discussion": "https://github.com/pjasicek/openyamm-mods/discussions/19",
    "discussion_number": 19,
-   "updated": "2026-12-26T02:21:20Z",
+   "updated": "2026-12-29T07:00:36Z",
    "likes": 0,
-   "downloads": 56,
+   "downloads": 103,
    "releases": [
+    {
+     "version": "1.3",
+     "api": "1.1",
+     "worlds": [
+      "mm6"
+     ],
+     "requires": [],
+     "save_schema": 1,
+     "lua_api": null,
+     "size": 13783542,
+     "sha256": "a7a18b7876b22d1df3e2160b065001d2790eac8a1f308cab0f7cf09f76dae234",
+     "urls": [
+      "https://github.com/pjasicek/openyamm-mods/releases/download/sha256-a7a18b7876b22d1df3e2160b065001d2790eac8a1f308cab0f7cf09f76dae234/mm6_npcs-1.3.zip",
+      "https://github.com/gtkazmo/mm6_npcs/releases/download/1.3/mm6_npcs.1.3.zip"
+     ],
+     "published": "2026-12-29T07:00:36Z"
+    },
     {
      "version": "1.2",
      "api": "1.1",
@@ -571,7 +595,7 @@
    "discussion_number": 16,
    "updated": "2026-12-23T12:14:16Z",
    "likes": 0,
-   "downloads": 68,
+   "downloads": 109,
    "releases": [
     {
      "version": "1.1.0",

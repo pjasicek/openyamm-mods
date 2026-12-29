@@ -870,6 +870,70 @@
     "gallery-2-thumb.png": "63a2f1e74d611408558e4c6bcb3b9ba6167447aa9d8d395df6a3303558eb73b6"
    }
   },
+  "a7a18b7876b22d1df3e2160b065001d2790eac8a1f308cab0f7cf09f76dae234": {
+   "version": "1.3",
+   "sha256": "a7a18b7876b22d1df3e2160b065001d2790eac8a1f308cab0f7cf09f76dae234",
+   "size": 13783542,
+   "name": "Might & Magic 6 NPCs as PCs",
+   "author": "gt",
+   "description": "This mod aims to convert a series of Might & Magic 6 NPCs into playable characters.  As of this release, 1.3, it adds Andover Potbello the Cultist of Baa from New Sorpigal, Amber Praetor the Bard hireling from Free Haven, and Hitomi Mirumoto the Water Magic Expert Trainer from Free Haven turned Vampire. More are on the way, keep tuned!",
+   "api": "1.1",
+   "worlds": [
+    "mm6"
+   ],
+   "requires": [],
+   "save_schema": 1,
+   "lua_api": null,
+   "translation_for": null,
+   "languages": [],
+   "id_ranges": {
+    "characters": [
+     8501,
+     8599
+    ]
+   },
+   "map_numbers": [],
+   "listing": {
+    "summary": "Converts a small selection of Might & Magic 6's NPCs into playable character.",
+    "example": false,
+    "description": "The point of this mod is simple: I happen to like a lot of the NPCs you encounter throughout Might & Magic VI,\nand I want to convert some of them into playable characters. So far I have added Andover Potbello the Cultist\nof Baa from New Sorpigal, Amber Praetor the Bard hireling from Free Haven, and Hitomi Mirumoto the Water Magic\nExpert Trainer from Free Haven (as a Vampire).  More will continue to show up as long as I keep having fun!\n",
+    "adds": [
+     "Andover Potbello, Male Human Player Character",
+     "Amber Praetor the Bard, Female Human Player Character"
+    ],
+    "tags": [
+     "npcs"
+    ],
+    "preview": "listing/preview.png",
+    "gallery": [
+     {
+      "image": "listing/andover.png",
+      "caption": "Andover Potbello, ready to see what Baa is REALLY up to"
+     },
+     {
+      "image": "listing/amber.png",
+      "caption": "Amber Praetor the Bard, setting out to write her own story"
+     },
+     {
+      "image": "listing/hitomi.png",
+      "caption": "Hitomi Mirumoto the Teacher, freshly turned to vampirism"
+     }
+    ],
+    "links": {
+     "source": "https://github.com/gtkazmo/mm6_npcs.git"
+    }
+   },
+   "images": {
+    "preview.png": "9f8c8d896d7b1e8b0b6c5178711c1e4c9ed22b27a98653dfb5ec725654063fc6",
+    "preview-thumb.png": "0ae2e6d4780a68c6e890e4372f0d678b3b58eb788f2001b793bc01595c94d985",
+    "gallery-1.png": "008d385aa757f67987bed2bd6fa9265e475dab19bbe3da97ad5cda00554f35d8",
+    "gallery-1-thumb.png": "ba44c4ee71c4eb0d3418e5258803ac2bcf4aaf1721b06eb8bc6c28c18536654b",
+    "gallery-2.png": "237d2f3175807de2339a37d60f46cec228f835155e0ea7819ec4793cc41903ac",
+    "gallery-2-thumb.png": "738714214a3b4f253cd061279cacdfc0456c668643240ae33ddc74c0a36950c8",
+    "gallery-3.png": "e71689c1a3dd33598093431aec350a8d0793bc5c7398958fdc00585f3a056aec",
+    "gallery-3-thumb.png": "93017da0889657fc05fa414a7f6a564ef5a83c55ecc6395a022130a52934dece"
+   }
+  },
   "cd7a206cd1060a42ac84fa19c7a086ebad63d2410deb3ea52c8ecc413436f0ad": {
    "version": "1.1.2",
    "sha256": "cd7a206cd1060a42ac84fa19c7a086ebad63d2410deb3ea52c8ecc413436f0ad",
