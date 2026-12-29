@@ -1,0 +1,58 @@
+# The review of kubla_remastered_backdrops 1.0.6 (written by tools/review_record.py; schema/review.schema.json).
+format: 1
+mod: kubla_remastered_backdrops
+version: 1.0.6
+sha256: 1dfc47f7d90b57e040e8cac2a641e19c5343275e8c25de8fb242a206b4c3141e
+size: 7081204
+reviewed: '2026-12-29'
+reviewer: agent:Claude for github:pjasicek
+pull_request: 38
+game:
+  commit: 89e43731dbe9cdb651533fa625bf5743242dd410
+  version: v3.31
+  modified: true
+studio:
+  commit: 89e43731dbe9cdb651533fa625bf5743242dd410
+  oymap_sha256: d9b9c35bc9d89815b16511b236e0cefb770c19a1dde6147d6ebfe6ef52af847a
+lua_api:
+  api: '1.4'
+  features:
+    observers: 4
+    settings: 1
+    endings: 1
+    equipment: 1
+    combat: 2
+    aliases: 1
+    questions: 1
+    player_bits: 1
+    followers: 1
+    arcomage: 1
+    npc_dialogue: 2
+    map_timers: 1
+    map_objects: 4
+    behaviors: 1
+    party: 4
+    event_replacement: 1
+    summons: 1
+  contract_sha256: 859bc6ddfcd8a51df25b57ebdb25d91f0705a5b6df37c497e6faae8f7986fc7a
+dependencies: []
+results:
+  package_check:
+    result: pass
+    how: 'tools/review_fixture.py: size, SHA-256 and every rule of the registry check, on the downloaded ZIP'
+  studio_check:
+    result: pass
+    how: oymap mod check --json on the fixture (no problems) and oymap audit --strict --reach --dressing on each
+      new map (no errors)
+  gameplay:
+    standard: pass
+    maw: pass
+    save_load: pass
+    how: 'the fixture''s review scenario under Standard and under MAW: the mod on, every map it touches loaded,
+      a save, a reload and a check after the reload'
+    scenarios_passed: 2
+lua_read: none
+notes:
+- A save written with the 1.0.5 content (its two outdated expected values corrected so that it loads on 3.31) continues
+  in 1.0.6 under Standard and MAW. Each of the seven backdrops and the characters 85 and 87 were looked at on a
+  desktop run.
