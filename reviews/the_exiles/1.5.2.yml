@@ -1,0 +1,79 @@
+# The review of the_exiles 1.5.2 (written by tools/review_record.py; schema/review.schema.json).
+format: 1
+mod: the_exiles
+version: 1.5.2
+sha256: 356d6e5b799b270195303b4ab77ba3394bac76d0dbdd2007a277e3453c593cb5
+size: 763452559
+reviewed: '2026-12-29'
+reviewer: agent:Claude for github:pjasicek
+pull_request: 35
+game:
+  commit: 89e43731dbe9cdb651533fa625bf5743242dd410
+  version: v3.31
+  modified: true
+studio:
+  commit: 89e43731dbe9cdb651533fa625bf5743242dd410
+  oymap_sha256: 086c157f7a2476891d0d393d9397f50a82b676a1d4aaaf2d24992aec81bae4f2
+lua_api:
+  api: '1.4'
+  features:
+    observers: 4
+    settings: 1
+    endings: 1
+    equipment: 1
+    combat: 2
+    aliases: 1
+    questions: 1
+    player_bits: 1
+    followers: 1
+    arcomage: 1
+    npc_dialogue: 2
+    map_timers: 1
+    map_objects: 4
+    behaviors: 1
+    party: 4
+    event_replacement: 1
+    summons: 1
+  contract_sha256: 859bc6ddfcd8a51df25b57ebdb25d91f0705a5b6df37c497e6faae8f7986fc7a
+dependencies: []
+results:
+  package_check:
+    result: pass
+    how: 'tools/review_fixture.py: size, SHA-256 and every rule of the registry check, on the downloaded ZIP'
+  studio_check:
+    result: accepted
+    how: 'oymap mod check --json on the fixture (no problems); oymap audit --strict --reach --dressing on each of
+      the 34 new maps: 16 clean, 996 errors on 18, accepted by the owner until the next version (https://github.com/pjasicek/openyamm-mods/issues/36)'
+    accepted_by: github:pjasicek
+    known_issues:
+    - 'dragon_bank.blv: 67 geometry.coplanar, 2 chest.facing, 1 support.overhang, 1 chest.placement'
+    - 'dragon_castle.blv: 374 geometry.coplanar'
+    - 'drybay.odm: 27 geometry.coplanar, 8 support.overhang'
+    - 'golden_scab.blv: 19 geometry.coplanar, 2 dressing.walking_line'
+    - 'guest_house.blv: 11 geometry.coplanar, 2 chest.placement, 1 chest.entrance'
+    - 'kinghill.odm: 2 support.overhang, 1 support.edge'
+    - 'lamp_sanctuary.blv: 2 prop.wall, 1 dressing.doorway, 1 support.overhang, 1 prop.overlap'
+    - 'longfield.odm: 1 support.edge'
+    - 'nail_box.blv: 16 geometry.coplanar'
+    - 'nail_heart.blv: 59 geometry.coplanar'
+    - 'nail_house.blv: 79 geometry.coplanar'
+    - 'sandsea.odm: 4 support.overhang'
+    - 'the_anvil.blv: 4 chest.facing'
+    - 'the_cistern.blv: 12 geometry.coplanar, 1 chest.facing'
+    - 'the_crucible.blv: 3 geometry.coplanar, 2 dressing.walking_line, 1 chest.facing'
+    - 'twelfth_bell.blv: 27 geometry.coplanar, 3 prop.wall, 1 finish.sunk'
+    - 'vesper_house.blv: 4 chest.facing, 1 chest.placement'
+    - 'weigh_house.blv: 254 geometry.coplanar, 1 prop.wall'
+  gameplay:
+    standard: pass
+    maw: pass
+    save_load: pass
+    how: 'the fixture''s review scenario under Standard and under MAW: the mod on, every map it touches loaded,
+      a save, a reload and a check after the reload'
+    scenarios_passed: 2
+lua_read: full
+notes:
+- The Lua read covers every line that 1.1.0 did not have. Small script bugs found are in the same issue.
+- A save made with 1.1.0 continues in 1.5.2. All new maps since 1.1.0 looked at on the desktop.
+- 'Its numbers overlap halflings 1.8.1 (reviews/exempt.yml, accepted_overlaps): the game does not turn both on until
+  halflings moves.'
