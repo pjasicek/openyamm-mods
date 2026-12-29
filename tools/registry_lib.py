@@ -933,10 +933,25 @@ def build_allocations(metadata_by_mod):
     return mods
 
 
+def load_accepted_overlaps():
+    """{(id, id, lookup): [(begin, end), ...]} of the overlaps the owner accepts (reviews/exempt.yml,
+    accepted_overlaps), with the two ids in order."""
+    if not REVIEW_EXEMPT.is_file():
+        return {}
+    document = safe_yaml(REVIEW_EXEMPT.read_text(encoding="utf-8"), "reviews/exempt.yml") or {}
+    accepted = {}
+    for item in document.get("accepted_overlaps", []):
+        for domain, (begin, end) in item["ranges"].items():
+            accepted.setdefault((*sorted(item["mods"]), domain), []).append((begin, end))
+    return accepted
+
+
 def allocation_conflicts(mod_id, meta, allocations):
     """Why a release of mod_id would collide with another mod's published numbers: the game refuses two mods whose
-    ranges of one lookup overlap, unused parts included."""
+    ranges of one lookup overlap, unused parts included. An overlap that lies wholly inside one the owner accepted
+    is left out."""
     problems = []
+    accepted = load_accepted_overlaps()
     own_ranges = meta.get("id_ranges", {})
     own_maps = set(meta.get("map_numbers", []))
     own_map_range = own_ranges.get("maps")
@@ -946,6 +961,10 @@ def allocation_conflicts(mod_id, meta, allocations):
         for domain, (begin, end) in sorted(own_ranges.items()):
             for other_begin, other_end in other.get("ranges", {}).get(domain, []):
                 if begin <= other_end and other_begin <= end:
+                    shared = max(begin, other_begin), min(end, other_end)
+                    if any(first <= shared[0] and shared[1] <= last
+                           for first, last in accepted.get((*sorted((mod_id, other_id)), domain), [])):
+                        continue
                     problems.append(f"idRanges.{domain} {begin}-{end} overlaps {other_id}'s "
                                     f"{other_begin}-{other_end}: choose numbers outside every other mod's range "
                                     "(allocations.json and the registry's mods/)")
@@ -1126,7 +1145,9 @@ def review_record_problems(mod_id, release, text):
     if record["sha256"] != release["sha256"] or record["size"] != release["size"]:
         problems.append(f"{what} records another ZIP (sha256 {record['sha256'][:12]}...) than the entry's")
     results = record["results"]
-    failed = [name for name in ("package_check", "studio_check") if results[name]["result"] != "pass"]
+    # "accepted": the owner takes a release whose maps have audit errors, listed in the record as known issues.
+    failed = [name for name, approving in (("package_check", ("pass",)), ("studio_check", ("pass", "accepted")))
+              if results[name]["result"] not in approving]
     failed += [f"gameplay.{name}" for name in ("standard", "maw", "save_load") if results["gameplay"][name] != "pass"]
     if failed:
         problems.append(f"{what}: not every result passed ({', '.join(failed)})")

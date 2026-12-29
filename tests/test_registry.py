@@ -302,6 +302,21 @@ class RegistryConflictTests(unittest.TestCase):
                                          "isle_e": [self.meta("e", "1.0.0", [550, 650])]}, set())
         self.assertEqual(len(new), 2)
 
+    def test_accepted_overlap_covers_its_two_mods_and_numbers_only(self):
+        with tempfile.TemporaryDirectory() as folder:
+            exempt = Path(folder) / "exempt.yml"
+            exempt.write_text("accepted_overlaps:\n  - {mods: [isle_b, isle_a], ranges: {items: [150, 160]}}\n",
+                              encoding="utf-8")
+            with mock.patch.object(lib, "REVIEW_EXEMPT", exempt):
+                registry = {"isle_a": [self.meta("a", "1.0.0", [100, 199])],
+                            "isle_b": [self.meta("b", "1.0.0", [150, 160])]}
+                self.assertEqual(lib.registry_conflicts(registry, set()), ([], []))
+                registry["isle_b"] = [self.meta("b", "1.0.0", [150, 161])]
+                self.assertEqual(len(lib.registry_conflicts(registry, set())[0]), 2)
+                registry["isle_c"] = [self.meta("c", "1.0.0", [155, 156])]
+                registry["isle_b"] = [self.meta("b", "1.0.0", [150, 160])]
+                self.assertEqual(len(lib.registry_conflicts(registry, set())[0]), 4)
+
     def test_site_shows_upper_bounds(self):
         self.assertEqual(build_site.requirement_text({"mod": "isle_target", "version": "1.0.1", "below": "2"}),
                          "isle_target 1.0.1 or newer, below 2")
@@ -577,6 +592,23 @@ class ReviewRecordTests(RecordWorkspace):
         self.assertEqual(self.run_tool(results="fail"), 1)
         problems = lib.missing_reviews([entry_for("isle_target", self.target)])
         self.assertTrue(any("gameplay.maw" in problem for problem in problems), problems)
+
+    def test_owner_accepts_audit_errors_as_known_issues(self):
+        entries = [entry_for("isle_target", self.target)]
+        # Without the owner and the issues there is no record: the schema refuses it.
+        with self.assertRaises(SystemExit):
+            self.run_tool("--studio-check", "accepted")
+        self.assertEqual(self.run_tool("--studio-check", "accepted", "--accepted-by", "github:tests",
+                                       "--known-issue", "isle.odm: 3 props over an edge"), 0)
+        self.assertEqual(lib.missing_reviews(entries), [])
+        # Only the Studio check can be accepted so, and a pass names no known issues.
+        path = self.registry / "reviews/isle_target/1.0.0.yml"
+        record = lib.safe_yaml(path.read_text(encoding="utf-8"), "r")
+        record["results"]["package_check"]["result"] = "accepted"
+        self.assertTrue(lib.schema_errors(record, lib.load_schema("review.schema.json")))
+        record["results"]["package_check"]["result"] = "pass"
+        record["results"]["studio_check"]["result"] = "pass"
+        self.assertTrue(lib.schema_errors(record, lib.load_schema("review.schema.json")))
 
     def test_record_of_another_zip_does_not_approve(self):
         self.assertEqual(self.run_tool(), 0)

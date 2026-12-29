@@ -11,3 +11,13 @@ releases:
 # release meets the rule.
 before_cook_rule:
   - {mod: bloodmoon_isle, version: "1.1.0", sha256: 54a9e08b217af05278d6651a736d2eb060e4a44f70c605d1b200bec98d886a12}
+
+# Overlapping numbers the owner accepts: one mod is moving away from them, and its older approved releases keep them
+# for ever. The registry check and the publish let an overlap pass only when it lies inside these ranges. The game
+# still refuses the two mods together until the player has the newer release. Only the registry's owner adds to it.
+accepted_overlaps:
+  # 2026-12-29: halflings 1.8.1 has these numbers, and halflings moves to 60500-60999 in its next release.
+  - mods: [halflings, the_exiles]
+    ranges:
+      npc_topics: [61548, 61576]
+      npc_texts: [61548, 61575]

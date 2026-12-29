@@ -243,6 +243,12 @@ under 300 words, starting with exactly one of:
 - **Verdict: reject.** The admission or security reason. Close the pull request (`gh pr close <number>`) and the
   submission issue.
 
+**Known issues the owner accepts.** A release whose maps have audit errors is "changes requested", unless the owner
+says to take it as it is. Then the record says so instead of "pass": `--studio-check accepted --accepted-by
+github:<owner>` with one `--known-issue` per map, `--studio-how` with what was found, and an open issue that asks the
+author for the fixes. Only the owner decides this, for one release at a time; the package check and the gameplay review
+must still pass. An overlap of numbers the owner accepts goes into `accepted_overlaps` in `reviews/exempt.yml`.
+
 Only an approved release gets a record: the publish step refuses a release without one whose ZIP matches and whose
 three results all passed, so a record is never written to make a failing review pass. On approve, write it into the
 pull request (a worktree of its branch, brought up to `main` so that it holds the current tools and entries):
