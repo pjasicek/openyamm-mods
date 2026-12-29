@@ -6,3 +6,7 @@ releases:
     url: https://raw.githubusercontent.com/Gundulka/OpenYAMM-Mods/0d9230becc7fa25f80d6a7f3660752406013bbd3/releases/halflings-1.8.1.zip
     sha256: 3881d55c2880acdf3fcf0dfe9dce3708e678caf99a2328d7bf17edafec4078ee
     size: 15614686
+  - version: "2.2.2"
+    url: https://github.com/Gundulka/OpenYAMM-Mods/releases/download/v2.2.2/hirelings-2.2.2.zip
+    sha256: 96e4029af20401154444633d346c3c3112c1a6d781797834e58f6e1fa256f818
+    size: 225120269
