@@ -1,6 +1,58 @@
 {
  "format": 2,
  "releases": {
+  "1dfc47f7d90b57e040e8cac2a641e19c5343275e8c25de8fb242a206b4c3141e": {
+   "version": "1.0.6",
+   "sha256": "1dfc47f7d90b57e040e8cac2a641e19c5343275e8c25de8fb242a206b4c3141e",
+   "size": 7081204,
+   "name": "Backgrounds by Gundulka",
+   "author": "Gundulka",
+   "description": "Five original paperdoll backdrops with remastered textures and lighting, two elf scenes; halfling backdrop separate.",
+   "api": "1.1",
+   "worlds": [
+    "mm7",
+    "mm8",
+    "mm9"
+   ],
+   "requires": [],
+   "save_schema": 1,
+   "lua_api": null,
+   "translation_for": null,
+   "languages": [],
+   "id_ranges": {},
+   "map_numbers": [],
+   "listing": {
+    "summary": "Five original paperdoll backdrops with remastered textures and lighting, two elf scenes; halfling backdrop separate.",
+    "description": "• Five remastered standard body-type backgrounds (T0–T4).\n• Elven banner hall for male elves and ivy sanctuary for female elves.\n• Background assignments for 12 existing elf characters.",
+    "adds": [
+     "Five remastered standard body-type backgrounds (T0–T4).",
+     "Elven banner hall for male elves and ivy sanctuary for female elves.",
+     "Background assignments for 12 existing elf characters."
+    ],
+    "tags": [
+     "textures"
+    ],
+    "preview": "listing/preview.png",
+    "gallery": [
+     {
+      "image": "listing/standard_backdrops.png",
+      "caption": "The five remastered standard body-type backdrops (T0–T4)."
+     },
+     {
+      "image": "listing/elven_backdrops.png",
+      "caption": "Elven banner hall and ivy sanctuary, with paperdoll fitting previews."
+     }
+    ]
+   },
+   "images": {
+    "preview.png": "b5892e27e488f56957e561ce107ea8dbeab9662551acb315961988d3382544c4",
+    "preview-thumb.png": "365c0a55815607f911a8117704cfb73de915c749d69b9402b8857535cd323b88",
+    "gallery-1.png": "ed816f0dc9c549afd3c17d559ae2ae444540d41361d47967179df02a9270dcff",
+    "gallery-1-thumb.png": "8182e9a07ee043f5c072e44fa0ccb59f90a7b2721ff57a161c90b687f21dc917",
+    "gallery-2.png": "ae15182a40c1d372268d675fc4564848941ebb75c79a63ba39d393e524e4c2fd",
+    "gallery-2-thumb.png": "63a2f1e74d611408558e4c6bcb3b9ba6167447aa9d8d395df6a3303558eb73b6"
+   }
+  },
   "356d6e5b799b270195303b4ab77ba3394bac76d0dbdd2007a277e3453c593cb5": {
    "version": "1.5.2",
    "sha256": "356d6e5b799b270195303b4ab77ba3394bac76d0dbdd2007a277e3453c593cb5",

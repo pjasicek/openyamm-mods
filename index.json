@@ -1,7 +1,7 @@
 {
  "format": 1,
  "name": "OpenYAMM mod registry",
- "generated": "2026-12-29T07:15:43Z",
+ "generated": "2026-12-29T14:37:06Z",
  "site": "https://mods.jasicek.net/",
  "info": {
   "privacy": "Checking for mods contacts GitHub.",
@@ -104,7 +104,7 @@
    "discussion_number": 3,
    "updated": "2026-12-22T10:16:24Z",
    "likes": 0,
-   "downloads": 309,
+   "downloads": 312,
    "releases": [
     {
      "version": "1.2.0",
@@ -297,7 +297,7 @@
    "discussion_number": 28,
    "updated": "2026-12-26T02:21:20Z",
    "likes": 0,
-   "downloads": 42,
+   "downloads": 47,
    "releases": [
     {
      "version": "1.8.1",
@@ -345,22 +345,22 @@
    ],
    "links": {},
    "preview": {
-    "url": "https://mods.jasicek.net/images/kubla_remastered_backdrops/1.0.5/preview.png",
-    "thumb": "https://mods.jasicek.net/images/kubla_remastered_backdrops/1.0.5/preview-thumb.png",
+    "url": "https://mods.jasicek.net/images/kubla_remastered_backdrops/1.0.6/preview.png",
+    "thumb": "https://mods.jasicek.net/images/kubla_remastered_backdrops/1.0.6/preview-thumb.png",
     "width": 1280,
     "height": 720
    },
    "gallery": [
     {
-     "url": "https://mods.jasicek.net/images/kubla_remastered_backdrops/1.0.5/gallery-1.png",
-     "thumb": "https://mods.jasicek.net/images/kubla_remastered_backdrops/1.0.5/gallery-1-thumb.png",
+     "url": "https://mods.jasicek.net/images/kubla_remastered_backdrops/1.0.6/gallery-1.png",
+     "thumb": "https://mods.jasicek.net/images/kubla_remastered_backdrops/1.0.6/gallery-1-thumb.png",
      "width": 1600,
      "height": 900,
      "caption": "The five remastered standard body-type backdrops (T0–T4)."
     },
     {
-     "url": "https://mods.jasicek.net/images/kubla_remastered_backdrops/1.0.5/gallery-2.png",
-     "thumb": "https://mods.jasicek.net/images/kubla_remastered_backdrops/1.0.5/gallery-2-thumb.png",
+     "url": "https://mods.jasicek.net/images/kubla_remastered_backdrops/1.0.6/gallery-2.png",
+     "thumb": "https://mods.jasicek.net/images/kubla_remastered_backdrops/1.0.6/gallery-2-thumb.png",
      "width": 1600,
      "height": 900,
      "caption": "Elven banner hall and ivy sanctuary, with paperdoll fitting previews."
@@ -369,10 +369,29 @@
    "page": "https://mods.jasicek.net/mods/kubla_remastered_backdrops/",
    "discussion": "https://github.com/pjasicek/openyamm-mods/discussions/29",
    "discussion_number": 29,
-   "updated": "2026-12-26T03:00:06Z",
+   "updated": "2026-12-29T14:36:15Z",
    "likes": 0,
-   "downloads": 57,
+   "downloads": 64,
    "releases": [
+    {
+     "version": "1.0.6",
+     "api": "1.1",
+     "worlds": [
+      "mm7",
+      "mm8",
+      "mm9"
+     ],
+     "requires": [],
+     "save_schema": 1,
+     "lua_api": null,
+     "size": 7081204,
+     "sha256": "1dfc47f7d90b57e040e8cac2a641e19c5343275e8c25de8fb242a206b4c3141e",
+     "urls": [
+      "https://github.com/pjasicek/openyamm-mods/releases/download/sha256-1dfc47f7d90b57e040e8cac2a641e19c5343275e8c25de8fb242a206b4c3141e/kubla_remastered_backdrops-1.0.6.zip",
+      "https://raw.githubusercontent.com/Gundulka/OpenYAMM-Mods/74e9fad9f5c044b1a02fb6a044d603ff9e29568c/releases/kubla_remastered_backdrops-1.0.6.zip"
+     ],
+     "published": "2026-12-29T14:36:15Z"
+    },
     {
      "version": "1.0.5",
      "api": "1.0",
@@ -445,7 +464,7 @@
    "discussion_number": 19,
    "updated": "2026-12-29T07:00:36Z",
    "likes": 0,
-   "downloads": 109,
+   "downloads": 125,
    "releases": [
     {
      "version": "1.3",
@@ -596,7 +615,7 @@
    "discussion_number": 16,
    "updated": "2026-12-29T07:13:42Z",
    "likes": 0,
-   "downloads": 117,
+   "downloads": 134,
    "releases": [
     {
      "version": "1.5.2",
