@@ -1076,6 +1076,152 @@
     "gallery-7-thumb.png": "24e27f8a8cb207be729cbb4c18f6c0a0890104972ec147074438c9180beacbf4"
    }
   },
+  "96e4029af20401154444633d346c3c3112c1a6d781797834e58f6e1fa256f818": {
+   "version": "2.2.2",
+   "sha256": "96e4029af20401154444633d346c3c3112c1a6d781797834e58f6e1fa256f818",
+   "size": 225120269,
+   "name": "Hirelings!",
+   "author": "Gundulka",
+   "description": "Fifteen Custom creation characters and fifteen recruitable companions across Antagarich and Jadame, with personal quests, animated portraits and matching paperdolls. Choose from five continent portrait styles for every companion when recruiting. Updated for OpenYAMM 3.30. A new game is required when upgrading from any previous version, including 2.2.0 and 2.2.1.",
+   "api": "1.2",
+   "worlds": [
+    "xeen",
+    "mm8",
+    "mm7"
+   ],
+   "requires": [],
+   "save_schema": 3,
+   "lua_api": {
+    "version": "1.2",
+    "features": {
+     "equipment": 1,
+     "map_objects": 3,
+     "map_timers": 1,
+     "npc_dialogue": 1,
+     "observers": 4,
+     "party": 1,
+     "summons": 1
+    }
+   },
+   "translation_for": null,
+   "languages": [],
+   "id_ranges": {
+    "items": [
+     14242,
+     14248
+    ],
+    "characters": [
+     22735,
+     22838
+    ],
+    "npc_greetings": [
+     42241,
+     42334
+    ],
+    "npcs": [
+     22741,
+     22839
+    ],
+    "npc_topics": [
+     60500,
+     60999
+    ],
+    "npc_texts": [
+     60548,
+     60602
+    ],
+    "roster": [
+     22748,
+     23416
+    ],
+    "qbits": [
+     142229,
+     142383
+    ],
+    "placed_monster_names": [
+     22745,
+     22745
+    ],
+    "houses": [
+     22758,
+     22772
+    ]
+   },
+   "map_numbers": [],
+   "listing": {
+    "summary": "Fifteen recruitable companions, five portrait styles, and unique inventory artwork.",
+    "description": "Fifteen fully playable custom companions across Antagarich and Jadame. Each has their own class, dialogue and recruitment conditions. Some are ready to join immediately; others need your help first. Updated for OpenYAMM 3.30 and its canonical map filename observers. Corrected roster portrait indices and moved dialogue IDs to coexist with The Exiles 1.5.2. A new game is required when upgrading from any previous version, including 2.2.0 and 2.2.1.",
+    "adds": [
+     "15 recruitable companions.",
+     "15 characters in the Custom creation tab, with Jadame portraits in normal selection.",
+     "5 selectable portrait styles: Enroth, Antagarich, Jadame, Chedian and Xeen.",
+     "75 animated portrait sets, each containing 56 frames.",
+     "Unique paperdolls and personal inventory backgrounds.",
+     "Individual recruitment quests and conversations.",
+     "Character level scaling upon recruitment."
+    ],
+    "tags": [
+     "npcs",
+     "quest",
+     "story"
+    ],
+    "preview": "listing/preview.png",
+    "gallery": [
+     {
+      "image": "listing/gundulka-and-wrathmont.png",
+      "caption": "Gundulka and Wrathmont"
+     },
+     {
+      "image": "listing/the-haunted-and-aldwyn.png",
+      "caption": "The Haunted and Aldwyn"
+     },
+     {
+      "image": "listing/hundor-and-calliope.png",
+      "caption": "Hundor and Calliope"
+     },
+     {
+      "image": "listing/jollycock-and-cholzo.png",
+      "caption": "Jollycock and Cholzo"
+     },
+     {
+      "image": "listing/tansy-and-veyra.png",
+      "caption": "Tansy and Veyra"
+     },
+     {
+      "image": "listing/kellan-and-jollycock.png",
+      "caption": "Kellan and Jollycock"
+     },
+     {
+      "image": "listing/johnny-and-lorraine.png",
+      "caption": "Johnny the Pirate and Lorraine Steele"
+     },
+     {
+      "image": "listing/arling-and-isk.png",
+      "caption": "Arling Hunter and Isk"
+     }
+    ]
+   },
+   "images": {
+    "preview.png": "a52225443cd88ca6c4f4aebea0ed8cd4e0e69fd1b7c1b41be80995ed1636b259",
+    "preview-thumb.png": "cac45f8537c51df802c058c32a2ab465d1d2c4abf391ce405abda806d5c1f8de",
+    "gallery-1.png": "ba22ef6eecc73087ab5f48e71d3f7e075a2f0ff870bc8200e8b8d0aef19d4bfb",
+    "gallery-1-thumb.png": "5ebbb3ced2b49d7652c0ae16be7eeac35a23ca5306f45aa546950a4e82479bb8",
+    "gallery-2.png": "c02327da9a1e3ef5e1bc2bd1a310cd0a5f5f73bb4212f6db522798b35366a6bb",
+    "gallery-2-thumb.png": "5f4590203c0f2d3e62002214619465da4475b69f879fed0b1e1aa16b6e4f604e",
+    "gallery-3.png": "090f493cae7283e640b23b60ab1d5424e24d8910c45f9d74a2160c2da9c3f4f9",
+    "gallery-3-thumb.png": "c22bac6f7908afe09ba2161bcd2bdc8e62b7c889965cbd95d272dee1b2e24e10",
+    "gallery-4.png": "b16cf4a06fe1d27f84dbfaecdf4556b34b62e42e3b7b87e26c93245a7c68f756",
+    "gallery-4-thumb.png": "c7e19294481a6b2c88c20c5fd13e4bff87ccd054ffb5f88ef6bef11d16dc90b8",
+    "gallery-5.png": "794348149bfa530d372d3a348ae51bc64ed2e9bada8ef2c502a712ae505d7261",
+    "gallery-5-thumb.png": "5c44f4a6ab475bf531974542ef85c814a3be8cdbe263956c55db09918ea06844",
+    "gallery-6.png": "640db949c225a7982965f7bc9f5b7dd6eaa2711bd2c365afc875f9b8d8a68b2c",
+    "gallery-6-thumb.png": "ad8cb569185753dd6dac61957ac425660584080194122b627f024b90283f4c17",
+    "gallery-7.png": "262a4dce61bbc345dcae07f49a1b5dcac2203459d360424cae52642ea72d90b7",
+    "gallery-7-thumb.png": "0c2265fb4fc5af7ccd179742ca6829b370c92849f1b6d342c234ab43714db8b3",
+    "gallery-8.png": "41d9dcb97481c34acb37747da3297bdb1a874d8a659ce725eb98f6f0ef7be8d3",
+    "gallery-8-thumb.png": "5852a1bf0722c5bd17e19b6c514b8da9ae79f592dc2973d89fcb99b4a9f052e8"
+   }
+  },
   "9b97ea076a5b6f371a88373a0388e43cae9b4262ee0acd1263501c45bd0f5fc2": {
    "version": "1.0.5",
    "sha256": "9b97ea076a5b6f371a88373a0388e43cae9b4262ee0acd1263501c45bd0f5fc2",

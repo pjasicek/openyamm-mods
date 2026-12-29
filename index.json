@@ -1,7 +1,7 @@
 {
  "format": 1,
  "name": "OpenYAMM mod registry",
- "generated": "2026-12-29T14:37:06Z",
+ "generated": "2026-12-29T14:42:12Z",
  "site": "https://mods.jasicek.net/",
  "info": {
   "privacy": "Checking for mods contacts GitHub.",
@@ -255,50 +255,127 @@
   },
   {
    "id": "halflings",
-   "name": "Halflings! by Gundulka",
+   "name": "Hirelings!",
    "author": "Gundulka",
-   "summary": "Five playable halflings from Eofol, each with a story to tell and a reason to join your party.",
+   "summary": "Fifteen recruitable companions, five portrait styles, and unique inventory artwork.",
    "example": false,
-   "description": "Ask Jollycock about the Land of the Giants and he'll tell you about the orchards. Ask Cholzo and he'll remember the doors nobody thought to lock.\n\nWhen the Kreegans invaded Eofol, the artificers who lived in the hills helped most of the halflings escape to Jadame. A few stayed behind in Erathia. You can start your adventure with any of the five or meet them along the way.\n\nBuy Jollycock a beer in Ravenshore, bail Cholzo out in Harmondale, or help Tiny Tansy tend the wounded in Stone City. In Alvar, Veyra has lost a ring among some very angry dwarves. Over in Garrote Gorge, Kellan has a lesson for you at the three wells.\n\nHalflings use the Dwarf race and body type in OpenYAMM.",
+   "description": "Fifteen fully playable custom companions across Antagarich and Jadame. Each has their own class, dialogue and recruitment conditions. Some are ready to join immediately; others need your help first. Updated for OpenYAMM 3.30 and its canonical map filename observers. Corrected roster portrait indices and moved dialogue IDs to coexist with The Exiles 1.5.2. A new game is required when upgrading from any previous version, including 2.2.0 and 2.2.1.",
    "adds": [
-    "Five animated player portraits, matching paper dolls and a meadow inventory backdrop",
-    "Five Classic NPC portraits with individual dialogue about Eofol and the dwarves",
-    "Two thieves, a cleric, a wizard and a monk to recruit, with three journal quests"
+    "15 recruitable companions.",
+    "15 characters in the Custom creation tab, with Jadame portraits in normal selection.",
+    "5 selectable portrait styles: Enroth, Antagarich, Jadame, Chedian and Xeen.",
+    "75 animated portrait sets, each containing 56 frames.",
+    "Unique paperdolls and personal inventory backgrounds.",
+    "Individual recruitment quests and conversations.",
+    "Character level scaling upon recruitment."
    ],
    "tags": [
     "npcs",
-    "quest"
+    "quest",
+    "story"
    ],
    "links": {},
    "preview": {
-    "url": "https://mods.jasicek.net/images/halflings/1.8.1/preview.png",
-    "thumb": "https://mods.jasicek.net/images/halflings/1.8.1/preview-thumb.png",
+    "url": "https://mods.jasicek.net/images/halflings/2.2.2/preview.png",
+    "thumb": "https://mods.jasicek.net/images/halflings/2.2.2/preview-thumb.png",
     "width": 1280,
     "height": 720
    },
    "gallery": [
     {
-     "url": "https://mods.jasicek.net/images/halflings/1.8.1/gallery-1.png",
-     "thumb": "https://mods.jasicek.net/images/halflings/1.8.1/gallery-1-thumb.png",
+     "url": "https://mods.jasicek.net/images/halflings/2.2.2/gallery-1.png",
+     "thumb": "https://mods.jasicek.net/images/halflings/2.2.2/gallery-1-thumb.png",
      "width": 1600,
      "height": 900,
-     "caption": "Where to meet the five halflings in Jadame and Antagarich."
+     "caption": "Gundulka and Wrathmont"
     },
     {
-     "url": "https://mods.jasicek.net/images/halflings/1.8.1/gallery-2.png",
-     "thumb": "https://mods.jasicek.net/images/halflings/1.8.1/gallery-2-thumb.png",
+     "url": "https://mods.jasicek.net/images/halflings/2.2.2/gallery-2.png",
+     "thumb": "https://mods.jasicek.net/images/halflings/2.2.2/gallery-2-thumb.png",
      "width": 1600,
      "height": 900,
-     "caption": "The five paper dolls against the Eofol meadow, with classes and levels at recruitment."
+     "caption": "The Haunted and Aldwyn"
+    },
+    {
+     "url": "https://mods.jasicek.net/images/halflings/2.2.2/gallery-3.png",
+     "thumb": "https://mods.jasicek.net/images/halflings/2.2.2/gallery-3-thumb.png",
+     "width": 1600,
+     "height": 900,
+     "caption": "Hundor and Calliope"
+    },
+    {
+     "url": "https://mods.jasicek.net/images/halflings/2.2.2/gallery-4.png",
+     "thumb": "https://mods.jasicek.net/images/halflings/2.2.2/gallery-4-thumb.png",
+     "width": 1600,
+     "height": 900,
+     "caption": "Jollycock and Cholzo"
+    },
+    {
+     "url": "https://mods.jasicek.net/images/halflings/2.2.2/gallery-5.png",
+     "thumb": "https://mods.jasicek.net/images/halflings/2.2.2/gallery-5-thumb.png",
+     "width": 1600,
+     "height": 900,
+     "caption": "Tansy and Veyra"
+    },
+    {
+     "url": "https://mods.jasicek.net/images/halflings/2.2.2/gallery-6.png",
+     "thumb": "https://mods.jasicek.net/images/halflings/2.2.2/gallery-6-thumb.png",
+     "width": 1600,
+     "height": 900,
+     "caption": "Kellan and Jollycock"
+    },
+    {
+     "url": "https://mods.jasicek.net/images/halflings/2.2.2/gallery-7.png",
+     "thumb": "https://mods.jasicek.net/images/halflings/2.2.2/gallery-7-thumb.png",
+     "width": 1600,
+     "height": 900,
+     "caption": "Johnny the Pirate and Lorraine Steele"
+    },
+    {
+     "url": "https://mods.jasicek.net/images/halflings/2.2.2/gallery-8.png",
+     "thumb": "https://mods.jasicek.net/images/halflings/2.2.2/gallery-8-thumb.png",
+     "width": 1600,
+     "height": 900,
+     "caption": "Arling Hunter and Isk"
     }
    ],
    "page": "https://mods.jasicek.net/mods/halflings/",
    "discussion": "https://github.com/pjasicek/openyamm-mods/discussions/28",
    "discussion_number": 28,
-   "updated": "2026-12-26T02:21:20Z",
+   "updated": "2026-12-29T14:36:15Z",
    "likes": 0,
-   "downloads": 47,
+   "downloads": 53,
    "releases": [
+    {
+     "version": "2.2.2",
+     "api": "1.2",
+     "worlds": [
+      "xeen",
+      "mm8",
+      "mm7"
+     ],
+     "requires": [],
+     "save_schema": 3,
+     "lua_api": {
+      "version": "1.2",
+      "features": {
+       "equipment": 1,
+       "map_objects": 3,
+       "map_timers": 1,
+       "npc_dialogue": 1,
+       "observers": 4,
+       "party": 1,
+       "summons": 1
+      }
+     },
+     "size": 225120269,
+     "sha256": "96e4029af20401154444633d346c3c3112c1a6d781797834e58f6e1fa256f818",
+     "urls": [
+      "https://github.com/pjasicek/openyamm-mods/releases/download/sha256-96e4029af20401154444633d346c3c3112c1a6d781797834e58f6e1fa256f818/halflings-2.2.2.zip",
+      "https://github.com/Gundulka/OpenYAMM-Mods/releases/download/v2.2.2/hirelings-2.2.2.zip"
+     ],
+     "published": "2026-12-29T14:36:15Z"
+    },
     {
      "version": "1.8.1",
      "api": "1.2",
