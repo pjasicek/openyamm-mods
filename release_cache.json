@@ -1274,6 +1274,212 @@
     "gallery-2-thumb.png": "63a2f1e74d611408558e4c6bcb3b9ba6167447aa9d8d395df6a3303558eb73b6"
    }
   },
+  "a5edbdc0c896443434bb806ac329f9c6641bb768ad188cf49094c558f4937789": {
+   "version": "1.5.5",
+   "sha256": "a5edbdc0c896443434bb806ac329f9c6641bb768ad188cf49094c558f4937789",
+   "size": 1275340510,
+   "name": "The Exiles",
+   "author": "jimmy",
+   "description": "A story mod for the Might and Magic VI world. A cart on the green of New Sorpigal, or the Seer near Castle Ironfist, sends the party back to the first year after Lord Ironfist came to Enroth. As his vanguard they help the exiles settle in the valley, join three companies and see what became of them. Based on the letters in the Heroes of Might and Magic manual.",
+   "api": "1.3",
+   "worlds": [
+    "mm6"
+   ],
+   "requires": [],
+   "save_schema": 1,
+   "lua_api": {
+    "version": "1.1",
+    "features": {
+     "behaviors": 1,
+     "endings": 1,
+     "equipment": 1,
+     "followers": 1,
+     "map_objects": 4,
+     "map_timers": 1,
+     "npc_dialogue": 1,
+     "observers": 3,
+     "party": 1,
+     "settings": 1,
+     "summons": 1
+    }
+   },
+   "translation_for": null,
+   "languages": [
+    "zh-cn"
+   ],
+   "id_ranges": {
+    "maps": [
+     9681,
+     9719
+    ],
+    "qbits": [
+     150001,
+     150349
+    ],
+    "npcs": [
+     7101,
+     7299
+    ],
+    "npc_topics": [
+     61201,
+     61699
+    ],
+    "npc_texts": [
+     61201,
+     61699
+    ],
+    "houses": [
+     2101,
+     2139
+    ],
+    "items": [
+     14101,
+     14169
+    ],
+    "placed_monster_names": [
+     2101,
+     2119
+    ],
+    "monsters": [
+     20503,
+     20849
+    ],
+    "awards": [
+     42101,
+     42109
+    ],
+    "music": [
+     100101,
+     100149
+    ],
+    "decorations": [
+     5100,
+     5699
+    ],
+    "sprites": [
+     31000,
+     31599
+    ],
+    "sounds": [
+     43001,
+     43074
+    ]
+   },
+   "map_numbers": [
+    9681,
+    9682,
+    9683,
+    9684,
+    9685,
+    9686,
+    9687,
+    9688,
+    9689,
+    9690,
+    9691,
+    9692,
+    9693,
+    9694,
+    9695,
+    9696,
+    9697,
+    9698,
+    9699,
+    9700,
+    9701,
+    9702,
+    9703,
+    9704,
+    9705,
+    9706,
+    9707,
+    9708,
+    9709,
+    9710,
+    9711,
+    9712,
+    9713,
+    9714
+   ],
+   "listing": {
+    "summary": "A full six-chapter campaign in the first years of Lord Ironfist: from the first tent to the top of the Hill.",
+    "description": "Start at level one: a cart painted with stars stands by the gate of New Sorpigal, and Aldous, the Seer's apprentice, sends the party back (the Seer's house near Castle Ironfist still does it too) to the year in which Lord Morglin Ironfist came through the stone gate from Varn.\n\nOne: help the exiles' camp to take root, and join three companies. Two: a small town without a lord, and four lords who want it. Three (level 20+): a dark harbour, three islands, and a thirteenth plate on the table. Four (28+): somebody knocks under the wine cellar, forty-one times a night; and there is a theatre nailed to a cliff. Five (38+): four armies on one field, and a town under the sea whose bell rings by itself. Six (48+), the last: King of the Hill. Somebody holds every storey, and everybody up there is king. Inside the mountain the dragons keep their books; and below that stands the anvil. Three endings, depending on whom you make pay.\n\nWhat you did on the way is remembered on the last night.\n\nNeeds OpenYAMM 3.31 or newer and the Might and Magic VI world. Saves from 0.5.0 on can be continued; most maps start afresh on the first visit, quests are kept.\n\nChoir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 — epic-choir by thepok\n",
+    "adds": [
+     "A complete campaign in six chapters, each with its own ending",
+     "Thirteen outdoor maps, from the boundary pass to a mountain in five storeys",
+     "More than twenty dungeons, no two of them alike",
+     "Three guilds with a gear set each, and a camp that grows with you",
+     "Chapter 4: the Koalazan theatre, the music box and the Titan's heart",
+     "Chapter 5: the Long Field, the twelfth bell under the sea, the great cistern",
+     "Four large side stories: the Guest House, the Weigh House, the Golden Scab, Little Mercy",
+     "Chapter 6: King of the Hill, the dragons' Counting House, the Anvil, and the last night",
+     "Boss fights with rules to learn: dodge, hide, stand still, put money in the way",
+     "Bands that work together: captains, shields, singers, flankers",
+     "Chinese and English, own portraits, loading pictures and music"
+    ],
+    "tags": [
+     "quest",
+     "map",
+     "dungeon",
+     "translation"
+    ],
+    "preview": "listing/preview.png",
+    "gallery": [
+     {
+      "image": "listing/tree.png",
+      "caption": "The Red Wood and its giant tree (chapter two)"
+     },
+     {
+      "image": "listing/lake.png",
+      "caption": "The frozen lake, with a cloister under the ice (chapter two)"
+     },
+     {
+      "image": "listing/vesper.png",
+      "caption": "Lady Vesper's house, where the clock has lost its hands (chapter three)"
+     },
+     {
+      "image": "listing/forge.png",
+      "caption": "The Great Crucible on Fire Island (chapter three)"
+     },
+     {
+      "image": "listing/nail.png",
+      "caption": "A theatre nailed to a cliff (chapter four)"
+     },
+     {
+      "image": "listing/heart.png",
+      "caption": "The Titan's heart (chapter four)"
+     },
+     {
+      "image": "listing/cistern.png",
+      "caption": "The great cistern under the sea (chapter five)"
+     },
+     {
+      "image": "listing/throne.png",
+      "caption": "The throne on the hill, the last climb (chapter six)"
+     }
+    ]
+   },
+   "images": {
+    "preview.png": "b1eca3b825327f10051d96698d2a11db4e868bac662b94041cca400bc2d3dce8",
+    "preview-thumb.png": "f699b8eaa24df1dae91896c65722caa2592672eadfce2bf3dea203e7952c664e",
+    "gallery-1.png": "a6862c031de1c3216debf8ec09d5f9c4ab1770fa886dc3b832ec871c679900ef",
+    "gallery-1-thumb.png": "bad3c921dbd4ddced62d362ef1700d945d22016b883f177f47ab036d04b10e3f",
+    "gallery-2.png": "bf1aa12225e460209cdad534a7a66b71fb82804a421d7c7c7d84210004464b11",
+    "gallery-2-thumb.png": "f75524f42ae5970a0a765d8b43a9eeb6784b1c2ba2c889c936ae715dfd9ea195",
+    "gallery-3.png": "defb396664201cd6ffedfc11393115ba13976a0dc95728e14ac01318a750bb17",
+    "gallery-3-thumb.png": "5f2620c2c70b4a944be28b66c189dbb409c60ad82933bfd5d7ccbde0ab2ae03d",
+    "gallery-4.png": "6e7880a6d8ebe8ab7eba0ad82a27963e944ba179d3195ddf64338dfcd89f148f",
+    "gallery-4-thumb.png": "0f9ccacfacd0a04296ce754db34d059b9009e4ae4e2515804421c21ceffcfd38",
+    "gallery-5.png": "ed76711a46992940c3b186e1c7e94fb999bac7af8e0d3860781a1185e3d4d80e",
+    "gallery-5-thumb.png": "0ce7cd979d4979722b14664722f5e9523695bd8719d28ffc8e681dd75bd9b37c",
+    "gallery-6.png": "f55bf61d813b22cb6cdef563800bdd7e513ec286835c99efaec7096e451d0503",
+    "gallery-6-thumb.png": "885aa2fb06aeff226272b3d3ae0d2d76f8823a7f02eb508bedda2e5fe18b3057",
+    "gallery-7.png": "446e48f0d37b6c7c9be1ca6e7e305a8bc94e5b4940edf9efd1f19864d86e21dd",
+    "gallery-7-thumb.png": "544f05a5bb4b0a6dbf419dde3d0be8955d29d6baee812b436759cdeee596f332",
+    "gallery-8.png": "12c672d2451604e9802079f36f3a33a245982edc6ce371720d41034567f6e074",
+    "gallery-8-thumb.png": "38979ea2181e4f0dd3d6dc5e98e2f9fea2f3a036929fc9cb8e8a4292ca14e4e1"
+   }
+  },
   "a7a18b7876b22d1df3e2160b065001d2790eac8a1f308cab0f7cf09f76dae234": {
    "version": "1.3",
    "sha256": "a7a18b7876b22d1df3e2160b065001d2790eac8a1f308cab0f7cf09f76dae234",

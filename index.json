@@ -1,7 +1,7 @@
 {
  "format": 1,
  "name": "OpenYAMM mod registry",
- "generated": "2026-12-29T14:42:12Z",
+ "generated": "2026-12-30T08:59:36Z",
  "site": "https://mods.jasicek.net/",
  "info": {
   "privacy": "Checking for mods contacts GitHub.",
@@ -104,7 +104,7 @@
    "discussion_number": 3,
    "updated": "2026-12-22T10:16:24Z",
    "likes": 0,
-   "downloads": 312,
+   "downloads": 330,
    "releases": [
     {
      "version": "1.2.0",
@@ -344,7 +344,7 @@
    "discussion_number": 28,
    "updated": "2026-12-29T14:36:15Z",
    "likes": 0,
-   "downloads": 53,
+   "downloads": 90,
    "releases": [
     {
      "version": "2.2.2",
@@ -448,7 +448,7 @@
    "discussion_number": 29,
    "updated": "2026-12-29T14:36:15Z",
    "likes": 0,
-   "downloads": 64,
+   "downloads": 78,
    "releases": [
     {
      "version": "1.0.6",
@@ -541,7 +541,7 @@
    "discussion_number": 19,
    "updated": "2026-12-29T07:00:36Z",
    "likes": 0,
-   "downloads": 125,
+   "downloads": 155,
    "releases": [
     {
      "version": "1.3",
@@ -602,7 +602,7 @@
    "author": "jimmy",
    "summary": "A full six-chapter campaign in the first years of Lord Ironfist: from the first tent to the top of the Hill.",
    "example": false,
-   "description": "The Seer near Castle Ironfist sends the party back to the year in which Lord Morglin Ironfist came through the stone gate from Varn.\n\nOne: help the exiles' camp to take root, and join three companies. Two: a small town without a lord, and four lords who want it. Three (level 20+): a dark harbour, three islands, and a thirteenth plate on the table. Four (28+): somebody knocks under the wine cellar, forty-one times a night; and there is a theatre nailed to a cliff. Five (38+): four armies on one field, and a town under the sea whose bell rings by itself. Six (48+), the last: King of the Hill. Somebody holds every storey, and everybody up there is king. Inside the mountain the dragons keep their books; and below that stands the anvil. Three endings, depending on whom you make pay.\n\nWhat you did on the way is remembered on the last night.\n\nNeeds OpenYAMM 3.30 or newer and the Might and Magic VI world. Saves from 0.5.0 on can be continued.\n\nChoir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 — epic-choir by thepok",
+   "description": "Start at level one: a cart painted with stars stands by the gate of New Sorpigal, and Aldous, the Seer's apprentice, sends the party back (the Seer's house near Castle Ironfist still does it too) to the year in which Lord Morglin Ironfist came through the stone gate from Varn.\n\nOne: help the exiles' camp to take root, and join three companies. Two: a small town without a lord, and four lords who want it. Three (level 20+): a dark harbour, three islands, and a thirteenth plate on the table. Four (28+): somebody knocks under the wine cellar, forty-one times a night; and there is a theatre nailed to a cliff. Five (38+): four armies on one field, and a town under the sea whose bell rings by itself. Six (48+), the last: King of the Hill. Somebody holds every storey, and everybody up there is king. Inside the mountain the dragons keep their books; and below that stands the anvil. Three endings, depending on whom you make pay.\n\nWhat you did on the way is remembered on the last night.\n\nNeeds OpenYAMM 3.31 or newer and the Might and Magic VI world. Saves from 0.5.0 on can be continued; most maps start afresh on the first visit, quests are kept.\n\nChoir samples derived from VocalSet (Wilkins, Seetharaman, Wahl, Pardo 2018), CC BY 4.0, https://doi.org/10.5281/zenodo.1442513 — epic-choir by thepok",
    "adds": [
     "A complete campaign in six chapters, each with its own ending",
     "Thirteen outdoor maps, from the boundary pass to a mountain in five storeys",
@@ -624,76 +624,108 @@
    ],
    "links": {},
    "preview": {
-    "url": "https://mods.jasicek.net/images/the_exiles/1.5.2/preview.png",
-    "thumb": "https://mods.jasicek.net/images/the_exiles/1.5.2/preview-thumb.png",
+    "url": "https://mods.jasicek.net/images/the_exiles/1.5.5/preview.png",
+    "thumb": "https://mods.jasicek.net/images/the_exiles/1.5.5/preview-thumb.png",
     "width": 1280,
     "height": 720
    },
    "gallery": [
     {
-     "url": "https://mods.jasicek.net/images/the_exiles/1.5.2/gallery-1.png",
-     "thumb": "https://mods.jasicek.net/images/the_exiles/1.5.2/gallery-1-thumb.png",
+     "url": "https://mods.jasicek.net/images/the_exiles/1.5.5/gallery-1.png",
+     "thumb": "https://mods.jasicek.net/images/the_exiles/1.5.5/gallery-1-thumb.png",
      "width": 1600,
      "height": 900,
-     "caption": "The exiles' camp at the end of the first chapter"
+     "caption": "The Red Wood and its giant tree (chapter two)"
     },
     {
-     "url": "https://mods.jasicek.net/images/the_exiles/1.5.2/gallery-2.png",
-     "thumb": "https://mods.jasicek.net/images/the_exiles/1.5.2/gallery-2-thumb.png",
+     "url": "https://mods.jasicek.net/images/the_exiles/1.5.5/gallery-2.png",
+     "thumb": "https://mods.jasicek.net/images/the_exiles/1.5.5/gallery-2-thumb.png",
      "width": 1600,
      "height": 900,
-     "caption": "Gateway, the town that keeps nobody's flag (chapter two)"
+     "caption": "The frozen lake, with a cloister under the ice (chapter two)"
     },
     {
-     "url": "https://mods.jasicek.net/images/the_exiles/1.5.2/gallery-3.png",
-     "thumb": "https://mods.jasicek.net/images/the_exiles/1.5.2/gallery-3-thumb.png",
+     "url": "https://mods.jasicek.net/images/the_exiles/1.5.5/gallery-3.png",
+     "thumb": "https://mods.jasicek.net/images/the_exiles/1.5.5/gallery-3-thumb.png",
      "width": 1600,
      "height": 900,
-     "caption": "The Sunken Cloister, under the lake"
+     "caption": "Lady Vesper's house, where the clock has lost its hands (chapter three)"
     },
     {
-     "url": "https://mods.jasicek.net/images/the_exiles/1.5.2/gallery-4.png",
-     "thumb": "https://mods.jasicek.net/images/the_exiles/1.5.2/gallery-4-thumb.png",
+     "url": "https://mods.jasicek.net/images/the_exiles/1.5.5/gallery-4.png",
+     "thumb": "https://mods.jasicek.net/images/the_exiles/1.5.5/gallery-4-thumb.png",
      "width": 1600,
      "height": 900,
-     "caption": "The Sanctuary of the Lamp (chapter three)"
+     "caption": "The Great Crucible on Fire Island (chapter three)"
     },
     {
-     "url": "https://mods.jasicek.net/images/the_exiles/1.5.2/gallery-5.png",
-     "thumb": "https://mods.jasicek.net/images/the_exiles/1.5.2/gallery-5-thumb.png",
+     "url": "https://mods.jasicek.net/images/the_exiles/1.5.5/gallery-5.png",
+     "thumb": "https://mods.jasicek.net/images/the_exiles/1.5.5/gallery-5-thumb.png",
      "width": 1600,
      "height": 900,
-     "caption": "Lady Vesper's House"
+     "caption": "A theatre nailed to a cliff (chapter four)"
     },
     {
-     "url": "https://mods.jasicek.net/images/the_exiles/1.5.2/gallery-6.png",
-     "thumb": "https://mods.jasicek.net/images/the_exiles/1.5.2/gallery-6-thumb.png",
+     "url": "https://mods.jasicek.net/images/the_exiles/1.5.5/gallery-6.png",
+     "thumb": "https://mods.jasicek.net/images/the_exiles/1.5.5/gallery-6-thumb.png",
      "width": 1600,
      "height": 900,
-     "caption": "Fire Island: a fleet that stands in the lava"
+     "caption": "The Titan's heart (chapter four)"
     },
     {
-     "url": "https://mods.jasicek.net/images/the_exiles/1.5.2/gallery-7.png",
-     "thumb": "https://mods.jasicek.net/images/the_exiles/1.5.2/gallery-7-thumb.png",
+     "url": "https://mods.jasicek.net/images/the_exiles/1.5.5/gallery-7.png",
+     "thumb": "https://mods.jasicek.net/images/the_exiles/1.5.5/gallery-7-thumb.png",
      "width": 1600,
      "height": 900,
-     "caption": "The Castle in the Middle"
+     "caption": "The great cistern under the sea (chapter five)"
     },
     {
-     "url": "https://mods.jasicek.net/images/the_exiles/1.5.2/gallery-8.png",
-     "thumb": "https://mods.jasicek.net/images/the_exiles/1.5.2/gallery-8-thumb.png",
+     "url": "https://mods.jasicek.net/images/the_exiles/1.5.5/gallery-8.png",
+     "thumb": "https://mods.jasicek.net/images/the_exiles/1.5.5/gallery-8-thumb.png",
      "width": 1600,
      "height": 900,
-     "caption": "The bay without a sea, when the sea comes back"
+     "caption": "The throne on the hill, the last climb (chapter six)"
     }
    ],
    "page": "https://mods.jasicek.net/mods/the_exiles/",
    "discussion": "https://github.com/pjasicek/openyamm-mods/discussions/16",
    "discussion_number": 16,
-   "updated": "2026-12-29T07:13:42Z",
+   "updated": "2026-12-30T08:57:03Z",
    "likes": 0,
-   "downloads": 134,
+   "downloads": 167,
    "releases": [
+    {
+     "version": "1.5.5",
+     "api": "1.3",
+     "worlds": [
+      "mm6"
+     ],
+     "requires": [],
+     "save_schema": 1,
+     "lua_api": {
+      "version": "1.1",
+      "features": {
+       "behaviors": 1,
+       "endings": 1,
+       "equipment": 1,
+       "followers": 1,
+       "map_objects": 4,
+       "map_timers": 1,
+       "npc_dialogue": 1,
+       "observers": 3,
+       "party": 1,
+       "settings": 1,
+       "summons": 1
+      }
+     },
+     "size": 1275340510,
+     "sha256": "a5edbdc0c896443434bb806ac329f9c6641bb768ad188cf49094c558f4937789",
+     "urls": [
+      "https://github.com/pjasicek/openyamm-mods/releases/download/sha256-a5edbdc0c896443434bb806ac329f9c6641bb768ad188cf49094c558f4937789/the_exiles-1.5.5.zip",
+      "https://github.com/jimmyownd-hash/the-exiles/releases/download/v1.5.5/the_exiles-1.5.5.zip"
+     ],
+     "published": "2026-12-30T08:57:03Z"
+    },
     {
      "version": "1.5.2",
      "api": "1.2",
