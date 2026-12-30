@@ -1,0 +1,8 @@
+id: orbit
+contact: "github:phamlongtuan"
+repository: https://github.com/phamlongtuan/OpenYAMM-Outer-Space
+releases:
+  - version: "0.1.0"
+    url: https://github.com/phamlongtuan/OpenYAMM-Outer-Space/releases/download/v0.1.0/orbit-0.1.0.zip
+    sha256: f134b3069e03f4db470d0d9d6e83ff560e91f14025e26d3b9b40c825637b2c2e
+    size: 33717026
