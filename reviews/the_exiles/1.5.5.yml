@@ -1,0 +1,76 @@
+# The review of the_exiles 1.5.5 (written by tools/review_record.py; schema/review.schema.json).
+format: 1
+mod: the_exiles
+version: 1.5.5
+sha256: a5edbdc0c896443434bb806ac329f9c6641bb768ad188cf49094c558f4937789
+size: 1275340510
+reviewed: '2026-12-30'
+reviewer: agent:Claude for github:pjasicek
+pull_request: 40
+game:
+  commit: bdc9b8411f1e71968ebf4b918febcdc6575d7b27
+  version: v3.31-5-gbdc9b8411f
+  modified: true
+studio:
+  commit: bdc9b8411f1e71968ebf4b918febcdc6575d7b27
+  oymap_sha256: d9b9c35bc9d89815b16511b236e0cefb770c19a1dde6147d6ebfe6ef52af847a
+lua_api:
+  api: '1.4'
+  features:
+    observers: 4
+    settings: 1
+    endings: 1
+    equipment: 1
+    combat: 2
+    aliases: 1
+    questions: 1
+    player_bits: 1
+    followers: 1
+    arcomage: 1
+    npc_dialogue: 2
+    map_timers: 1
+    map_objects: 4
+    behaviors: 1
+    party: 4
+    event_replacement: 1
+    summons: 1
+  contract_sha256: 859bc6ddfcd8a51df25b57ebdb25d91f0705a5b6df37c497e6faae8f7986fc7a
+dependencies: []
+results:
+  package_check:
+    result: pass
+    how: 'tools/review_fixture.py: size, SHA-256 and every rule of the registry check, on the downloaded ZIP'
+  studio_check:
+    result: accepted
+    how: 'oymap mod check --json on the fixture (no problems); oymap audit --strict --reach --dressing on each of
+      the 34 new maps: 21 clean, 77 errors on 13, accepted by the owner (https://github.com/pjasicek/openyamm-mods/issues/36).
+      52 of the 58 prop.wall errors are false: the audit takes a round outline of 40 where the furniture is 36 to
+      50 deep and stands clear of the wall'
+    accepted_by: github:pjasicek
+    known_issues:
+    - 'dragon_castle.blv: 2 prop.wall'
+    - 'dragoon_stable.blv: 4 prop.wall, 2 dressing.doorway, 1 support.overhang'
+    - 'foothillcave.blv: 1 prop.overlap'
+    - 'golden_scab.blv: 2 prop.wall, 1 dressing.doorway'
+    - 'guest_house.blv: 11 prop.wall, 1 dressing.walking_line'
+    - 'lamp_sanctuary.blv: 2 prop.wall, 1 dressing.walking_line'
+    - 'nail_box.blv: 2 prop.wall'
+    - 'nail_house.blv: 10 prop.wall'
+    - 'shepherds_fold.blv: 2 prop.wall, 1 prop.overlap'
+    - 'sunken_cloister.blv: 11 prop.wall, 1 dressing.doorway, 1 prop.overlap'
+    - 'the_crucible.blv: 1 prop.wall'
+    - 'unsworn_hideout.blv: 5 prop.wall, 4 dressing.walking_line, 3 dressing.doorway'
+    - 'weigh_house.blv: 6 prop.wall, 1 dressing.doorway, 1 dressing.walking_line'
+  gameplay:
+    standard: pass
+    maw: pass
+    save_load: pass
+    how: 'the fixture''s review scenario under Standard and under MAW: the mod on, every map it touches loaded,
+      a save, a reload and a check after the reload'
+    scenarios_passed: 2
+lua_read: full
+notes:
+- The Lua read covers every line that 1.5.2 did not have. The script bugs of issue 36 are fixed.
+- Saves made with 1.1.0 and 1.5.2 continue in 1.5.5 under Standard and MAW; the topics moved from the numbers of
+  1.5.4 answer in a save of 1.5.4.
+- The 996 audit errors of 1.5.2 are gone; the 77 are new. The new boss fights and finds were read, not played through.
