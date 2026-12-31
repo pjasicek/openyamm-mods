@@ -14,3 +14,7 @@ releases:
     url: https://github.com/gtkazmo/mm6_npcs/releases/download/1.3/mm6_npcs.1.3.zip
     sha256: a7a18b7876b22d1df3e2160b065001d2790eac8a1f308cab0f7cf09f76dae234
     size: 13783542
+  - version: "1.4"
+    url: https://github.com/gtkazmo/mm6_npcs/releases/download/1.4/mm6_npcs.1.4.zip
+    sha256: cbccd2f36e691e6825b949f32184797c2e11cd970c4543939ec44104640c35de
+    size: 22578605
